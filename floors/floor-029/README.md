@@ -115,3 +115,12 @@ human_curator: "@roblox01011"
 | 跨層伏筆與生態 | 15 | 14 | 承接 27/28、flag 接口 30、雲帆商隊 |
 | 零水文精煉密度 | 10 | 8 | 規格化敘述為主 |
 | **合計** | **100** | **86** | |
+
+### 命名與風格準繩校準（reference-pack-2 C 組）【本計畫原創】
+- 城鎮命名：依原版「城鎮＝歐洲造語、野外＝英文描述名」分界，回聲驛正式造語名定為 **Echovar（エコヴァール）**，玩家口語綽號「回聲驛」；灰燼峽（Ashen Canyon）為野外描述名，符合分界。
+- Boss 命名：Canon the Echo Colossus 採「專名＋the＋稱號」式，稱號讀出生態位（回聲巨像），符合中層 Boss 命名語言。
+- 劍技命名：本層引用劍技採幾何/方向直述式（Vertical Square），連擊數可由名字推導。
+- PBR：黑岩 roughness 0.80–0.95/metalness 0；吸音岩 roughness 0.90–1.00；拉絲鋼柱 roughness 0.25–0.45/metalness 1.0；貼圖 ORM+KTX2、ACES Filmic。
+- 色溫：峽谷正午 5,400–5,800K；驛站夜間窗光 2,700K；無聲洞僅礦燈 1,800K 點光。
+- 實作要點：Three.js WebGPU+TSL（`await renderer.init()`、NodeMaterial）、Rapier3D 角色控制器與膠囊掃掠、換層 `world.free()`。
+- 查無明寫：29 層正典主題/Boss、劍技毫秒幀數據、EXP/HP 官方公式、結晶售價、城鎮平面圖——皆查無，本層全原創並逐檔標註。
