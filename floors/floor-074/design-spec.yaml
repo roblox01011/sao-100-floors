@@ -1,0 +1,57 @@
+# 第 74 層「卡姆戴特與閃耀魔眼」引擎可載入規格（Tier 2 相容擴寫）
+# 正典錨點見 README §0；本檔座標/數值/幀數據皆【本計畫原創】校準值，不得宣稱為原作設定。
+floor: 74
+spec_id: "design-spec-floor-074"
+version: "2.0-deepening"
+human_curator: "@roblox01011"
+ai_assisted: true
+ai_role: "AI 依聖經與 progression-curve 做 Tier 2 深化與數值校準，經層主審校"
+canon_status: "canon_anchor_with_original_expansion"
+frame_rate_basis: 60
+units: {length: "m", time: "s", frame: "1/60s", currency: "Col"}
+source_tiers:
+  canon: "Kamdet、閃耀魔眼、抗水晶首見、軍隊12人陣亡3、二刀流公開、星爆氣流斬小說16連、LA品名未公開"
+  integral_factor_non_canon: "74F 屬性弱點/Debuff/再戰屬該作系統，不載入正典機制"
+  original: "本檔其餘全部內容"
+progression:
+  strata_act: 7
+  diameter_km: 2.7
+  steel_visibility_percent: 65
+  recommended_level: [82, 88]
+  raid_size: [42, 48]
+  level_table:
+    - {level: 82, hp_max: 16207, exp_to_next: 416617}
+    - {level: 85, hp_max: 16889, exp_to_next: 445252}
+    - {level: 88, hp_max: 17576, exp_to_next: 474760}
+  metal_tier: "結晶龍鋼 / 星塵合金"
+economy:
+  inn_night_col: [3200, 6500]
+  inn_median_col: 4850
+  expected_income_col: 242500
+  faucet_sink_ratio: [1.05, 1.15]
+  base_col_formula: "30*1.035^(floor-1)"
+boss:
+  boss_id: "boss-floor-074"
+  name_zh: "閃耀魔眼"
+  name_en: "The Gleam Eyes"
+  hp_bars: 8
+  hp_bars_canon: false
+  phases: ["100-60", "60-25", "25-0"]
+  anti_crystal_zone: true
+  sealed_after_entry: false
+  damage_pct_hp: {sword_tank: [0.35, 0.55], sword_non_tank: [0.60, 0.90], raidwide: [0.25, 0.40], tankbuster_unmitigated_tank: [0.70, 0.95]}
+  last_attack: {item_zh: "青目退路戒指（原創提案）", rarity: "LastAttackBonus", canon: false, canon_note: "LA 由桐人取得，品名原作未公開"}
+zones:
+  - {zone_id: "floor-074-kamdet", zone_tag: "safe_zone", spawn: {type: "teleport_gate", safe: true}}
+  - {zone_id: "floor-074-hills-plains", zone_tag: "field"}
+  - {zone_id: "floor-074-old-forest", zone_tag: "field"}
+  - {zone_id: "floor-074-blue-meadow", zone_tag: "field"}
+  - {zone_id: "floor-074-labyrinth", zone_tag: "labyrinth"}
+  - {zone_id: "floor-074-boss-room", zone_tag: "anti_crystal_zone"}
+world_flags: ["flag_f074_retreat_board_registered", "flag_f074_retreat_board_updated", "flag_f074_blank_names_preserved", "flag_f074_ledger_blank_preserved"]
+tech:
+  renderer: "Three.js WebGPU + TSL"
+  physics: "Rapier3D"
+  asset_generation: "Tripo3D (original concept assistance only)"
+  draw_calls_budget: {town: 160, field: 220, boss_room: 100}
+sword_skills_ref: "sword-skills.json"

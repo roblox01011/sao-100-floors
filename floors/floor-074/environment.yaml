@@ -159,3 +159,31 @@ gameplay_modifiers:
     hooks:
       - "打擊型武器對惡魔僕從有額外硬直收益"
       - "純斬擊隊伍需要更嚴格的 Switch 輪替，避免被 Vertical Square 壓制"
+
+# zones: 引擎載入用（與 sub_zones 同步，safe_zone 含 spawn；本計畫原創座標校準）
+zones:
+  - zone_id: "floor-074-kamdet"
+    name_zh: "卡姆戴特"
+    zone_tag: "safe_zone"
+    tags: ["safe_zone", "teleport_gate", "supply"]
+    spawn: {type: "teleport_gate", safe: true}
+  - zone_id: "floor-074-hills-plains"
+    name_zh: "褐色丘陵與平原"
+    zone_tag: "field"
+    tags: ["field", "open_visibility"]
+  - zone_id: "floor-074-old-forest"
+    name_zh: "迷宮外圍老林"
+    zone_tag: "field"
+    tags: ["field", "labyrinth_approach", "low_visibility"]
+  - zone_id: "floor-074-blue-meadow"
+    name_zh: "藍花草甸"
+    zone_tag: "field"
+    tags: ["field", "retreat_anchor", "rare_ecology"]
+  - zone_id: "floor-074-labyrinth"
+    name_zh: "黑曜石迷宮"
+    zone_tag: "labyrinth"
+    tags: ["labyrinth", "safe_area_inside", "mapping"]
+  - zone_id: "floor-074-boss-room"
+    name_zh: "閃耀魔眼 Boss 房"
+    zone_tag: "boss_room"
+    tags: ["boss_room", "anti_crystal_zone", "exit_control"]

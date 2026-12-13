@@ -1,0 +1,101 @@
+{
+  "spec_id": "sword-skills-floor-074",
+  "floor": 74,
+  "version": "2.0-deepening",
+  "source_tiers": {
+    "canon": "Horizontal Square/Fell Crescent/Vertical Square/Starburst Stream(小說16連)技名與二刀流獨有技能地位",
+    "original": "全部 ms/倍率數值，原作未公開 ms 數據；不開放玩家取得二刀流"
+  },
+  "ai_assisted": true,
+  "human_curator": "@roblox01011",
+  "rules": {
+    "no_magic": true,
+    "no_cooldown_bar": true,
+    "proficiency_range": [
+      0,
+      1000
+    ],
+    "post_delay_band_ms": [
+      400,
+      1800
+    ],
+    "no_new_unique_skill": true
+  },
+  "skills": [
+    {
+      "skill_id": "skill-f074-1h-horizontal-square",
+      "name_zh": "水平四方斬",
+      "name_en": "Horizontal Square",
+      "weapon": "one_hand_sword",
+      "proficiency_required": 600,
+      "pre_ms": 220,
+      "hits": [
+        {
+          "multiplier": 0.9,
+          "hitstop_ms": 55
+        },
+        {
+          "multiplier": 0.95,
+          "hitstop_ms": 55
+        },
+        {
+          "multiplier": 1.05,
+          "hitstop_ms": 60
+        },
+        {
+          "multiplier": 1.3,
+          "hitstop_ms": 70
+        }
+      ],
+      "post_ms": 620,
+      "light_color": "pale_blue",
+      "notes": "正典技名，數值【本計畫原創】"
+    },
+    {
+      "skill_id": "skill-f074-scimitar-fell-crescent",
+      "name_zh": "墮落新月",
+      "name_en": "Fell Crescent",
+      "weapon": "scimitar",
+      "proficiency_required": 650,
+      "pre_ms": 260,
+      "hits": [
+        {
+          "multiplier": 1.35,
+          "hitstop_ms": 70
+        }
+      ],
+      "post_ms": 720,
+      "light_color": "dark_green",
+      "notes": "蜥蜴人領主正典技名，數值【本計畫原創】"
+    },
+    {
+      "skill_id": "skill-f074-1h-vertical-square",
+      "name_zh": "垂直四方斬",
+      "name_en": "Vertical Square",
+      "weapon": "one_hand_sword",
+      "proficiency_required": 600,
+      "pre_ms": 220,
+      "hits": [
+        {
+          "multiplier": 0.9,
+          "hitstop_ms": 55
+        },
+        {
+          "multiplier": 0.95,
+          "hitstop_ms": 55
+        },
+        {
+          "multiplier": 1.05,
+          "hitstop_ms": 60
+        },
+        {
+          "multiplier": 1.3,
+          "hitstop_ms": 70
+        }
+      ],
+      "post_ms": 620,
+      "light_color": "blue_white",
+      "notes": "惡魔僕從正典技名，數值【本計畫原創】"
+    }
+  ]
+}
