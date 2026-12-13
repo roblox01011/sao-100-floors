@@ -109,3 +109,15 @@ sensory_details:
     type: "steam_fog"
     density: 0.18
     note: "噴口輪轉期局部蒸汽霧，非魔法"
+
+# zones：引擎載入用（與 design-spec.yaml zones.list / sub_zones 對齊）【本計畫原創】
+zones:
+  - {id: "z_f013_ashkiln", tag: "safe_zone", name_zh: "灰窯鎮", spawn: true}
+  - {id: "z_f013_sieve_village", tag: "safe_zone", name_zh: "篩灰村", spawn: false}
+  - {id: "z_f013_cooling_station", tag: "safe_zone", name_zh: "冷卻站", spawn: false}
+  - {id: "z_f013_drifting_wastes", tag: "field", name_zh: "漂移荒原", spawn: false}
+  - {id: "z_f013_distant_wastes", tag: "field", name_zh: "遠荒原", spawn: false}
+  - {id: "z_f013_scorched_grotto", tag: "labyrinth", name_zh: "焦岩洞窟", spawn: false}
+  - {id: "z_f013_cooling_tower", tag: "labyrinth", name_zh: "冷卻水道塔", spawn: false}
+  - {id: "z_f013_boss_room", tag: "anti_crystal", name_zh: "Boss房", spawn: false, diameter_m: 60, ceiling_m: 22}
+  - {id: "z_f013_kiln_layer", tag: "field", name_zh: "窯心夾層（隱藏，靜默期開放）", spawn: false}
