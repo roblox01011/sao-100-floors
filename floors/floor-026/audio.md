@@ -1,3 +1,11 @@
+---
+floor: 26
+audio_pack_id: "floor-026-oathbell"
+composer_or_curator: "@roblox01011"
+license: "CC-BY-SA-4.0"
+ai_assisted: true
+---
+
 # 第 26 層音樂與聲景
 
 > 本檔全部音樂與聲景均為，原作未描寫本層音樂。
@@ -22,3 +30,5 @@
 
 ## 禮讓條款
 如其他人需要這一層，優先給他們；我們這份當作幫他們提供其他方面的想法，歡迎取用整合並註明出處即可。
+
+引用既有 ID：bgm-teleport-plaza（轉移門）、combat-switch-dash（Switch）、sys-safe-zone-block（安全圈）；本層原創音效以規格書形式提交，無官方 OST。
