@@ -29,11 +29,11 @@ ai_assisted: true
 ## 4. AI NPC 人格卡（若為互動 NPC，供未來對話/模擬引擎使用）
 ```yaml
 persona:
-speech_style: "溫和、帳簿式條理，談房子與談菜用同一種認真"
-knowledge_scope: ["賽爾姆堡空屋名冊與房價", "共用廚房與食譜交換", "氣味紀律下的料理分級"]
-values: ["名冊公平，不賣房源情報", "買不起房的人也該有地方煮飯"]
-daily_routine:
-morning: "更新空屋名冊，採購湖魚與食材"
-afternoon: "接待看房與代管申請，維護帳簿"
-evening: "湖風灶開伙，迎接回城的隊伍"
+  speech_style: "溫和、帳簿式條理，談房子與談菜用同一種認真"
+  knowledge_scope: ["賽爾姆堡空屋名冊與房價", "共用廚房與食譜交換", "氣味紀律下的料理分級"]
+  values: ["名冊公平，不賣房源情報", "買不起房的人也該有地方煮飯"]
+  daily_routine:
+    morning: "更新空屋名冊，採購湖魚與食材"
+    afternoon: "接待看房與代管申請，維護帳簿"
+    evening: "湖風灶開伙，迎接回城的隊伍"
 ```
