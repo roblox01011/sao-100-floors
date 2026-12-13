@@ -12,7 +12,7 @@ prerequisites:
 - "建議等級 Lv.62–66，攻略組編制（Boss 戰推薦 36 人）"
 world_flags_set:
 - "flag_f048_sluice_opened_for_raid"
-- "flag_f048_floor_boss_cleared"
+- "flag_f048_boss_cleared"
 - "flag_f048_town_water_restored"
 ai_assisted: true
 ai_workflow: "AI 依計畫規範（Act V 等級／血條帶、Switch 與 LA 規則）擴寫攻略主線；迷宮塔與 Boss 為本計畫原創，原作未描寫 48 層迷宮區與 Boss"
@@ -49,7 +49,7 @@ ai_role: "AI 依原作考據與計畫規範原創任務與深化狀態機，待�
 塔內水道依水位窗口開閉（機制見 README 與 `boss.md`）：高水位浮橋、低水位通道、水道伏鰻與閘門石像兵。塔頂 Boss 房對戰水閘騎士・加拉特（6 條血，Switch 輪替＋守輪隊分工，LA 獎勵見 `boss.md`）。
 
 ### 第四幕：還水
-Boss 擊破後，塔頂閘門全開，水流回運河——全城水車重新轉動的那一刻是本層的勝利演出（音樂回到主城主題）。`flag_f048_floor_boss_cleared: true`、`flag_f048_town_water_restored: true`。若採分支 C，居民迎接攻略組的方式明顯冷淡，托馬斯只說：「水回來了。帳還沒清。」
+Boss 擊破後，塔頂閘門全開，水流回運河——全城水車重新轉動的那一刻是本層的勝利演出（音樂回到主城主題）。`flag_f048_boss_cleared: true`、`flag_f048_town_water_restored: true`。若採分支 C，居民迎接攻略組的方式明顯冷淡，托馬斯只說：「水回來了。帳還沒清。」
 
 - **失敗與重試**：Boss 戰全滅依 SAO 規則處理；開閘窗口錯過需等下一個暮水時段，談判成果保留（分支 C 的好感懲罰亦保留）。
 
@@ -63,15 +63,16 @@ Boss 擊破後，塔頂閘門全開，水流回運河——全城水車重新轉
 
 ```yaml
 state_machine:
+  # 註：guard 欄的 branch_choice_locked／party_wipe_or_timeout 等為 quest 內部狀態、非 World Flag；只有 writes／flags_write 的 flag_f048_* 為 World Flag。
   flow: "available -> read_schedule -> borrow_water(compensate|labor|force) -> labyrinth_ascent -> boss_gate -> cleared -> water_restored"
   states: [available, in_progress, branch_pending, complete, failed_retryable]
   transitions:
     - {from: available, to: in_progress, guard: "prerequisites_met"}
     - {from: in_progress, to: branch_pending, guard: "branch_point_reached"}
-    - {from: branch_pending, to: complete, guard: "branch_choice_locked", writes: "flag_f048_sluice_opened_for_raid／flag_f048_floor_boss_cleared／flag_f048_town_water_restored"}
+    - {from: branch_pending, to: complete, guard: "branch_choice_locked", writes: "flag_f048_sluice_opened_for_raid／flag_f048_boss_cleared／flag_f048_town_water_restored"}
     - {from: in_progress, to: failed_retryable, guard: "party_wipe_or_timeout", note: "不寫入完成旗標，可重試；已消耗素材不返還須事前明示"}
   flags_read: ["flag_f047_giant_forest_route_open", "flag_f047_water_channel_tactic_known", "flag_f047_escort_route_trusted"]
-  flags_write: "flag_f048_sluice_opened_for_raid／flag_f048_floor_boss_cleared／flag_f048_town_water_restored"
+  flags_write: "flag_f048_sluice_opened_for_raid／flag_f048_boss_cleared／flag_f048_town_water_restored"
   repeatable: false
   save_schema: "quest_stage + branch_id + flags 持久化"
 reward_quantified:

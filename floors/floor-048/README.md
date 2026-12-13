@@ -223,7 +223,7 @@ human_curator: "@roblox01011"
 
 ## 13. 劍技幀數據
 
-無魔法劍技幀數據見 [`sword-skills.json`](./sword-skills.json)：莉茲單手棍 Silent Blow 等代表技，含 skill_id／proficiency 門檻（0–1000）／pre・post ms／hits 倍率／hitstop／光色。原作未公開 ms 數據，全部為【本計畫原創數值】；硬直帶 0.4–1.8s、無冷卻條、不新增 Unique Skill。
+無魔法劍技幀數據見 [`sword-skills.json`](./sword-skills.json)：莉茲單手棍 Silent Blow（`skill-f048-mace-silent-blow`）等代表技，含 skill_id（格式 `skill-f048-mace-*`）／proficiency 門檻（0–1000）／pre・post ms／hits 倍率／hitstop／光色。原作未公開 ms 數據，全部為【本計畫原創數值】；硬直帶 0.4–1.8s、無冷卻條、不新增 Unique Skill。
 
 ## 14. 技術段（Tech）【設計參考／本計畫原創規格】
 

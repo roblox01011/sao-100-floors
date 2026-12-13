@@ -2,6 +2,7 @@
 character_id: "char-f048-hanna-heinemann"
 name_zh: "Hanna Heinemann"
 name_en: "Hanna Heinemann"
+name_zh_note: "保留原名 Hanna Heinemann：原作角色名，中文譯名未定版，避免自創譯名冒充原作；name_zh 與 name_en 同值為刻意保留"
 role: "莉茲貝特武器店 NPC 店員"
 home_floor: 48
 faction_or_guild: "系統 NPC（莉茲貝特武器店）"

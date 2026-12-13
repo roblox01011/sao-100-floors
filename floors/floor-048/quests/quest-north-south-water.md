@@ -62,6 +62,7 @@ ai_role: "AI 依原作考據與計畫規範原創任務與深化狀態機，待�
 
 ```yaml
 state_machine:
+  # 註：guard 欄的 branch_choice_locked／party_wipe_or_timeout 等為 quest 內部狀態、非 World Flag；只有 writes／flags_write 的 flag_f048_* 為 World Flag。
   flow: "available -> low_water_survey -> upstream_choice -> schedule_decision(balanced|south|north) -> complete"
   states: [available, in_progress, branch_pending, complete, failed_retryable]
   transitions:

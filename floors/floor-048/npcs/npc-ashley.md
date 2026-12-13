@@ -2,6 +2,7 @@
 character_id: "char-f048-ashley"
 name_zh: "Ashley"
 name_en: "Ashley"
+name_zh_note: "保留原名 Ashley：原作角色名，中文譯名未定版，避免自創譯名冒充原作；name_zh 與 name_en 同值為刻意保留"
 role: "裁縫師 / Ashley 裁縫店店主"
 home_floor: 48
 faction_or_guild: "無所屬（生活玩家）"

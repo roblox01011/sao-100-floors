@@ -60,6 +60,7 @@ Hanna 說明流程：自備或購買鋼材（Act V 階梯）、排入鍛造佇�
 
 ```yaml
 state_machine:
+  # 註：guard 欄的 branch_choice_locked／party_wipe_or_timeout 等為 quest 內部狀態、非 World Flag；只有 writes／flags_write 的 flag_f048_* 為 World Flag。
   flow: "available -> accepted -> material_choice -> quench_branch(rushed|patient) -> delivery -> complete"
   states: [available, in_progress, branch_pending, complete, failed_retryable]
   transitions:

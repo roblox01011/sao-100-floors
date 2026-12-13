@@ -94,7 +94,7 @@ quests:
   - {id: quest-f048-open-the-sluice, reward_col: 7750}
 cross_floor:
   reads_flags: ["flag_f047_giant_forest_route_open", "flag_f047_water_channel_tactic_known", "flag_f047_escort_route_trusted"]
-  writes_flags: ["flag_f048_caravan_delivered_intact", "flag_f048_floor_boss_cleared", "flag_f048_town_water_restored"]
+  writes_flags: ["flag_f048_caravan_delivered_intact", "flag_f048_boss_cleared", "flag_f048_town_water_restored"]
   seeds_next_floor: "49層僅傳聞伏筆，不定義內容"
   long_thread: "雲帆商隊 F048↔F050"
 tech:
@@ -103,6 +103,6 @@ tech:
   model_pipeline: {generate: "Tripo3D", steps: ["decimate", "Mixamo rig/animation", "gltf-transform compress", ".glb"], boss_model_mb: [2, 5], texture_max_kb: 500, large_models: "external hosting manifest"}
   audio: {engine: "Web Audio HRTF", ids: ["bgm-teleport-plaza", "bgm-boss-cleared", "combat-switch-dash", "craft-anvil-strike", "craft-quench-steam"]}
   npc: {persona: "YAML + LLM", knowledge: "knowledge_boundary three-tier injection"}
-  save_schema: {persist: ["world_flags", "unlocked_map_chunks", "water_schedule_state", "quest_stage_branch"]}
+  save_schema: {persist: ["world_flags", "unlocked_map_chunks", "water_schedule_state", "quest_stage_branch"]}  # water_schedule_state／quest_stage_branch 為 quest/系統內部狀態、非 World Flag
   i18n: {keys: ["name_zh", "name_en"]}
 six_dimension_self_score: {strata: 19, sensory: 19, tension: 19, interaction: 14, cross_floor: 14, zero_filler: 10, total: 95}

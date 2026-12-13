@@ -24,7 +24,7 @@
   },
   "skills": [
     {
-      "skill_id": "skill-mace-silent-blow",
+      "skill_id": "skill-f048-mace-silent-blow",
       "name_zh": "寂靜打擊",
       "name_en": "Silent Blow",
       "weapon": "one_hand_mace",
@@ -41,7 +41,7 @@
       "notes": "基礎1連，pre 120-180/post 250-400 帶【本計畫原創】"
     },
     {
-      "skill_id": "skill-mace-upper-swing",
+      "skill_id": "skill-f048-mace-upper-swing",
       "name_zh": "上挑揮擊",
       "name_en": "Upper Swing",
       "weapon": "one_hand_mace",
@@ -62,7 +62,7 @@
       "notes": "中段2連，post 500-750 帶"
     },
     {
-      "skill_id": "skill-mace-strike-heart",
+      "skill_id": "skill-f048-mace-strike-heart",
       "name_zh": "穿心打擊",
       "name_en": "Strike Heart",
       "weapon": "one_hand_mace",
@@ -79,7 +79,7 @@
       "notes": "重單發，post 1200-1800 帶；Switch 窗口配合守輪隊"
     },
     {
-      "skill_id": "skill-mace-variable-blow",
+      "skill_id": "skill-f048-mace-variable-blow",
       "name_zh": "變奏打擊",
       "name_en": "Variable Blow",
       "weapon": "one_hand_mace",
