@@ -1,6 +1,13 @@
 ---
 floor: 26
-quest_name_zh: "名冊牆上的空位"
+quest_id: "quest_f026_oathbell_roster"
+title_en: "The Empty Slots on the Roster Wall"
+quest_type: "支線任務"
+estimated_duration_min: 45
+prerequisites: []
+world_flags_set: ["flag_f026_oathbell_rung"]
+strata_act: 3
+title_zh: "名冊牆上的空位"
 canon_status: "本計畫原創"
 giver: "尤娜・名冊管理員【本計畫原創 NPC】"
 ai_assisted: true

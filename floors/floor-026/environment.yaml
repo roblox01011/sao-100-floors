@@ -1,57 +1,41 @@
-# 第 26 層環境參數
+# Floor 26 environment (original)
 floor: 26
-canon_status: original
-diameter_km: 7.5
-act: 3
-recommended_level: [40, 44]
-steel_visibility_percent: 25
-biomes:
-- id: oathbell_town
-name_zh: 誓鐘鎮
-temperature_c: [16, 24]
-humidity_percent: [45, 65]
-ambient_noise_dba: 48
-rt60_s: { low: 1.1, mid: 0.9, high: 0.7}
-- id: blackrock_hills
-name_zh: 黑石丘陵
-temperature_c: [12, 26]
-humidity_percent: [35, 55]
-wind_ms: [2, 7]
-- id: rumored_gate_ruins
-name_zh: 傳聞之門遺跡
-temperature_c: [10, 18]
-rt60_s: { low: 3.2, mid: 2.6, high: 1.8}
-note: "石門回音機關，無魔法"
-- id: labyrinth_tower
-name_zh: 黑石迷宮塔
-hazards: [落穴, 毒沼, 假情報標記]
-note: "呼應 25 層地形教訓"
-gravity_ms2: 9.81
-pressure_hpa: 1008
-world_flags:
-- flag_f026_oathbell_rung
-- flag_f026_gate_rumor_resolved
-- flag_f026_false_map_exposed
-- flag_f026_night_city_rumor_to_f027
-courtesy_clause: "如其他人需要這一層，優先給他們；我們這份當作幫他們提供其他方面的想法，歡迎取用整合並註明出處即可。"
 zone_id: "floor-026-oathbell-town"
-zone_name: "誓鐘鎮與歸途之門傳聞"
+zone_name: "Oathbell Town"
 human_curator: "@roblox01011"
 ai_assisted: true
+canon_status: original
+diameter_km: 7.5
 physics:
   gravity_m_s2: 9.81
   atmospheric_pressure_kpa: 100.8
 climate:
   base_temp_c: {day: 21.0, night: 13.0}
   humidity_percent: 55
+  weather_cycle:
+    - {state: clear, probability: 0.7}
+    - {state: rain, probability: 0.3}
 lighting:
   sunlight_kelvin_noon: 5600
-  steel_castle_visibility: "約 25%（Act III 基準）【原創】"
+  steel_castle_visibility: "25%"
 sensory_details:
   olfactory_scents:
-    - source: "名冊食堂"
+    - source: "roster canteen"
       intensity: 0.6
-      note: "熱湯與烤麵包【原創】"
-  auditory:
-    - source: "誓鐘"
-      note: "出發儀式三下鐘聲，Boss 真假提示同音色【原創】"
+zones:
+  - id: oathbell_town
+    name_zh: "誓鐘鎮"
+    tag: safe_zone
+    spawn: true
+  - id: blackrock_hills
+    name_zh: "黑石丘陵"
+    tag: field
+  - id: rumored_gate_ruins
+    name_zh: "傳聞之門遺跡"
+    tag: labyrinth
+  - id: labyrinth_tower
+    name_zh: "黑石迷宮塔"
+    tag: labyrinth
+world_flags:
+  - flag_f026_oathbell_rung
+  - flag_f026_boss_cleared

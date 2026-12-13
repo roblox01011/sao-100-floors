@@ -1,6 +1,13 @@
 ---
 floor: 26
-quest_name_zh: "歸途之門是真的嗎"
+quest_id: "quest_f026_rumored_gate"
+title_en: "Is the Gate Home Real"
+quest_type: "支線任務"
+estimated_duration_min: 45
+prerequisites: []
+world_flags_set: ["flag_f026_gate_rumor_resolved"]
+strata_act: 3
+title_zh: "歸途之門是真的嗎"
 canon_status: "本計畫原創"
 giver: "海翔・尋門者【本計畫原創 NPC】"
 ai_assisted: true

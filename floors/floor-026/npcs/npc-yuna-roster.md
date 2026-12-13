@@ -3,8 +3,8 @@ floor: 26
 character_id: "npc_f026_yuna_roster"
 home_floor: 26
 is_ai_npc: true
-npc_name_zh: "尤娜・名冊管理員"
-npc_name_en: "Yuna the Roster Keeper"
+name_zh: "尤娜・名冊管理員"
+name_en: "Yuna the Roster Keeper"
 canon_status: "本計畫原創 NPC（原作查無此人）"
 role: "名冊牆管理員，尋人啟事窗口"
 ai_assisted: true
@@ -43,6 +43,8 @@ known：本層地理與公開情報。believed：情報所三級標示。rumored
 
 ## daily_routine package_stack【本計畫原創，作息時刻正典查無】
 ```yaml
+persona:
+  daily_routine: {morning: work, afternoon: work, evening: social}
 evaluation: package_stack
 variants: {priority: [world_flag_event, festival, rain, quest_stage, weekday, default]}
 packages:

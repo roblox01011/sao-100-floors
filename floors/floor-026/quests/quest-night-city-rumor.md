@@ -1,6 +1,13 @@
 ---
 floor: 26
-quest_name_zh: "永夜石城的傳聞"
+quest_id: "quest_f026_night_city_rumor"
+title_en: "Rumor of the Night City"
+quest_type: "支線任務"
+estimated_duration_min: 45
+prerequisites: []
+world_flags_set: ["flag_f026_night_city_rumor_to_f027"]
+strata_act: 3
+title_zh: "永夜石城的傳聞"
 canon_status: "本計畫原創"
 giver: "艾爾莎・守鐘人【本計畫原創 NPC】"
 ai_assisted: true

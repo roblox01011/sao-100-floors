@@ -3,8 +3,8 @@ floor: 26
 character_id: "npc_f026_bram_verifier"
 home_floor: 26
 is_ai_npc: true
-npc_name_zh: "布拉姆・驗證師"
-npc_name_en: "Bram the Verifier"
+name_zh: "布拉姆・驗證師"
+name_en: "Bram the Verifier"
 canon_status: "本計畫原創 NPC（原作查無此人）"
 role: "情報驗證所負責人，情報三級制度建立者"
 ai_assisted: true
@@ -43,6 +43,8 @@ known：本層地理與公開情報。believed：情報所三級標示。rumored
 
 ## daily_routine package_stack【本計畫原創，作息時刻正典查無】
 ```yaml
+persona:
+  daily_routine: {morning: work, afternoon: work, evening: social}
 evaluation: package_stack
 variants: {priority: [world_flag_event, festival, rain, quest_stage, weekday, default]}
 packages:

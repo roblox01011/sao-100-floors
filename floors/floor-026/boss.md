@@ -4,8 +4,8 @@ last_attack_bonus: "誓鐘雙刃（短劍，Switch 後首擊加成）【本計�
 weaknesses: ["情報驗證喊話", "Switch 夾擊", "鐘聲音高辨識"]
 archetype: "巨獸"
 boss_id: "boss-floor-026"
-boss_name_zh: "雙首誓約者・奧思貝爾"
-boss_name_en: "Oathbell, the Twin-Headed Oathkeeper"
+name_zh: "雙首誓約者・奧思貝爾"
+name_en: "Oathbell, the Twin-Headed Oathkeeper"
 canon_status: "本計畫原創（原作查無第 26 層守層 Boss；25 層雙頭巨人為原作錨點，本 Boss 是其原創呼應，非同一隻）"
 hp_bars: 5
 recommended_raid_size: 36

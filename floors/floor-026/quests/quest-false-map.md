@@ -1,6 +1,13 @@
 ---
 floor: 26
-quest_name_zh: "第二張假地圖"
+quest_id: "quest_f026_false_map"
+title_en: "The Second False Map"
+quest_type: "支線任務"
+estimated_duration_min: 45
+prerequisites: []
+world_flags_set: ["flag_f026_false_map_exposed"]
+strata_act: 3
+title_zh: "第二張假地圖"
 canon_status: "本計畫原創"
 giver: "布拉姆・驗證師【本計畫原創 NPC】"
 ai_assisted: true

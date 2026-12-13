@@ -3,8 +3,8 @@ floor: 26
 character_id: "npc_f026_kaito_gate_seeker"
 home_floor: 26
 is_ai_npc: true
-npc_name_zh: "海翔・尋門者"
-npc_name_en: "Kaito the Gate Seeker"
+name_zh: "海翔・尋門者"
+name_en: "Kaito the Gate Seeker"
 canon_status: "本計畫原創 NPC（原作查無此人）"
 role: "相信歸途之門傳聞的生活玩家"
 ai_assisted: true
@@ -43,6 +43,8 @@ known：本層地理與公開情報。believed：情報所三級標示。rumored
 
 ## daily_routine package_stack【本計畫原創，作息時刻正典查無】
 ```yaml
+persona:
+  daily_routine: {morning: work, afternoon: work, evening: social}
 evaluation: package_stack
 variants: {priority: [world_flag_event, festival, rain, quest_stage, weekday, default]}
 packages:
