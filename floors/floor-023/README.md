@@ -87,3 +87,6 @@ boss_damage_pct_hp:
   telegraph_s: {light: 0.3-0.6, heavy: 1.0-1.5, arena: 2.5-4.0, recovery: 0.5-1.0}
   enrage: {type: soft, per_hp_bar: "+10-15% dmg/atk_speed"}
 ```
+- **跨層接口正式 id**：23→24 接口旗標正式 id 為 `flag_f023_forge_order_to_f024`（本層產出端定義，24 層消費端引用此 id，勿另造新名）；22→23 消費 `flag_f022_cloudsail_order_fulfilled`。
+- **LA 與劍技同源**：LA 山茶花刃（Camellia Edge）與劍技《落花鍛》（skill-f023-camellia-forge，2 連擊、單手直劍）同源——刃身山茶花紋即《落花鍛》第二擊落點軌跡，持刃者施展該技時花紋沿軌跡亮起【本計畫原創】。
+- **地名對外接口**：鍛冶橫丁（Forge Alley）為本層主城正式名；下層方向商隊路線經珊瑚村（22 層 Coral）針葉木與湖產上送，上層方向鍛冶成品送往 Panareze（24 層）湖沼群島，相鄰層傳聞引用本層時請用「鍛冶橫丁」。
