@@ -1,0 +1,72 @@
+# 第 22 層全感官環境規格（Floor 22 Sensory Environment Spec）
+# 正典錨點：針葉林、草原、眾多湖泊、中央巨湖（約 1 km）、高架木棧道、珊瑚村於巨湖南岸
+# 以下全部數值為【本計畫原創】的感官規格，原作未給出氣溫/濕度等數字，不冒充考據
+floor: 22
+zone_id: "floor-022-coral-village"
+zone_name: "珊瑚村與中央巨湖南岸（針葉林與碧湖木屋區）"
+human_curator: "@roblox01011"
+ai_assisted: true
+ai_role: "AI 依正典地貌建立五感規格，數值為本計畫原創，待層主人工審校"
+
+physics:
+gravity_m_s2: 9.81
+atmospheric_pressure_kpa: 99.6
+air_density_kg_m3: 1.19
+
+climate:
+base_temp_c:
+day: 19.0
+night: 9.5
+humidity_percent: 68
+wind:
+dominant_direction: "S"
+speed_m_s_range: [1.5, 5.0]
+gust_character: "湖面吹來的涼風，穿過針葉林時被樹冠篩成一陣陣的松濤聲；棧道上風最明顯，木板縫隙偶爾發出低低的哨音。風速溫和，不構成站位威脅——本層的風是拿來聽的，不是拿來打的"
+weather_cycle:
+- state: "clear"
+probability: 0.55
+- state: "lake_mist"
+probability: 0.25
+- state: "light_rain"
+probability: 0.15
+- state: "brief_storm"
+probability: 0.05
+
+lighting:
+sky_dome_ceiling_height_m: 400
+sunlight_kelvin_noon: 5600
+sunset_kelvin: 2800
+night_ambient_source: "人工星幕的冷白微光、珊瑚村原木屋窗裡的暖黃燈火、湖面反射的星光；森林深處幾乎全黑，只有棧道邊緣的低矮木燈"
+steel_castle_visibility: "約 25%（Act III 基準）。湖對岸迷宮塔的剪影旁可見上層底盤的支撐柱；走到樓層外緣，針葉林盡頭是鋼鐵護欄與雲海。安靜的湖光山色裡，鋼鐵柱是唯一提醒你身在浮游城的東西"
+
+sensory_details:
+olfactory_scents:
+- source: "針葉林"
+intensity: 0.7
+note: "松脂與曬暖的針葉，雨後混著潮濕泥土與蘑菇的氣味"
+- source: "中央巨湖"
+intensity: 0.5
+note: "清冽的淡水氣息，近岸處帶一點水草與魚的腥甜"
+- source: "珊瑚村木工坊"
+intensity: 0.4
+note: "新鋸開的針葉木香與木屑的乾燥氣味"
+- source: "原木屋方向（西南森林）"
+intensity: 0.3
+note: "炊煙與家常菜的香氣——只在傳聞裡出現，玩家走近時什麼都聞不到，這正是傳聞的形狀"
+tactile_surfaces:
+- material: "高架木棧道"
+friction: 0.65
+temperature_feel: "白天微溫，晨霧時潮涼，雨後略滑"
+footstep_feedback: "空心的木板聲，節奏隨步速；兩人並行時木板會輕輕彈動"
+- material: "湖畔草地"
+friction: 0.8
+temperature_feel: "晨間露水冰涼，正午柔軟溫暖"
+footstep_feedback: "幾乎無聲，草葉刷過靴筒"
+- material: "迷宮石渠與濕石板"
+friction: 0.5
+temperature_feel: "常年陰涼潮濕"
+footstep_feedback: "清脆中帶水聲回音，滑倒風險真實存在"
+soundscape_layers:
+ambient_bed: "松濤與湖水拍岸的雙層底噪，音量低到能聽見自己的腳步"
+midground_events: ["棧道木板的吱呀聲", "釣魚玩家甩竿的破空聲與浮標落水聲", "木工坊規律的鋸木聲", "遠處栗色狼的短嚎（稀少，不構成威脅提示）"]
+spatial_acoustics: "開闊湖面幾乎無回音，聲音傳得異常遠；針葉林內聲音被樹幹吸收，十公尺外的人聲就變得模糊——森林裡喊人，要用力喊"
