@@ -40,3 +40,7 @@ gameplay_modifiers:
   charcoal_supply:
     interface_flag: "flag_f022_cloudsail_order_fulfilled"
     note: "第 22 層木材／湖產供應影響炭價；未觸發時炭價上漲但不鎖死攻略"
+zones:
+  - {zone_id: "loc_f023_forge_alley", name_zh: "鍛冶橫丁", tag: "safe_zone", spawn: true}
+  - {zone_id: "loc_f023_camellia_fields", name_zh: "山茶花原", tag: "field", spawn: false}
+  - {zone_id: "loc_f023_blood_eye_tower", name_zh: "血眼塔", tag: "labyrinth", spawn: false}
