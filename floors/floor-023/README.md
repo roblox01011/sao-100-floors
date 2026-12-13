@@ -56,3 +56,21 @@ human_curator: "@roblox01011"
 
 ## 5. 環境與音樂
 見 [`environment.yaml`](./environment.yaml)、[`audio.md`](./audio.md)、[`rumors/canon-and-rumors.md`](./rumors/canon-and-rumors.md)。
+
+## 6. 合規對照（聖經／清單 A–E 自查）【本計畫原創規格】
+- **分級**：Act III（F021–030）Signature 特色層——單一記憶點「百錘成潮、停錘成寂」＋反轉 Boss（獨眼開閉窗口）＋完整 environment.yaml；直徑 7.8 km、鋼鐵可見度約 25%。
+- **美術尺規**（ART_DIRECTION_BIBLE）：1 unit=1 m、Y-up；角色 7.2–7.5 頭身（男 1.72 m／女 1.62 m、眼高 1.58 m）；工坊門框 2.3×1.3 m；迷宮走廊寬 ≥3.6 m；Boss 房直徑 46 m、挑高 20 m（≥40 m／≥18 m）；日系半寫實電影級 3D、環境 PBR 寫實、Albedo 禁純黑 #000000／純白 #FFFFFF（#14161A–#EBE7DF）、色溫 5700K（正午）→2800K（黃昏）平緩過渡；AI 概念圖 Prompt 須加畫風鎖定詞（no cartoon cel-shading / no low-poly / no neon）。
+- **數值對照**（CORE_MECHANICS_SPEC 公式）：`HP_Max(Lv)=round(250+(Lv-1)*140+(Lv-1)^1.52*5.8)`、`EXP_to_Next(Lv)=round(120*Lv^1.85)`。
+
+| Lv | HP_Max | EXP_to_Next |
+|---:|---:|---:|
+| 37 | 6636 | 95577 |
+| 38 | 6833 | 100411 |
+| 39 | 7031 | 105354 |
+| 40 | 7230 | 110406 |
+
+  野外怪 Lv.37–39 與推薦等級差 ≤3，無經驗衰減疑慮（低 8 級以上才衰減至 10%）；素材針葉硬木／黑岩重鐵／湖底銀沙屬 Act III，不越幕；旅店 480 Col 在 Act III 350–650 區間。
+- **劍技 Frame Data**（LA《落花鍛》）：`{skill_id: skill-f023-camellia-forge, weapon_type: one_hand_sword, required_proficiency: 350, trail_color: "青藍銀白", pre_motion_ms: 320, post_motion_delay_ms: 900, hits: [{at_ms: 0, damage_mult: 1.15, damage_type: slash}, {at_ms: 420, damage_mult: 1.30, damage_type: slash}], hitstop_ms: 55}`；硬直 0.9 s 在 0.4–1.8 s 規範內，無冷卻條（平衡靠硬直），不新增 Unique Skill。
+- **Zone tags**：鍛冶橫丁／炭窯村／花原驛 = `safe_zone`；山茶花原／黑岩丘陵 = `field`；血眼塔 = `labyrinth`（非 anti_crystal_zone，結晶可用；語音指令、目的地須已去過）。
+- **Tech 段**（TECH_STACK_AND_ENGINE_MANUAL）：Three.js WebGPURenderer + TSL（降級 WebGL2）；Rapier3D WASM 物理讀 environment.yaml friction（0.60–0.78）；TypeScript + Vite；Tripo3D/Meshy 建模 → 減面 → Mixamo 綁骨 → gltf-transform → .glb（Boss 2–5 MB、外部託管 manifest 登記，不直接 commit 大模型）；Web Audio HRTF 讀 spatial_acoustics，引用既有 SFX ID `craft-anvil-strike`／`craft-quench-steam`／`combat-switch-dash` 與 BGM ID `bgm-teleport-plaza`／`bgm-boss-cleared`；單層 Draw Calls <120、目標 60 fps、換層 dispose；world_flags 可存檔（save-schema）。
+- **六維自評**（NARRATIVE_CRAFT_STANDARD）：十幕契合 17/20、五感物理 16/20、劇情張力 15/20、互動可玩 12/15、跨層伏筆 13/15、零水文 8/10，合計 **81/100**（Signature 層密度；深化目標補主線長劇本與劍技表）。
