@@ -136,3 +136,38 @@ acoustic_attenuation_db_per_10m:
   floria_plaza: 4
   giant_flower_forest: 11
   labyrinth: 3
+zones:
+  - zone_id: "floor-047-floria-town"
+    zone_tag: "safe_zone"
+    name_zh: "芙洛莉亞主街區"
+    name_en: "Floria Town"
+    spawn: true
+    spawn_point: "Floria Teleport Gate Plaza"
+  - zone_id: "floor-047-honeybell-village"
+    zone_tag: "safe_zone"
+    name_zh: "蜜鐘村"
+    name_en: "Honeybell Village"
+    spawn: false
+  - zone_id: "floor-047-hill-of-memories"
+    zone_tag: "field"
+    name_zh: "回憶之丘"
+    name_en: "Hill of Memories"
+    spawn: false
+  - zone_id: "floor-047-giant-flower-forest"
+    zone_tag: "field"
+    name_zh: "巨大花之森"
+    name_en: "Forest of Giant Flowers"
+    spawn: false
+  - zone_id: "floor-047-labyrinth"
+    zone_tag: "labyrinth"
+    name_zh: "花冠迷宮塔"
+    name_en: "Coronet Labyrinth"
+    spawn: false
+map_space:
+  topology: "Floria center-south; Hill of Memories south; Giant Flower Forest north; labyrinth northeast"
+  diameter_km: 5.4
+  steel_visibility_percent: 35
+  connections:
+    - {from: "floor-047-floria-town", to: "floor-047-hill-of-memories", via: "south gate arch, stream bridge, red-brick path"}
+    - {from: "floor-047-floria-town", to: "floor-047-giant-flower-forest", via: "north flower hills"}
+    - {from: "floor-047-floria-town", to: "floor-047-labyrinth", via: "northeast supply road"}
