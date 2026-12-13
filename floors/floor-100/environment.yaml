@@ -1,0 +1,105 @@
+# 第 100 層全感官環境規格（Floor 100 Sensory Environment Spec）
+# 感官核心（本計畫原創）：紅、靜、回聲。紅玉霞光、風停之後的靜、空殿裡走得比人遠的腳步聲。
+# 考據錨點：紅玉宮為 100 層頂點（原作正典，內部未描寫）；Heavenly Garden（關鍵鬥士）、
+# Corridor to the Throne / Throne（虛空斷章）為地名考據；以下參數與分區皆為本計畫原創。
+floor: 100
+zone_id: "floor-100-ruby-palace"
+zone_name: "紅玉宮與天空庭園"
+human_curator: "@roblox01011"
+ai_assisted: true
+ai_role: "AI 協助建立五感規格與多區域參數，經層主人工審校"
+
+physics:
+  gravity_m_s2: 9.81
+  atmospheric_pressure_kpa: 93.8
+  air_density_kg_m3: 1.12
+
+climate:
+  base_temp_c:
+    day: 16.0
+    night: 9.0
+  humidity_percent: 38
+  wind:
+    dominant_direction: "none"
+    speed_m_s_range: [0.0, 1.5]
+    gust_character: "與第 99 層的外環強風形成極端對比：本層幾乎無風。庭園上空僅有極緩慢的熱對流，花瓣落下時近乎垂直；偶爾雲海翻湧越過樓層邊緣，帶來一陣帶臭氧味的冷霧，數分鐘後散去，靜默重新合攏（本計畫原創）"
+  weather_cycle:
+    - state: "eternal_dawn_clear"
+      probability: 0.75
+    - state: "cloud_sea_mist"
+      probability: 0.20
+    - state: "ruby_glow_peak"
+      probability: 0.05
+
+lighting:
+  sky_dome_ceiling_height_m: 200
+  sunlight_kelvin_noon: 4600
+  sunset_kelvin: 2400
+  night_ambient_source: "無真正夜晚：人工天穹維持永恆晨曦（Act X 基調），最暗時段僅降至深藍紫色暮光，紅玉宮石材自帶的紅色反光成為主要光源，庭園石燈籠由園丁逐一點亮（本計畫原創）"
+  steel_castle_visibility: "100%（Act X 鋼鐵與神殿合一）：紅玉宮的鍛金鋼骨拱門、彩繪玻璃天穹與外露鉚接鋼柱無處不在；站在庭園邊緣俯瞰，可見下方九十九層的鋼鐵骨架與雲海，抬頭則是無遮蔽的天空——這是整座城唯一頭頂沒有上一層的地方（本計畫原創描寫）"
+
+# 多區域感官規格（本計畫原創分區；地名考據見檔頭）
+zones:
+  - zone_id: "floor-100-gate-plaza"
+    zone_name: "轉移門廣場與前線休整點"
+    wind_speed_m_s_range: [0.0, 1.0]
+    ambient_temp_c: 16.0
+    dominant_sounds: ["轉移門啟動的低鳴", "維修台的打鐵聲", "熱食鍋的沸騰聲", "壓低的人聲"]
+    dominant_scents: ["熱湯與烤餅", "炭火", "皮革護甲油"]
+    tactile_note: "白石廣場被晨曦曬得微溫，石亭陰影裡涼意明顯；安全區的空氣聞起來像第 99 層終焉之鎮"
+  - zone_id: "floor-100-heavenly-garden"
+    zone_name: "天空庭園（Heavenly Garden）"
+    wind_speed_m_s_range: [0.0, 1.5]
+    ambient_temp_c: 17.0
+    dominant_sounds: ["花瓣落地的幾乎無聲", "淺水池的細小水聲", "園丁修剪枝葉的剪刀聲", "遠處雲海的低沉翻湧"]
+    dominant_scents: ["紅花的濃郁甜香", "濕潤土壤", "淺水池的清水氣息"]
+    tactile_note: "花壇土壤柔軟微濕，白石步道光滑溫潤；涼亭石椅帶著晨曦的溫度"
+  - zone_id: "floor-100-palace-hall"
+    zone_name: "紅玉宮前廳與王座迴廊（Corridor to the Throne）"
+    wind_speed_m_s_range: [0.0, 0.2]
+    ambient_temp_c: 14.0
+    dominant_sounds: ["腳步聲的長回聲", "衣物摩擦聲被放大", "立柱間極輕的空氣流動聲"]
+    dominant_scents: ["冷石材的礦物氣息", "極淡的紅玉石粉塵味"]
+    tactile_note: "紅玉色石材冰涼堅硬，表面打磨至能映出人影；迴廊越往深處溫度越低"
+  - zone_id: "floor-100-throne"
+    zone_name: "王座之間（Throne）"
+    wind_speed_m_s_range: [0.0, 0.0]
+    ambient_temp_c: 13.0
+    dominant_sounds: ["劍擊聲的莊嚴長殘響", "呼吸聲", "最終階段回聲消失後的絕對靜默"]
+    dominant_scents: ["冷石材", "金屬摩擦的焦味", "皮革與汗"]
+    tactile_note: "白石地面冰涼，摩擦力高、適合急停轉向；王座高台石階邊緣已被磨圓"
+
+sensory_details:
+  olfactory_scents:
+    - source: "天空庭園紅花花壇"
+      intensity: 0.65
+      note: "濃郁而乾淨的甜香，無風時在花壇上方凝成一層看不見的香氣穹頂，走出花壇範圍便驟然消失"
+    - source: "紅玉宮前廳"
+      intensity: 0.3
+      note: "冷石材與極淡石粉的礦物氣息，吸氣時鼻腔微涼，與庭園花香形成門內門外的分界"
+    - source: "前線休整點"
+      intensity: 0.5
+      note: "熱湯、烤餅與炭火——全層唯一「有人味」的角落，氣味本身就是安全區的標記"
+    - source: "雲海冷霧"
+      intensity: 0.35
+      note: "高空臭氧與濕冷水氣，冷霧越過邊緣時短暫覆蓋庭園，花香被壓低，數分鐘後散去"
+  tactile_surfaces:
+    - material: "紅玉色宮殿石材"
+      friction: 0.72
+      temperature_feel: "終年冰涼，晨曦直射處僅微溫；掌心貼上能感到石材深處的寒意"
+      footstep_feedback: "腳步聲清脆且回聲極長，前廳中一步能聽見三次反射"
+    - material: "天空庭園白石步道"
+      friction: 0.68
+      temperature_feel: "被永恆晨曦曬得溫潤，赤腳也不涼"
+      footstep_feedback: "聲音被花壇土壤吸收大半，只剩鞋底與石面的輕響"
+    - material: "王座之間白石地面"
+      friction: 0.8
+      temperature_feel: "冰涼堅硬，跪地或倒地時寒意直接透入"
+      footstep_feedback: "急停時靴底與石面摩擦出短促尖聲，是殿內最清晰的走位訊號"
+  soundscape_layers:
+    ambient_bed: "近乎無聲的底噪：雲海在樓層邊緣下方極遠處翻湧的低鳴，音量低到需要屏息才聽得見；這是第 99 層強風與鐘聲的反面"
+    midground_events:
+      - "天空庭園淺水池的細小水聲與園丁的剪刀聲，節奏緩慢規律"
+      - "前線休整點的打鐵聲與人聲，僅在廣場範圍可聞，走進庭園便消失"
+      - "紅玉宮內腳步與衣物摩擦的回聲，越接近王座之間回聲越短、越沉"
+    spatial_acoustics: "庭園開闊吸音、聲音衰減快；前廳與王座迴廊為長殘響石室，劍擊聲反射形成聽覺前搖（比視覺早半拍）；王座之間最終階段回聲被抽空，只剩直達聲——靜默本身成為高潮訊號（與 boss.md、audio.md 連動，本計畫原創）"
