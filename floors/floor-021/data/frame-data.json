@@ -1,0 +1,20 @@
+{
+  "floor": 21,
+  "fps": 60,
+  "note": "Frame data original design; no magic. Floor 21 has no canon/game depiction (Integral Factor not implemented; ALO New Aincrad golem not used). pre_motion_ms/post_motion_delay_ms in milliseconds; other *_s fields remain seconds. Player skill_id format skill-f021-<slug>.",
+  "boss_skills": [
+    {"id": "baren_tail_wave", "name_zh": "尾拍浪", "phase": [1, 2, 3], "pre_motion_ms": 1000, "active_s": 0.4, "post_motion_delay_ms": 900, "hits": 1, "damage_mult": 1.2, "damage_pct_hp": {"tank": 0.14, "non_tank": 0.26}, "hitstop_s": 0.06, "switch_window_s": 0.9, "telegraph": "tail raised, water sound stops", "counter": "behind stone pillar or shoal high ground; shield block then Switch to tail root"},
+    {"id": "baren_log_sweep", "name_zh": "抱木橫掃", "phase": [1, 2, 3], "pre_motion_ms": 1200, "active_s": 0.5, "post_motion_delay_ms": 1100, "hits": 1, "damage_mult": 1.4, "damage_pct_hp": {"tank": 0.18, "non_tank": 0.34}, "hitstop_s": 0.08, "switch_window_s": 1.1, "telegraph": "grabs log, body half-turns", "counter": "melee back-jump; ranged focus log to interrupt early (throwing blades only, no bows)"},
+    {"id": "baren_dive_charge", "name_zh": "潛水突襲", "phase": [1, 2, 3], "pre_motion_ms": 800, "active_s": 0.6, "post_motion_delay_ms": 700, "hits": 1, "damage_mult": 1.1, "damage_pct_hp": {"tank": 0.12, "non_tank": 0.22}, "hitstop_s": 0.05, "switch_window_s": 0.7, "telegraph": "submerges, only water ripples remain", "counter": "leave channel or grip handrail pillar; ripple direction is attack direction"},
+    {"id": "baren_dam_breach", "name_zh": "決堤", "phase": [2, 3], "pre_motion_ms": 1500, "active_s": 2.0, "post_motion_delay_ms": 1800, "hits": 3, "damage_mult": 0.8, "damage_pct_hp_raidwide": [0.25, 0.4], "hitstop_s": 0.04, "switch_window_s": 1.8, "telegraph": "bites dam segment, cracking sound", "counter": "high ground or grip pillar; boss stranded briefly after water drops"},
+    {"id": "baren_final_slam", "name_zh": "全場蓄壓拍水", "phase": [3], "pre_motion_ms": 2000, "active_s": 1.0, "post_motion_delay_ms": 6000, "hits": 1, "damage_mult": 3.0, "damage_pct_hp_unmitigated": {"tank": [0.7, 0.95], "non_tank": ">=1.0"}, "hitstop_s": 0.12, "switch_window_s": 6.0, "telegraph": "climbs sluice top, channel water visibly drawn down", "counter": "behind pillar or focus tail root to interrupt -> 6s stranded (LA window)", "interruptible": "focus tail root during pre_motion -> 6s stagger (LA window)"}
+  ],
+  "player_sword_skills_recommended": [
+    {"id": "dagger_homewater_thrust", "skill_id": "skill-f021-homewater-thrust", "name_zh": "短劍・歸潮突刺【本計畫原創】", "weapon_class": "dagger", "proficiency_min": 250, "pre_motion_ms": 320, "active_s": 0.3, "post_motion_delay_ms": 650, "hits": 2, "damage_mult": 1.5, "hitstop_s": 0.07, "glow_color": "pale_aqua", "note": "修壩/擱淺期打腹部弱點的 Switch 爆發技"},
+    {"id": "thrown_blade_sluice_pin", "skill_id": "skill-f021-thrown-blade-sluice-pin", "name_zh": "投擲刃・閘栓點射【本計畫原創】", "weapon_class": "throwing_blade", "proficiency_min": 180, "pre_motion_ms": 300, "active_s": 0.2, "post_motion_delay_ms": 500, "hits": 1, "damage_mult": 0.9, "hitstop_s": 0.03, "glow_color": "pale_cyan", "note": "命中閘門機關或抱木橫掃的原木；遠程僅投擲刃，無弓箭"},
+    {"id": "shield_switch_brace", "skill_id": "skill-f021-shield-switch-brace", "name_zh": "盾衛 Switch 頂盾【本計畫原創】", "weapon_class": "shield", "proficiency_min": 120, "pre_motion_ms": 280, "active_s": 0.5, "post_motion_delay_ms": 600, "hits": 0, "damage_mult": 0, "hitstop_s": 0.05, "switch_window_s": 0.6, "glow_color": "amber", "note": "格擋尾拍浪後交棒近戰組打尾根"}
+  ],
+  "proficiency_range": [0, 1000],
+  "stagger_rule_s": [0.4, 1.8],
+  "cooldown_bars": "none (post-motion is the cost)"
+}

@@ -97,6 +97,7 @@ human_curator: "@roblox01011"
 ## 深化規格索引（合規修正）
 
 - `design-spec.yaml`：EXP/HP 實算、收入≈旅館中位×50、base_col、Boss 傷害 %HP、tech 段（Three.js WebGPU+TSL/Rapier3D/Tripo3D）、zone/anti_crystal、NPC package_stack＋知識三級
+- `data/frame-data.json`：Boss 五招＋推薦劍技幀數據（pre_motion_ms/post_motion_delay_ms 毫秒、damage_mult、hitstop、Switch 窗口；玩家劍技 skill_id 為 `skill-f021-<slug>`）【本計畫原創】
 - 聖經對照與六維自評 95/100 見 PR #92 留言對照表
 
 ## AI 協作揭露

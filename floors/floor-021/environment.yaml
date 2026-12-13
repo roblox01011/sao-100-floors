@@ -76,3 +76,15 @@ sensory_details:
     - 苗圃村的木工敲擊
     - 記名牆邊的低聲交談
     spatial_acoustics: 橋洞下水聲有延遲回音，可用聲音判讀水位格數；針葉林緣聲音被松針吸收，距離感變鈍
+# zones：引擎載入用（與 README 地圖 / design-spec 對齊）【本計畫原創】
+zones:
+  - {id: "z_f021_homewater", tag: "safe_zone", name_zh: "歸水鎮", spawn: true}
+  - {id: "z_f021_nursery_village", tag: "safe_zone", name_zh: "苗圃村", spawn: false}
+  - {id: "z_f021_sluice_station", tag: "safe_zone", name_zh: "閘口站", spawn: false}
+  - {id: "z_f021_aqueduct_channel", tag: "field", name_zh: "拱橋水道", spawn: false}
+  - {id: "z_f021_conifer_edge", tag: "field", name_zh: "針葉林緣", spawn: false}
+  - {id: "z_f021_ebbtide_shoal", tag: "field", name_zh: "退水灘", spawn: false}
+  - {id: "z_f021_sunlit_clearing", tag: "field", name_zh: "陽光林隙", spawn: false}
+  - {id: "z_f021_sluice_tower", tag: "labyrinth", name_zh: "閘門塔", spawn: false}
+  - {id: "z_f021_boss_room", tag: "anti_crystal", name_zh: "Boss房", spawn: false, diameter_m: 55, ceiling_m: 20}
+  - {id: "z_f021_clock_layer", tag: "field", name_zh: "水鐘夾層（隱藏，靜水期開放）", spawn: false}
