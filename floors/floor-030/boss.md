@@ -78,3 +78,18 @@ human_curator: "@roblox01011"
 
 - **常規掉落**：黑岩重鐵 ×3–5、湖底銀沙 ×2–4、針葉硬木 ×4–6、狼王利齒 ×0–1、銀紋合金錠 ×1–2。
 - **Last Attack Bonus**（rarity: LastAttackBonus）：**第三十鐘的回報鈴**——黑岩鋼小鈴，裝備者所在隊伍使用回報暗號時，鐘聲提示更清楚；每日第一次在野外迷路時，鈴聲會指向最近的安全區方向。只作導航與回報輔助，不傳送、不回復、不越階。
+
+## 6. Boss 傷害 %HP 參數塊（本計畫原創）
+
+分母＝同層合格裝備最大 HP，減傷前；正典傷害 % 查無。第 30 層為十倍數層（Boss 次強錨點），非四分之一層，tankbuster 未減傷坦 70–95%，不套四分之一層 ≥100% 規格。
+
+```yaml
+boss_damage_pct_hp:
+  auto_attack: {tank: "0.05-0.12", non_tank: "0.15-0.30"}
+  raidwide: "0.25-0.40"
+  tankbuster_unmitigated: {tank: "0.70-0.95", non_tank: ">=1.0"}
+  quarter_floor_tankbuster: ">=1.0 (不適用本層，僅 25/50/75)"
+  mechanic_fail: "0.50-1.00"
+  telegraph_s: {light: "0.3-0.6", heavy: "1.0-1.5", arena: "2.5-4.0", recovery: "0.5-1.0", lethal_min: 1.5}
+  enrage: {type: soft, per_hp_bar: "+10-15% dmg/atk_speed", canon: "查無，本計畫原創"}
+```
