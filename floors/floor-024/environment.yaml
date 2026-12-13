@@ -14,9 +14,11 @@ physics:
   note: "Act III 中下層高度；水域移動與落水攀橋為主要物理負擔【本計畫原創】"
 
 climate:
-  base_temp_c:
-    day: 20.0
-    night: 13.0
+  # 統一欄位名 temperature（單位 °C）；alias: base_temp_c（舊欄位名，引擎載入相容註解）
+  temperature:
+    day_c: 20.0
+    night_c: 13.0
+    unit: "°C"
   humidity_percent: 74
   wind:
     dominant_direction: "NE"
