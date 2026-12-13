@@ -63,3 +63,4 @@ human_curator: "@roblox01011"
 - Integral Factor Wiki：Bosses（17F Wex the Extreme Wyrm／Tarkus the Tyrant Tusk） — https://saointegralfactor.fandom.com/wiki/Bosses
 - 專案內部規範：`lore/STRATA_BIBLE.md`（Act II）、`systems/progression-curve.yaml`、`lore/CROSS_FLOOR_THREADS.md`、`templates/`
 - 同批草稿：`~/workspace/sao-floor016-draft/`（第 16 層主題與 `flag_f016_water_ledger_to_f017` 種子）
+- **上層傳聞（原創銜接）**：商隊捎來第 18 層結繩驛（Knotford，絆索濕原與結繩驛鎮）的繩索與濕原補給消息；燼風驛的灰肥與回音帳本將隨 flag_f017_echo_ledger_to_f018 送往結繩驛，換回防潮繩與獸道陷阱材料。
