@@ -258,3 +258,21 @@ human_curator: "@roblox01011"
 | 跨層伏筆與生態聯動 | 15 | 13 | 47 層靈魂之花、雲帆商隊、34/36 接口；34/36 未建故為預留接口 |
 | 零水文精煉密度 | 10 | 8 | 規格表為主；README 敘事段仍可再壓縮 |
 | **總分** | **100** | **88** |  |
+
+### 8.10 第二輪深挖對照補完（reference-pack-2 A35＋C 組＋查無清單）
+
+**正典／非正典／查無分層（明寫，不補猜）**
+- 【正典】Mishe 密歇、迷路森林（本層北部）、風見雞亭起司蛋糕、醉狂猿人、背教者尼可拉斯（聖誕事件 Boss，非守層 Boss）、還魂聖晶石約十秒限制、畢娜之心、泰坦之手事件、靈魂之花在 47 層。
+- 【非正典・Integral Factor】35F 野外 Path of Sunlight／Path of Moonlight、地下城 Scholar's Cloister（Boss Omnivorous Chimera）、樓層 Boss Stig the Sticky Thing、全層弱點斬擊＋聖——**皆 IF 原創，本層不採用、不混入正典**；本層守層 Boss 巴魯加為【本計畫原創】。
+- 【查無】Mishe 語源官方查無（不編語源）；風見雞亭 NPC 店主名查無（瑪塔為原創）；森林氣味描寫查無明文（松脂味等屬設計參考）；桐人救場劍技招名查無明示（不編）；克萊因是否使用還魂聖晶石正典查無；轉移／回復結晶 NPC 售價原作未明示（本層定價皆原創標註）；劍技毫秒幀數據原作未公開（boss.md 幀表全屬原創）；EXP／HP 官方公式未公開（§8.1 為 repo 專案曲線）。
+- 畢娜之心復活期限：小說敘述三至四日、版本有差異，本層以三日為準並註明版本差；逾期道具名變「遺骸（Remains）」。
+
+**劍技規格補註（C 組 §6）**：機制骨架為正典——Pre-Motion 辨識→專屬光色→系統輔助→Post-Motion 硬直（等級越高硬直越長）→Cooling 期間同技不可再用、他技可用。本層幀表 ms 數字為原創；短劍流派參考 Armor Pierce／Side Bite／Sonic Resonance 屬遊戲非正典參考。光色原則：正典已定色照抄，查無者原創定色、同武器系同色相家族。
+
+**NPC 五類正典邊界（C 組 §8）**：1–3 類有原作實例；4 類城鎮衛兵、5 類 AI 攻略夥伴原作無直接對應（安全圈靠防犯罪代碼、夥伴為真人玩家），屬專案設計擴充，不稱正典。面數預算：核心 NPC 15k–30k、群眾 5k–10k 三角面；Mixamo 人形骨架。
+
+**美術 PBR／色溫（C 組 §9）**：metalness 近乎二值。濕鵝卵石街道 roughness 0.10–0.30／metalness 0；乾石材白牆 0.80–0.95／0；風化樹皮 0.70–0.90／0；拉絲鋼（迷宮鋼肋）0.25–0.45／1.0；氧化鐵件 0.55–0.80。主光正午 5,400–5,800K、林間光約 4,300K、旅店燭火 1,800K、夜間窗光 2,700K、Boss 房冷光 8,000K 級。ORM 合通道（R=AO、G=Roughness、B=Metalness），roughness 貼圖勿設 sRGB。
+
+**技術實作要點（C 組 §10）**：Three.js `three/webgpu` 入口，`WebGPURenderer` 後須 `await renderer.init()`；TSL NodeMaterial（emissiveNode 光軌、positionNode 怪物消散、roughnessNode 濕滑聯動），不支援 ShaderMaterial／EffectComposer，後處理走 PostProcessing 節點鏈；鎖定 three 版本。Rapier3D：`@dimforge/rapier3d-compat`、`await RAPIER.init()`、Kinematic Character Controller（offset 0.01）、劍技 swept capsule、突進技 CCD、換層 `world.free()` 防 WASM 洩漏。
+
+**經濟錨（C 組 §5）**：貨幣 Cor 珂爾，幣面額 100／250／500／1000；NPC 收購價固定維持幣值。本層旅店 600–1,100 Col／晚、森林地圖高價皆為【原創定價】，以 progression 帶與「旅館一晚」單位感校準。
