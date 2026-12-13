@@ -1,0 +1,59 @@
+# 第 29 層「灰燼峽與回聲驛」引擎可載入規格【本計畫原創】
+# 原作/Progressive/Integral Factor 對 29 層查無；本檔全部座標、數值、幀數據均為原創校準值。
+floor: 29
+spec_id: "design-spec-floor-029"
+version: "1.1-engine-load"
+human_curator: "@roblox01011"
+ai_assisted: true
+ai_role: "AI 依聖經與 progression-curve 做數值校準，經層主審校"
+canon_status: "original_design_reference"
+frame_rate_basis: 60
+units: {length: "m", time: "s", frame: "1/60s", currency: "Col"}
+source_tiers:
+  canon: "29 層查無描寫；30 層十倍數難度通則；27 層黑貓團、28 層 Waheela 僅氛圍銜接"
+  original: "本檔全部內容"
+progression:
+  strata_act: 3
+  diameter_km: 7.2
+  steel_visibility_percent: 25
+  recommended_level: [44, 47]
+  raid_size: 36
+  formulas:
+    exp_to_next: "round(120 * Lv^1.85)"
+    hp_max: "round(250 + (Lv-1)*140 + (Lv-1)^1.52 * 5.8)"
+    attributes: ["STR", "AGI"]
+    points_per_level: 3
+  level_table:
+    - {level: 44, hp_max: 8033, exp_to_next: 131695}
+    - {level: 45, hp_max: 8236, exp_to_next: 137285}
+    - {level: 47, hp_max: 8644, exp_to_next: 148786}
+  metal_tier: "黑岩鋼 / 銀紋合金"
+  inn_night_col: [420, 620]
+map:
+  coordinate_system: {origin: "回聲驛轉移門廣場", x: "東正", z: "南正", y_up: true, scale: "1 unit = 1 m"}
+  nodes:
+    - {id: teleport_gate, name_zh: "轉移門", pos: [0, 0, 0], zone_tag: safe_zone, radius_m: 18, spawn: safe}
+    - {id: echovar, name_zh: "回聲驛 Echovar", pos: [0, 0, 60], zone_tag: safe_zone, radius_m: 220, spawn: safe}
+    - {id: ashen_canyon, name_zh: "灰燼峽", pos: [900, 10, -300], zone_tag: field, radius_m: 900}
+    - {id: pine_edge, name_zh: "松緣哨站", pos: [-1100, 5, 400], zone_tag: field, radius_m: 300}
+    - {id: silent_cave, name_zh: "無聲洞", pos: [500, -5, 700], zone_tag: field, radius_m: 80}
+    - {id: echo_labyrinth, name_zh: "回聲迷宮塔", pos: [1900, 20, -600], zone_tag: labyrinth, radius_m: 260}
+    - {id: boss_arena, name_zh: "坎農聲學廳", pos: [1900, 60, -600], zone_tag: labyrinth, diameter_m: 42, ceiling_m: 19}
+  fog_of_war: "初抵僅亮回聲驛；峽谷/迷宮親踏或購買測繪圖解鎖"
+economy:
+  per_floor_income_baseline: "inn_median * 50 ≈ 26000 Col"
+  base_col: "30 * 1.035^(floor-1) ≈ 79"
+  faucet_sink_ratio: [1.05, 1.15]
+boss:
+  boss_id: "boss-floor-029"
+  hp_bars: 6
+  damage_pct_hp: {auto_attack: {tank: "0.05-0.12", non_tank: "0.15-0.30"}, heavy: {tank_unmitigated: "0.70-0.95", non_tank: ">=1.0"}, raidwide: "0.25-0.40"}
+  telegraph_s: {heavy: "1.0-1.5", recovery: "0.5-1.0"}
+tech:
+  renderer: "Three.js WebGPURenderer + TSL (WebGL2 fallback)"
+  physics: "Rapier3D WASM"
+  assets: "Tripo3D -> Mixamo -> gltf-transform .glb"
+  streaming: "single-shell floor streaming, dispose on unload"
+cross_floor:
+  flags_produced: ["flag_f029_echo_bell_rung", "flag_f029_unfinished_route_to_f030", "flag_f029_boss_cleared"]
+  next_floor: "30 聽雨驛（接口，不定義）"

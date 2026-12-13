@@ -88,3 +88,11 @@ sub_zones:
     humidity_percent: 55
     visibility_m: 60
     echo_delay_s: 0.4
+
+# 引擎載入 zones（與 sub_zones 對應，含 safe spawn）【本計畫原創】
+zones:
+  - {zone_id: "echo-post", zone_tags: ["safe_zone"], spawn: safe, spawn_point: [0, 0, 0]}
+  - {zone_id: "ashen-canyon", zone_tags: ["field"], spawn: none}
+  - {zone_id: "pine-edge", zone_tags: ["field"], spawn: none}
+  - {zone_id: "silent-cave", zone_tags: ["field"], spawn: none}
+  - {zone_id: "echo-labyrinth", zone_tags: ["labyrinth"], spawn: none}

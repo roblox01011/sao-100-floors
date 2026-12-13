@@ -1,0 +1,85 @@
+{
+  "floor": 29,
+  "note": "frame data are original project calibration; canon publishes no millisecond values",
+  "skills": [
+    {
+      "skill_id": "sword-vertical-square",
+      "weapon_type": "one_handed_sword",
+      "required_proficiency": 200,
+      "trail_color": "#60C8FF",
+      "pre_motion_ms": 220,
+      "post_motion_delay_ms": 620,
+      "hits": [
+        {
+          "at_ms": 260,
+          "damage_mult": 1.15,
+          "damage_type": "slash",
+          "root_impulse": [
+            0,
+            0,
+            1.8
+          ],
+          "hitbox": "arc_vertical_up",
+          "hitstop_ms": 35
+        },
+        {
+          "at_ms": 430,
+          "damage_mult": 1.15,
+          "damage_type": "slash",
+          "root_impulse": [
+            0,
+            0,
+            1.2
+          ],
+          "hitbox": "arc_horizontal_r",
+          "hitstop_ms": 35
+        },
+        {
+          "at_ms": 610,
+          "damage_mult": 1.25,
+          "damage_type": "slash",
+          "root_impulse": [
+            0,
+            0,
+            1.2
+          ],
+          "hitbox": "arc_vertical_dn",
+          "hitstop_ms": 40
+        },
+        {
+          "at_ms": 820,
+          "damage_mult": 1.65,
+          "damage_type": "slash",
+          "root_impulse": [
+            0,
+            0,
+            2.4
+          ],
+          "hitbox": "arc_horizontal_l",
+          "hitstop_ms": 65
+        }
+      ]
+    },
+    {
+      "skill_id": "sword-vertical",
+      "weapon_type": "one_handed_sword",
+      "required_proficiency": 1,
+      "pre_motion_ms": 150,
+      "post_motion_delay_ms": 320,
+      "hits": [
+        {
+          "at_ms": 180,
+          "damage_mult": 1.0,
+          "damage_type": "slash",
+          "root_impulse": [
+            0,
+            0,
+            1.0
+          ],
+          "hitbox": "arc_vertical_dn",
+          "hitstop_ms": 25
+        }
+      ]
+    }
+  ]
+}
