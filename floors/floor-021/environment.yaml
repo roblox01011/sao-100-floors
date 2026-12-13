@@ -1,0 +1,78 @@
+# 第 21 層全感官環境規格【本計畫原創】
+# Act III 開幕層：針葉林碧湖前奏、鋼鐵可見度約 25%
+# 原作與 Integral Factor 皆無本層設定，數值全為本計畫原創，送交社群審核
+floor: 21
+zone_id: floor-021-homewater
+zone_name: 歸水鎮與引水台地
+human_curator: '@roblox01011'
+ai_assisted: true
+ai_role: AI 協助生成環境感官參數，送交社群審核
+physics:
+  gravity_m_s2: 9.81
+  atmospheric_pressure_kpa: 95.8
+  air_density_kg_m3: 1.14
+  note: 水流推擠、水壓、虹吸與閘門配重皆為物理作用，無魔法
+climate:
+  base_temp_c:
+    day: 21.0
+    night: 12.5
+  humidity_percent: 68
+  wind:
+    dominant_direction: NW
+    speed_m_s_range:
+    - 1.5
+    - 5.0
+    gust_character: 西北風帶松脂與水氣，拱橋橋洞下形成涼風走廊
+  weather_cycle:
+  - state: clear_pine_breeze
+    probability: 0.55
+  - state: mist_over_channel
+    probability: 0.3
+  - state: sudden_shower
+    probability: 0.15
+  water_clock_cycle:
+    period_min: 100
+    phases:
+    - 蓄水期25分（灌溉與水車）
+    - 放水期30分（水道通行、迷宮退水）
+    - 退水期25分（沉砂採集窗口）
+    - 靜水期20分（維修窗口、夜行怪）
+    note: 重力引水與閘門排程的物理循環，無魔法
+lighting:
+  sky_dome_ceiling_height_m: 360
+  sunlight_kelvin_noon: 5600
+  sunset_kelvin: 2800
+  night_ambient_source: 水鐘柱刻度微光、長住木屋街的窗燈與水面倒影
+  steel_castle_visibility: 約 25%：引水拱橋橋墩外露鉚接鋼骨、主閘門整面鋼製閘板與配重鏈條
+sensory_details:
+  olfactory_scents:
+  - source: 針葉林緣
+    intensity: 0.6
+    note: 松脂與濕泥土，越往北越濃，預告上層
+  - source: 歸水鎮水道
+    intensity: 0.5
+    note: 清水、木頭與炊煙，鎮內最安心的味道
+  - source: 退水灘
+    intensity: 0.4
+    note: 沉砂與水草的腥甜，退水期最明顯
+  tactile_surfaces:
+  - material: 歸水鎮木棧道
+    friction: 0.62
+    temperature_feel: 橋洞下陰涼，曬到太陽的木板溫潤
+    footstep_feedback: 木板輕響，橋下水聲回應
+  - material: 針葉林緣松針地
+    friction: 0.5
+    temperature_feel: 厚軟微濕
+    footstep_feedback: 悶軟無聲，適合潛行也容易被伏擊
+  - material: 退水灘沉砂
+    friction: 0.45
+    temperature_feel: 濕涼，踩下去微微下陷
+    footstep_feedback: 黏滯，劍技突進距離縮短
+  soundscape_layers:
+    ambient_bed: 引水拱橋的滴水計時聲、水車轉動與遠處閘門鏈條聲
+    midground_events:
+    - 水鐘柱換格的輕響
+    - 銀魚洄游的躍水聲
+    - 苗圃村的木工敲擊
+    - 記名牆邊的低聲交談
+    spatial_acoustics: 橋洞下水聲有延遲回音，可用聲音判讀水位格數；針葉林緣聲音被松針吸收，距離感變鈍
