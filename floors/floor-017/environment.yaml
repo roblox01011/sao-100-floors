@@ -140,3 +140,33 @@ world_flag_hooks:
     effect: "本層主線：蒸汽／水位帳本校準完成，脈動表公開，商隊班次穩定"
   - flag: "flag_f017_echo_ledger_to_f018"
     effect: "啟向第 18 層：Boss 擊破後回音地圖、灰肥補給清單與獸道紀錄送往上層測繪隊；不預設第 18 層主題"
+
+# 深化補齊：引擎可載欄位（本計畫原創）
+mist_system:
+  type: "steam_condensation"
+  visibility_m_range: [40, 220]
+  driven_by: "geothermal_pulse_phase"
+  note: "高壓階段蒸汽幕能見度降至下限，聽音判路取代目視；濃霧使腳步聲雙倍衰減"
+spatial_acoustics:
+  echo_tube_array:
+    decay_db_per_10m: 2.5
+    reverb_tail_s: 3.8
+    hrtf_sources: 24
+  forest:
+    decay_db_per_10m: 6.0
+    reverb_tail_s: 0.9
+  labyrinth:
+    decay_db_per_10m: 3.2
+    reverb_tail_s: 2.6
+zone_tags:
+  safe_zone: ["cinderpost", "steam_nursery", "obsidian_watch"]
+  field: ["eruptide_grove", "eruptide_forest", "ashfall_fields", "echo_tubes", "geothermal_springs"]
+  labyrinth: ["eruptide_echo_tower", "boss_steam_hall"]
+  anti_crystal_zone: []
+fog_of_war:
+  initial_unlock: ["teleport_gate", "cinderpost"]
+  unlock_by: "visit_or_map_scroll"
+spawn:
+  safe_zone_spawn: "cinderpost"
+  respawn_point: "teleport_gate"
+  note: "玩家抵達與重生點僅燼風驛轉移門 safe_zone"
