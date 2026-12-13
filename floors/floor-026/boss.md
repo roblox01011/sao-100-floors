@@ -1,7 +1,11 @@
 ---
 floor: 26
-boss_name_zh: "雙首誓約者・加爾姆"
-boss_name_en: "Garm, the Twin-Headed Oathkeeper"
+last_attack_bonus: "誓鐘雙刃（短劍，Switch 後首擊加成）【本計畫原創】"
+weaknesses: ["情報驗證喊話", "Switch 夾擊", "鐘聲音高辨識"]
+archetype: "巨獸"
+boss_id: "boss-floor-026"
+boss_name_zh: "雙首誓約者・奧思貝爾"
+boss_name_en: "Oathbell, the Twin-Headed Oathkeeper"
 canon_status: "本計畫原創（原作查無第 26 層守層 Boss；25 層雙頭巨人為原作錨點，本 Boss 是其原創呼應，非同一隻）"
 hp_bars: 5
 recommended_raid_size: 36
@@ -9,7 +13,7 @@ recommended_level: "40-44"
 ai_assisted: true
 ---
 
-# 守層 Boss：雙首誓約者・加爾姆
+# 守層 Boss：雙首誓約者・奧思貝爾
 
 > 兩顆頭，一顆說真話，一顆說假話——25 層的教訓被鑄進了 Boss 機制：你必須驗證情報，才能決定打哪邊。
 

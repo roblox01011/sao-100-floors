@@ -1,5 +1,8 @@
 ---
 floor: 26
+character_id: "npc_f026_elsa_bellkeeper"
+home_floor: 26
+is_ai_npc: true
 npc_name_zh: "艾爾莎・守鐘人"
 npc_name_en: "Elsa the Bellkeeper"
 canon_status: "本計畫原創 NPC（原作查無此人）"

@@ -1,5 +1,8 @@
 ---
 floor: 26
+character_id: "npc_f026_bram_verifier"
+home_floor: 26
+is_ai_npc: true
 npc_name_zh: "布拉姆・驗證師"
 npc_name_en: "Bram the Verifier"
 canon_status: "本計畫原創 NPC（原作查無此人）"

@@ -1,5 +1,8 @@
 ---
 floor: 26
+character_id: "npc_f026_yuna_roster"
+home_floor: 26
+is_ai_npc: true
 npc_name_zh: "尤娜・名冊管理員"
 npc_name_en: "Yuna the Roster Keeper"
 canon_status: "本計畫原創 NPC（原作查無此人）"

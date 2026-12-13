@@ -1,5 +1,8 @@
 ---
 floor: 26
+character_id: "npc_f026_kaito_gate_seeker"
+home_floor: 26
+is_ai_npc: true
 npc_name_zh: "海翔・尋門者"
 npc_name_en: "Kaito the Gate Seeker"
 canon_status: "本計畫原創 NPC（原作查無此人）"

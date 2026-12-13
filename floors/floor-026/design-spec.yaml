@@ -1,0 +1,23 @@
+# 第 26 層設計規格【本計畫原創；原作查無】
+floor: 26
+canon_status: original
+ai_assisted: true
+human_curator: "@roblox01011"
+design_reference: {canon_status: original_design_reference, frame_rate_basis: 60}
+tech: {renderer: "Three.js WebGPU + TSL", physics: "Rapier3D", asset_generation: "Tripo3D"}
+level_band: {field: [34, 42], labyrinth: [38, 44], boss_raid_safe: [40, 46], center: 40}
+player_hp_formula: "HP_Max(Lv)=round(250+(Lv-1)*140+(Lv-1)^1.52*5.8)"
+player_hp_range: [7230, 8127]
+economy: {income_basis: "每層預期收入 ≈ 旅館中位價 × 50（原創設計假設）", inn_median_col: 450, expected_income_col: 22500}
+boss: {boss_id: "boss-floor-026", name_zh: "雙首誓約者・奧思貝爾", hp_bars: 5, damage_percent_hp: {normal_tank: [5, 12], normal_non_tank: [15, 30], raidwide: [25, 40], tankbuster_unmitigated: [70, 95]}}
+world_flags:
+  - flag_f026_oathbell_rung
+  - flag_f026_gate_rumor_resolved
+  - flag_f026_false_map_exposed
+  - flag_f026_night_city_rumor_to_f027
+  - flag_f026_boss_cleared
+  - flag_f026_roster_wall_updated
+  - flag_f026_info_tier_system_adopted
+  - flag_f026_caravan_seed_to_f027
+place_name_interface: {town_zh: "誓鐘鎮", town_en: "Oathbell Town", note: "原創地名，跨層引用以此為準"}
+six_dimension_self_eval: {strata: 17, sensory: 16, narrative: 17, interaction: 13, cross_floor: 14, no_filler: 8, total: 85}
