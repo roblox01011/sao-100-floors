@@ -41,3 +41,62 @@ sensory_details:
   smells: ["湖水", "蘆葦", "烤魚", "濕木頭"]
   textures: ["濕滑橋板", "粗麻繩", "石基人工島地面"]
   original_note: "以上感官規格均為【本計畫原創】"
+
+# --- 合規補充：zone tags／戰爭迷霧／引擎可載欄位【本計畫原創規格】 ---
+sub_zones:
+  - id: "panareze-main-island"
+    name_zh: "帕納雷澤主城"
+    name_en: "Panareze Main Island"
+    zone_tag: "safe_zone"
+    fog_of_war: "arrive_unlocked"
+  - id: "reed-forge-post-isles"
+    name_zh: "蘆葦島／鍛島／驛島"
+    name_en: "Reed, Forge and Post Isles"
+    zone_tag: "safe_zone"
+    fog_of_war: "unlock_on_first_landing"
+  - id: "shoals-mist-isles-wreck-reef"
+    name_zh: "淺灘島鏈／霧島群／沉船礁"
+    name_en: "Shoals, Mist Isles and Wreck Reef"
+    zone_tag: "field"
+    fog_of_war: "explore_or_buy_chart"
+  - id: "north-isle-labyrinth"
+    name_zh: "北島迷宮塔（含 Boss 房）"
+    name_en: "North Isle Labyrinth Tower"
+    zone_tag: "labyrinth"
+    fog_of_war: "unlock_by_exploration"
+    crystal_use: "allowed"
+  - id: "anchor-chain-graveyard"
+    name_zh: "錨鏈墓場（沉船礁深處菁英區）"
+    name_en: "Anchor-Chain Graveyard"
+    zone_tag: "anti_crystal_zone"
+    fog_of_war: "explore_only"
+    crystal_use: "forbidden"
+    note: "入口有系統警告；須撤出至礁外才能使用結晶【本計畫原創】"
+
+lighting_engine:
+  sky_dome_ceiling_height_m: 380
+  sunlight_kelvin_noon: 5600
+  sunset_kelvin: 3000
+
+mist_system:
+  morning_lake_mist_visibility_m: 120
+  mist_isles_visibility_m: 45
+  note: "濃霧中腳步聲與錨鏈聲雙倍衰減，索敵範圍縮減【本計畫原創】"
+
+friction:
+  wet_pontoon_planks: 0.35
+  stone_island_ground: 0.75
+  reed_mudflat: 0.45
+  labyrinth_wet_stone: 0.55
+
+spatial_acoustics:
+  open_lake_attenuation_db_per_10m: 3
+  mist_attenuation_db_per_10m: 6
+  labyrinth_reverb: "long_wet_stone"
+
+olfactory_scents:
+  - { name: "湖水與蘆葦", intensity: 0.5 }
+  - { name: "烤魚（漁市）", intensity: 0.7 }
+  - { name: "濕木頭與鐵鏈", intensity: 0.4 }
+
+tactile_surfaces: ["濕滑橋板", "石基人工島地面", "蘆葦泥灘", "迷宮濕石", "粗麻繩"]

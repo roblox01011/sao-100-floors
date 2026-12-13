@@ -16,3 +16,12 @@ human_curator: "@roblox01011"
 - **群島探索**：稀疏鋼琴與蘆葦風聲，霧島群加入低音單簧管與遠處錨鏈聲。
 - **迷宮塔**：滴水與鐵鏈的打擊樂層，節奏隨水位機關加速。
 - **Boss 戰**：弦樂撥奏模仿蟹足敲擊，錨鏈橫掃前有金屬刮擦預兆音（與 ≥0.8 秒前搖同步）。
+
+## 合規補充：曲目規格與既有 ID 引用【本計畫原創】
+
+- **主城主題**：BPM 84、3/4 拍、D 大調，木吉他＋手風琴主奏，Loop 點在換橋絞盤聲後第 1 小節；Prompt：`lakeside folk waltz, acoustic guitar and accordion, pontoon creaks and water as percussion, warm morning mist, loopable, no vocals`。
+- **野外晝夜**：白天稀疏鋼琴（BPM 72、4/4、C 大調）；夜間漁火場景降至 BPM 60、低音單簧管；霧島群疊遠處錨鏈聲。
+- **迷宮塔**：滴水與鐵鏈打擊樂（BPM 96），水位機關加速時同步加速。
+- **Boss 雙階段**：Phase 1 弦樂撥奏（BPM 120、D 小調）；Phase 2（60% 以下）加入錨鏈刮擦與低鼓，Phase 3 狂暴再加速至 BPM 132。
+- **既有 ID 引用**（不另造）：轉移門廣場 `bgm-teleport-plaza`、Boss 擊破 `bgm-boss-cleared`；SFX 用 `combat-switch-dash`、`combat-parry-clang`、`item-crystal-shatter`、`sys-teleport-gate`，腳步聲對接 environment.yaml 的 `tactile_surfaces`（濕滑橋板／石基／泥灘）。
+- 形式：規格書＋Prompt 入庫；原創 Demo 建議 ≤2 MB OGG/Opus，禁官方 OST。

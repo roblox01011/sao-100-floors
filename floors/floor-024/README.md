@@ -89,3 +89,71 @@ human_curator: "@roblox01011"
 - 下層 023（同步製作中）：測繪接口以 `flag_f024_survey_interface_from_f023` 留接口，023 定稿後對接，不替 023 定義內容。
 - 上層 025：正典錨點為 Giltstein 與最初的慘劇；本層只以《北方的傳聞》埋「情報驗證」伏筆（`flag_f024_info_verification_to_f025`），不定義 025 的 Boss、事件或結局。
 - 長線二雲帆商隊：本層為 22 層水產木材往上轉運的節點（`flag_f024_caravan_transit_open`）。
+
+## 10. Zone Tags 與戰爭迷霧【本計畫原創規格】
+
+依 `systems/CORE_MECHANICS_SPEC.md`，zone tag 僅用四類；新層地圖只亮轉移門主城，野外與迷宮須親踏或購買地圖卷軸解鎖（`unlocked_map_chunks`），換橋後未踏過的航道重新以霧面呈現【本計畫原創】。各區與 `environment.yaml` 的 `sub_zones` 一一對應：
+
+| 區域 | zone_tag | 戰爭迷霧／解鎖 |
+|:--- |:--- |:--- |
+| 帕納雷澤主城（人工島） | `safe_zone` | 抵達即亮；圈內不可戰鬥，紫光牆彈開攻擊 |
+| 蘆葦島／鍛島／驛島（衛星聚落） | `safe_zone` | 首次靠岸後亮起；驛島商隊倉庫內部須完成《浮橋下的貨》才解鎖 |
+| 淺灘島鏈／霧島群／沉船礁 | `field` | 親踏或向伊恩購買航道圖；霧島群能見度低，索敵範圍縮減 |
+| 北島迷宮塔（含 Boss 房） | `labyrinth` | 入塔後逐段亮起；Boss 房非抗水晶區，可用轉移結晶撤退（見 `boss.md`） |
+| 沉船礁深處「錨鏈墓場」（菁英區） | `anti_crystal_zone` | 【本計畫原創】錨鏈鋼柱干擾結晶，區內轉移／回復結晶禁用，入口有系統警告；須步行撤出至礁外才能使用結晶 |
+
+破本層 Boss 後解鎖 25 層轉移門，寫入 `progression.unlocked_floors`；舊層可返回。
+
+## 11. NPC 五類對照【本計畫原創】
+
+依 CORE_MECHANICS_SPEC 的 NPC 五類（商人鐵匠裁縫／情報商／任務居民／城鎮衛兵／AI 攻略夥伴），本層歸屬如下；未設專職者以兼任與系統機制補足，不另造人：
+
+| NPC | 五類歸屬 | 系統接口 |
+|:--- |:--- |:--- |
+| 蓓拉・橋守人（系統 NPC） | 任務居民（兼情報窗口） | 換橋牌＝航道情報；`daily_routine` 綁換橋時刻，world_flags 決定北島航道 |
+| 老周・渡船人（系統 NPC） | 商人（渡船服務） | 渡船費依 Act III 經濟帶；cursor 檢查由碼頭系統執行 |
+| 莎蔓・雲帆商隊聯絡人（生活玩家） | 商人（商隊轉運） | 貨單與損貨旗標影響物價與委託費（Cardinal 動態經濟） |
+| 伊恩・測繪師（生活玩家） | 情報商 | 出售航道圖，寫入 `unlocked_map_chunks`；空白處不賣猜測情報 |
+| 城鎮衛兵 | 系統衛兵（無具名卡）【本計畫原創】 | 依 `player.cursor_color` 執法：橘／紅名入城遭攻擊，安全圈內彈開攻擊 |
+| AI 攻略夥伴 | 無常駐具名夥伴 | 單人玩家可由橋守所借調「橋守學徒」行為樹夥伴（硬直／黃血自動 Switch 拉仇恨）【本計畫原創】，不佔 NPC 人格卡名額 |
+
+## 12. 美術尺規與資產規格【本計畫原創規格，依 ART_DIRECTION_BIBLE】
+
+- 畫風：日系半寫實電影級 3D，環境建築寫實 PBR（濕木、拉絲鍛鐵鉚釘、青苔石基、湖面大氣散射），禁 Low-Poly／卡通／螢光；UI 曜石黑半透＋象牙白＋香檳金 1px 細線。
+- 尺規：1 unit = 1 m、Y-up；角色 7.2–7.5 頭身（男 1.72 m／女 1.62 m、眼高 1.58 m）；門框 2.3 × 1.3 m；迷宮塔走廊寬 ≥ 3.6 m（Switch 交錯）；Boss 房圓形水池競技場直徑 44 m、挑高 20 m（≥ 40 m／≥ 18 m 標準）。
+- PBR：Albedo 禁純黑 #000000／純白 #FFFFFF（建議 #14161A–#EBE7DF）；Act III 色溫約 5600K 過渡，禁螢光紫賽博跳色；Metallic-Roughness、BaseColor+Normal+ORM、KTX2/WebP。
+- AI 資產 Prompt 鎖定詞（場景／怪物）：`semi-realistic cinematic 3D, photorealistic PBR materials, weathered wood and riveted steel, volumetric lake mist, no cartoon cel-shading, no low-poly, no neon`；角色另加 `7.3 heads tall, Mixamo humanoid rig, subsurface skin`【依美術聖經】。
+- 預算：單層 Draw Calls < 120、60 fps；概念圖 WebP/JPG 單檔 ≤ 500 KB；Boss 模型 .glb 壓縮 2–5 MB，大型模型外部託管並登記 manifest，不直接 commit。
+
+## 13. 數值對照：等級／EXP／HP【依 CORE_MECHANICS_SPEC 公式】
+
+本層推薦等級 38–42（Act III 帶 34–48）。公式：`EXP_to_Next(Lv) = round(120 × Lv^1.85)`；`HP_Max(Lv) = round(250 + (Lv-1)×140 + (Lv-1)^1.52 × 5.8)`；每級 3 點自由屬性，僅 STR/AGI，無 INT、無 MP。
+
+| Lv | EXP_to_Next | HP_Max |
+|---:|---:|---:|
+| 38 | 100,411 | 6,833 |
+| 40 | 110,406 | 7,230 |
+| 42 | 120,835 | 7,630 |
+
+野怪經驗衰減：怪低於玩家 8 級以上經驗 10%、低 12 級為 0；組隊依貢獻分配，LA +15% EXP＋專屬掉落。素材黑岩鋼／銀紋合金、旅店 350–650 Col／晚均在 Act III 帶內，不越幕。回復靠藥水（緩慢）與回復結晶（瞬間、珍貴），無治癒魔法。
+
+## 14. 技術段（Tech）【依 TECH_STACK_AND_ENGINE_MANUAL】
+
+- 引擎：Three.js `WebGPURenderer` + TSL（降級 WebGL2）；TypeScript + Vite；單殼引擎按需串流，常駐 1 引擎＋1 樓層，換層 dispose，目標 60 fps。
+- 物理：Rapier3D WASM，摩擦係數對接 `environment.yaml` 的 `friction`（濕滑橋板 0.35、石基 0.75、蘆葦泥灘 0.45）；浮橋段以剛體＋錨鏈約束模擬起伏，Boss 夾橋以約束釋放呈現沉段。
+- 資產管線：Tripo3D／Meshy／Rodin 生成 → 減面 → Mixamo 綁骨 → gltf-transform → `.glb`；核心 NPC 15k–30k 面、群眾 5k–10k 面。
+- 特效：劍技光軌（色票同 combat）、Hitstop 45–70 ms、Boss 紅光前搖 ≥ 0.8 s＋水面漣漪危區、Switch 0.25 s 殘影、ACES + Selective Bloom + 2% Film Grain、環境光風霧讀 `lighting.sunlight_kelvin_noon`／`wind.speed_m_s_range`／`mist_system`。
+- 音訊：Web Audio HRTF 讀 `spatial_acoustics`（霧島群濃霧雙倍衰減）；NPC Persona YAML + LLM／本地小模型讀知識邊界與 world_flags；存檔 save-schema.json（IndexedDB＋.sao.json）含轉移門與 flags。
+- 雙語鍵值：`name_zh`／`name_en` 全檔齊備；禁弓箭、魔法、職業介面。
+
+## 15. 六維自評（依 NARRATIVE_CRAFT_STANDARD，滿分 100）
+
+| 維度 | 自評 | 依據 |
+|:--- |---:|:--- |
+| 世界觀十幕契合（20） | 17 | Act III 日常與慘劇前夕反差、鋼鐵可見度 25%、正典 Panareze 錨點嚴格分層 |
+| 五感物理（20） | 16 | 浮橋起伏、霧、濕滑摩擦、烤魚與蘆葦氣味、橋板節拍聲景，environment.yaml 可載入 |
+| 劇情張力人性（20） | 15 | 情報驗證主題、損貨抉擇、換橋排程的生活壓力；人物深度仍可再挖 |
+| 互動可玩（15） | 13 | 換橋時刻路線規劃、雙解法分支、Boss 錨鏈破壞與平台機關 |
+| 跨層伏筆生態（15） | 14 | 023 測繪接口、025 情報驗證伏筆、雲帆商隊長線二節點 |
+| 零水文密度（10） | 8 | 每節皆有系統或考據功能，無罐頭套話 |
+| **合計** | **83** | 自評供維護者與社群對照，非官方評分 |

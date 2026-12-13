@@ -11,6 +11,7 @@ prerequisites: []
 world_flags_set:
   - "flag_f024_info_verification_to_f025"
 ai_assisted: true
+human_curator: "@roblox01011"
 ai_workflow: "AI 依原作考據與計畫規範輔助擴寫，待人類層主審校"
 ---
 
