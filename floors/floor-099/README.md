@@ -24,7 +24,7 @@ human_curator: "@roblox01011"
 | 來源層 | 性質 | 本層採用了什麼 | 未明之處 |
 |:--- |:--- |:--- |:--- |
 | **原作正典**（小說主線） | 正典 | 主線在第 75 層結束，**76–100 層從未被攻略或描寫**；茅場晶彥（希茲克利夫）原定 95 層揭露身分、100 層紅玉宮為最終 Boss；艾恩葛朗特為鐵與石的浮游城堡，基座直徑約 10 km、逐層縮小；無魔法、劍技系統、Switch、LA（Last Attack）獎勵；74 層起 Boss 房為結晶無效化空間，75 層起 Boss 房封閉無法撤退；守層 Boss 擊敗後約 2 小時下一層轉移門開啟 | 第 99 層的主城、地形、Boss、NPC——**原作未描寫**，正典中不存在 |
-| **遊戲《虛空斷章》**（Sword Art Online: Hollow Fragment） | 非正典平行時間線 | 主城 **Town of Endings（終焉之鎮）** 與武器店／防具店；**無迷宮區、無雜兵、純 Boss 五連戰**（Radiance／Blazing／Death／Chaos Rebirth + Rulers of Deities，中途自動傳送無法休息，每隻 3 條長血條）；最終 LA 獎勵 **Sleipnir Ring**；商店裝備例（Mirage Knife、Blade Crusher、Glow Haze、Combat Abnormality Amulet）；劇情事件 Floor 99「Asuna's Worry」在艾基爾店觸發 | 該作的數值、價格與機制細節屬遊戲系統，與本計畫數值曲線不同處以本計畫基準換算並標註 |
+| **遊戲《虛空斷章》**（Sword Art Online: Hollow Fragment） | 非正典平行時間線 | **76–100 層唯一城鎮據點為 76 層 Arc Sofia，99 層無獨立主城**（第二輪深挖查證，2026-12-14）；99 層為純 Boss 連戰（多 Boss、僅末 Boss 計 LA，末 Boss 獎盃名 Rulers of Hades／Lords of Hell），最終 LA **Sleipnir Ring**（移動速度加成、代價防禦）。逐隻 Boss 正式名公開攻略查無完整權威列表，本層沿用的五 Boss 名與型態標「待複核」，不作 HF 權威考據 | 該作的數值、價格與機制細節屬遊戲系統，與本計畫數值曲線不同處以本計畫基準換算並標註 |
 | **遊戲《關鍵鬥士》**（Sword Art Online: Integral Factor） | 非正典 | 99F 為 **Archipelago of Memories（記憶群島）**（2022-10-13 加入），敵人弱點打擊／風屬性，迷宮 Boss 為 Derek the Discipline Dragoon，定位「決戰前最後一站」——本層僅在異聞錄中並列記載，不與虛空斷章版本混寫 | 與虛空斷章版本互相矛盾（有迷宮 vs 無迷宮），本計畫以虛空斷章為主體、關鍵鬥士為對照 |
 | **本計畫原創**（v0.1 已合併 + v1.0 補完） | 社群原創補完 | 門前驛、聽風鐘塔、刻名迴廊、靜風庭院、送行廣場、「風、鐘、靜」感官核心、賽門／米菈／風見等 NPC、四個任務、五連戰的具體機制設計；v0.1 的 Boss「九鎖騎士奧德」v1.0 起降格為酒館傳聞（見異聞錄） | —— |
 
@@ -32,8 +32,8 @@ human_curator: "@roblox01011"
 
 第 99 層直徑僅約 1.10 公里，是整座鋼鐵之城收束到最窄的「瓶頸」。它不是一座讓人定居的城市，而是一座**為最後一戰而存在的門前驛站**：所有空間圍繞中央的連戰競技場以同心圓環展開。越往中心地勢越高、風越靜；越往外緣風越強，越能看見腳下雲海與下方九十八層的鋼鐵骨架。（環形拓撲與各據點為本計畫原創；「無迷宮、純 Boss 連戰」為虛空斷章考據，見第 4 節。）
 
-- **主城：終焉之鎮（Town of Endings）**
-- 位於轉移門所在的南側外環。虛空斷章中本層主城有武器店與防具店；本計畫將 v0.1 的「門前驛」設計整合為鎮內的前線補給區：最後補給所、裝備維修鍛造間、回復結晶兌換處、攻略組作戰會議廳，以及一間永遠亮著燈的「留信室」。
+- **主城：終焉之鎮（Town of Endings）【本計畫原創命名，非虛空斷章名稱】**
+- 位於轉移門所在的南側外環。虛空斷章 99 層無獨立主城（76–100 層據點為 Arc Sofia），本鎮為本計畫為門前補給而設的原創聚落；本計畫將 v0.1 的「門前驛」設計整合為鎮內的前線補給區：最後補給所、裝備維修鍛造間、回復結晶兌換處、攻略組作戰會議廳，以及一間永遠亮著燈的「留信室」。
 - 沒有大型商業街。商人只賣三樣東西：結晶、維修、和一頓熱飯。鎮口石碑寫著：「**進門之前，先吃飽；出門之後，不回頭。**」（本計畫原創）
 - 建築刻意壓低高度並以弧形石牆擋風，屋頂綁滿風向帶——整座鎮看起來像一艘停在雲海邊緣、隨時準備啟航的船。（本計畫原創）
 - **送行廣場**（本計畫原創，呼應跨層長線《未完名冊》F099 節點）：鎮中央的圓形廣場，決戰前夜歷層結識的 NPC 與生活玩家在此匯聚送行。
@@ -57,7 +57,7 @@ human_curator: "@roblox01011"
 
 ## 2. 商店與物價（Shops & Economy）
 
-- **武器店／防具店**：販售本層階梯裝備。考據裝備例：**Mirage Knife**、**Blade Crusher**、**Glow Haze**、**Combat Abnormality Amulet**（虛空斷章 99 層商店可購裝備）。
+- **武器店／防具店【本計畫原創】**：販售本層階梯裝備（虛空斷章 99 層無主城商店，第二輪深挖查無此設定；舊稿裝備例已撤下待複核）。
 - **價格**：原遊戲價格屬該作經濟系統，**本文件不編造具體數字**；本計畫物價依 [`systems/progression-curve.yaml`](../../systems/progression-curve.yaml) Act X 經濟階梯（旅店一晚 12,000–20,000 Col 基準帶）由維護者核定，裝備階梯為紅玉隕金／終末純鋼，不得越階。
 - **補給所**（本計畫原創）：回復結晶、解毒結晶與熱食；注意 Boss 房為結晶無效化空間（正典 74 層起規則），結晶僅供鎮內與野外使用，連戰中不可依賴。
 - **鍛造維修**（本計畫原創）：以紅玉宮星核金屬、終極純鋼錠為 Act X 關鍵素材（progression-curve 基準）。
@@ -74,11 +74,11 @@ human_curator: "@roblox01011"
 ## 4. 怪物生態與守層 Boss（Ecosystem & Floor Boss）
 
 - **野外生態**：虛空斷章本層**沒有雜兵**——這是考據事實，本計畫不硬塞野外怪。台地與迴廊僅保留環境威脅（強風、機關殘骸）與採集點，**不設常駐野外刷怪點**；支線中出現的風切石像鬼、白石機關兵、鐘塔巨蝠僅為任務事件遭遇（【本計畫原創】，任務結束即不再刷新），不與虛空斷章「無雜兵」的常駐生態衝突。（關鍵鬥士版本有敵人與迷宮 Boss Derek the Discipline Dragoon，屬另一非正典版本，僅異聞錄並列，不混寫。）
-- **守層 Boss 五連戰**：**Radiance Rebirth → Blazing Rebirth → Death Rebirth → Chaos Rebirth → Rulers of Deities**，詳見 [`boss.md`](./boss.md)。名稱、順序、型態與 LA 獎勵為虛空斷章考據；每隻的具體機制、前搖與應對為本計畫原創設計並逐項標註。
+- **守層 Boss 五連戰**：**Radiance Rebirth → Blazing Rebirth → Death Rebirth → Chaos Rebirth → Rulers of Deities**，詳見 [`boss.md`](./boss.md)。連戰結構與 LA Sleipnir Ring 為虛空斷章考據；逐隻名稱/型態公開攻略查無完整權威列表，沿用名標「待複核」；每隻的具體機制、前搖與應對為本計畫原創設計並逐項標註。HF 玩家攻略建議等級約 130–140（經驗值，非官方設定），本計畫依 progression-curve 取 126–132。
 
 ## 5. 核心劇本與事件（Main Arc & Quests）
 
-- **攻略主線《決戰前夜的擔憂》**：呼應虛空斷章 Floor 99 事件「Asuna's Worry」（艾基爾店觸發，考據）；本計畫改編為連戰準備主線——補給、裝備檢修、人員配置與「要不要留下遺書」的決策。詳見 [`quests/quest-final-preparation.md`](./quests/quest-final-preparation.md)。
+- **攻略主線《決戰前夜的擔憂》**：情感母題為本計畫原創（舊稿「Asuna's Worry」事件出處第二輪深挖未查得權威來源，標待複核，不作考據）；本計畫改編為連戰準備主線——補給、裝備檢修、人員配置與「要不要留下遺書」的決策。詳見 [`quests/quest-final-preparation.md`](./quests/quest-final-preparation.md)。
 - **支線任務**（本計畫原創）：
 - 《留給第 1 層的信》：[`quests/quest-letter-to-floor1.md`](./quests/quest-letter-to-floor1.md)
 - 《九十九枚鐘》：[`quests/quest-ninety-nine-bells.md`](./quests/quest-ninety-nine-bells.md)

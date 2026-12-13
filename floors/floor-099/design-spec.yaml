@@ -1,5 +1,5 @@
 # 第 99 層「天頂之門」引擎可載入深化規格（Tier 2 相容擴寫）
-# 出處分層：原作正典未描寫 99 層；Town of Endings 與 Boss 五連戰順序/LA 為
+# 出處分層：原作正典未描寫 99 層；Boss 連戰結構/LA 為
 # 《虛空斷章》Hollow Fragment 非正典考據；Integral Factor 記憶群島僅見異聞錄對照；
 # 本檔全部座標、數值、幀數據、作息與觸發條件均為【本計畫原創】校準值，
 # 供 Unreal/Godot/XR/Three.js 載入與試玩調整，不得宣稱為原作或遊戲原設定。
@@ -14,7 +14,7 @@ frame_rate_basis: 60
 units: {length: "m", time: "s", frame: "1/60s", currency: "Col"}
 source_tiers:
   canon: "75 層結束、76-100 未描寫、無魔法、74 層起 Boss 房結晶無效、75 層起封閉、擊敗後約 2h 開門"
-  hollow_fragment_non_canon: "Town of Endings、無迷宮無常駐雜兵、五連戰名稱順序、Sleipnir Ring"
+  hollow_fragment_non_canon: "99 層無獨立主城（76-100 層據點 Arc Sofia）、純 Boss 連戰、末 Boss Rulers of Hades/Lords of Hell、LA Sleipnir Ring；逐隻 Boss 名待複核"
   integral_factor_non_canon: "Archipelago of Memories / Derek the Discipline Dragoon，僅異聞錄並列，不載入本規格"
   original: "本檔其餘全部內容"
 progression:
@@ -178,7 +178,7 @@ sword_skills:
     required_proficiency: 600
     trail_color: "青藍銀白"
     pre_motion_ms: 320
-    post_motion_delay_ms: 900
+    post_motion_delay_ms: 700
     hits:
       - {at_ms: 0, damage_mult: 1.0, damage_type: slash, hitstop_ms: 55}
       - {at_ms: 220, damage_mult: 1.1, damage_type: slash, hitstop_ms: 55}
@@ -238,3 +238,22 @@ acceptance_tests:
   - "四任務狀態機存讀檔/離區/拒絕分支不 softlock"
   - "NPC 作息依時間切換座標與服務狀態，知識邊界不劇透 100 層"
   - "競技場直徑 120m/挑高 36m，走廊 >=3.6m，60fps / draw calls <120"
+
+reference_pack_2_calibration:  # 第二輪深挖 C 組【設計參考/原創校準】
+  naming_style: "城鎮=歐洲造語（終焉之鎮為原創描述名+Town of Endings 英文並行）；高層 Boss 傾向 The 式現象名，沿用 Rebirth 名待複核；劍技名與連擊數/軌跡可互相推導"
+  price_anchor: "以本層旅館一晚 12000-20000 Col 為 1 單位：餐食約 0.2-0.3 單位、修理約 1-2 單位；結晶 NPC 售價原作未明示，本層浮動定價標原創"
+  sword_skill_frame_ranges: "原作未公開 ms 幀數據；中段 2-4 連擊 post 500-750ms、重單發 post 1200-1800ms，本檔範例已對齊"
+  npc_class_note: "五類中商人/情報商/任務居民有原作實例；城鎮衛兵與 AI 攻略夥伴為專案設計擴充，非正典"
+  pbr_materials:
+    polished_blade: {roughness: [0.05, 0.20], metalness: 1.0}
+    forged_steel: {roughness: [0.25, 0.45], metalness: 1.0}
+    oxidized_iron: {roughness: [0.55, 0.80], metalness: [0.85, 1.0]}
+    dry_stone: {roughness: [0.80, 0.95], metalness: 0}
+    leather: {roughness: [0.50, 0.80], metalness: 0}
+    crystal: {roughness: [0.10, 0.25], metalness: 0, emissive: true}
+    albedo_range: ["#14161A", "#EBE7DF"]
+    textures: "BaseColor sRGB + Normal + ORM (R=AO,G=Roughness,B=Metalness linear), KTX2/WebP"
+  lighting_kelvin: {main_noon: 6200, dawn_ruby_glow: 2400, inn_window: 2900, forge_fire: 1800, boss_arena_cold: 7500}
+  tech_implementation:
+    threejs: "three/webgpu 入口、await renderer.init()、TSL NodeMaterial；ShaderMaterial/onBeforeCompile/EffectComposer 不相容，改 TSL/PostProcessing；鎖定 three 版本"
+    rapier: "Kinematic Character Controller offset 0.01、capsule 角色、劍柄-劍尖膠囊掃掠防漏判、換層 world.free() 釋放 WASM 記憶體"
