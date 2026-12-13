@@ -1,0 +1,43 @@
+# 第 24 層全感官環境規格【本計畫原創規格，非原作公布數值】
+# 正典錨點：Panareze 人工島、浮橋群島、湖沼層。數值為原創設計。
+floor: 24
+zone_id: "floor-024-panareze-pontoon-archipelago"
+zone_name: "帕納雷澤與浮橋群島"
+human_curator: "@roblox01011"
+ai_assisted: true
+ai_role: "AI 依原作地貌查證整理五感參數；數值為本計畫原創，待層主審校"
+
+physics:
+  gravity_m_s2: 9.81
+  atmospheric_pressure_kpa: 95.0
+  air_density_kg_m3: 1.11
+  note: "Act III 中下層高度；水域移動與落水攀橋為主要物理負擔【本計畫原創】"
+
+climate:
+  base_temp_c:
+    day: 20.0
+    night: 13.0
+  humidity_percent: 74
+  wind:
+    dominant_direction: "NE"
+    speed_m_s_range: [1.0, 4.5]
+    gust_character: "湖面風平穩，浮橋段隨波起伏；霧島群內風速驟降、聲音被霧悶住"
+  weather_cycle:
+    - state: "lake_mist_morning"
+      probability: 0.35
+    - state: "clear_breeze"
+      probability: 0.45
+    - state: "sudden_shower"
+      probability: 0.20
+
+lighting:
+  day: "湖面反光強，人工島白牆與木屋頂形成高對比"
+  night: "漁火與橋頭燈籠倒映水面，換橋絞盤場有工作燈"
+  steel_visibility_percent: 25
+
+sensory_details:
+  first_impression: "腳下橋板隨水波起伏，木頭與鐵鏈輕響，湖水與烤魚氣味"
+  sounds: ["浮橋吱呀", "錨鏈入水", "漁市吆喝", "蘆葦風聲", "換橋絞盤"]
+  smells: ["湖水", "蘆葦", "烤魚", "濕木頭"]
+  textures: ["濕滑橋板", "粗麻繩", "石基人工島地面"]
+  original_note: "以上感官規格均為【本計畫原創】"
