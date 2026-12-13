@@ -16,6 +16,7 @@ human_curator: "@roblox01011"
 # 🧑‍🤝‍🧑 NPC 角色卡：布魯諾・重鉚（Bruno Heavy-Rivet）
 
 > 本計畫原創玩家角色，不是原作人物。軍隊疲憊、惡魔僕從弱打擊武器與閃耀魔眼斬馬刀是原作錨點；布魯諾本人與鍛造鋪為原創。
+> 同名註明：布魯諾・重鉚（Bruno Heavy-Rivet, char-f074-bruno-heavy-rivet）與第 30 層布魯諾・黑岩為不同人，無親屬或同一人關係（本計畫原創）。
 
 ## 1. 外貌與標誌性穿搭（Visual Identity）
 

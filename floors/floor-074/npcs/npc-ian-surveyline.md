@@ -16,6 +16,7 @@ human_curator: "@roblox01011"
 # 🧑‍🤝‍🧑 NPC 角色卡：伊恩・測繩（Ian Surveyline）
 
 > 本計畫原創玩家角色，不是原作人物。蜥蜴人領主學習型 AI 與測繪資料倫理是原作錨點；伊恩本人與情報交易為原創。
+> 同名註明：伊恩・測繩（Ian Surveyline, char-f074-ian-surveyline）與第 24／75 層的 Ian／伊恩為不同人，無親屬或同一人關係（本計畫原創）。
 
 ## 1. 外貌與標誌性穿搭（Visual Identity）
 

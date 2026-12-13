@@ -16,6 +16,7 @@ human_curator: "@roblox01011"
 # 🧑‍🤝‍🧑 NPC 角色卡：瑪蓮・陶瓦（Maren Tova）
 
 > 本計畫原創 NPC，不是原作角色。卡姆戴特與退路教訓是原作錨點；瑪蓮、補給街與告示板制度為原創補完。
+> 同名註明：瑪蓮・陶瓦（Maren Tova, char-f074-maren-tova）與第 22／75 層的 Maren／瑪蓮為不同人，無親屬或同一人關係（本計畫原創）。
 
 ## 1. 外貌與標誌性穿搭（Visual Identity）
 
