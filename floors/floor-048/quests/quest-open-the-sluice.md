@@ -17,6 +17,7 @@ world_flags_set:
 ai_assisted: true
 ai_workflow: "AI 依計畫規範（Act V 等級／血條帶、Switch 與 LA 規則）擴寫攻略主線；迷宮塔與 Boss 為本計畫原創，原作未描寫 48 層迷宮區與 Boss"
 human_curator: "@roblox01011"
+ai_role: "AI 依原作考據與計畫規範原創任務與深化狀態機，待人類層主審校；不改寫原作結局"
 ---
 
 # 📜 劇本與任務：開閘
@@ -57,3 +58,24 @@ Boss 擊破後，塔頂閘門全開，水流回運河——全城水車重新轉
 - **World Flags**：見上；居民好感與市集價格依借水分支持久化，影響本層所有後續委託。
 - **合規獎勵**：Boss 掉落與 LA 獎勵（Act V 階梯內，見 `boss.md`）；通往 49 層的道路開啟（49 層邁延為原作錨點，本任務不描寫其內容）。
 - **跨層伏筆**：塔頂閘門內側刻著與舊水道相同的工匠刻痕——「無名鍛造大師」長線的氛圍呼應，不認領節點；商隊米拉的貨單將因道路暢通而增加往返頻率（長線二回聲）。
+
+## 5. 深化：分支狀態機與獎勵量化【本計畫原創】
+
+```yaml
+state_machine:
+  flow: "available -> read_schedule -> borrow_water(compensate|labor|force) -> labyrinth_ascent -> boss_gate -> cleared -> water_restored"
+  states: [available, in_progress, branch_pending, complete, failed_retryable]
+  transitions:
+    - {from: available, to: in_progress, guard: "prerequisites_met"}
+    - {from: in_progress, to: branch_pending, guard: "branch_point_reached"}
+    - {from: branch_pending, to: complete, guard: "branch_choice_locked", writes: "flag_f048_sluice_opened_for_raid／flag_f048_floor_boss_cleared／flag_f048_town_water_restored"}
+    - {from: in_progress, to: failed_retryable, guard: "party_wipe_or_timeout", note: "不寫入完成旗標，可重試；已消耗素材不返還須事前明示"}
+  flags_read: ["flag_f047_giant_forest_route_open", "flag_f047_water_channel_tactic_known", "flag_f047_escort_route_trusted"]
+  flags_write: "flag_f048_sluice_opened_for_raid／flag_f048_floor_boss_cleared／flag_f048_town_water_restored"
+  repeatable: false
+  save_schema: "quest_stage + branch_id + flags 持久化"
+reward_quantified:
+  col: 7750  # 五任務合計 23,250 ≈ 收入基準 77,500 的 30% 任務份額（reference-pack-3 口徑）
+  exp: "里程碑保底：約當 Lv64 EXP_to_Next 263,399 的 2-4%（主線取高、支線取低），標原創校準"
+  note: "獎勵不超 Act V 幕；高額分支以好感/價格後果平衡，不另增總池"
+```
