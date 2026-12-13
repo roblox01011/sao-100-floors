@@ -58,6 +58,12 @@ zones:
     temp_c_range: [21.0, 31.0]
     humidity_percent_range: [62, 86]
     note: "樹根棧橋、葉面凝露與根道空洞；鹽塵低但足下不穩"
+  - zone_id: "floor-016-wetwood-rainmarsh"
+    name_zh: "雨林沼澤子區"
+    canon_status: "社群貢獻 @isc777 Issue #112，Tier 2 整合"
+    temp_c_range: [23.0, 32.0]
+    humidity_percent_range: [78, 95]
+    note: "濕木林南端低窪，六至七成水面覆蓋、倒木成橋；環境聲隨危險度由鳥鳴轉為寂靜，鱷群接近時鳥鳴驟停"
   - zone_id: "floor-016-salt-mirror-heatplain"
     name_zh: "鹽鏡熱原"
     canon_status: "本計畫原創"

@@ -32,6 +32,7 @@ human_curator: "@roblox01011"
 
 - **鹽原／水脈**：82 BPM · 3/4 拍 · A 大調轉 A 小調色彩。獨奏大提琴長音、稀疏魯特琴、熱風與鹽殼脆響作持續層；水脈動機以地下水聲遠距離出現，離裂縫越近滴水越密，像訊號增強。
 - **濕木林**：72 BPM · 4/4 拍 · D 大調。木笛與弦樂泛音模仿凝露，根蛙叫聲作不規則節奏，樹冠吸收高頻；Dozuchi 接近時加入低頻根道震動，但不直接轉戰鬥音樂——牠還在掘道。
+- **雨林沼澤（社群貢獻：@isc777，Issue #112）**：環境聲隨危險度變化——外圍鳥鳴與凝露滴聲密集，深入沼澤後鳥鳴逐層抽掉，只剩水面倒木吱嘎與鱷群划水聲；鳥鳴驟停即是遭遇前搖，音樂不另起戰鬥層，讓寂靜本身報警。
 - **鹽鏡熱原正午**：旋律被熱浪曬乾，大提琴長音微分音下墜，高頻鹽塵聲接管；踏入濕木林陰影瞬間，鹽塵高頻切斷，只剩凝露與涼風。
 - **結構與循環點（Loop）**：每區 2:00 無縫循環，跨區以風聲與滴水交叉淡化，不設硬切點
 - **AI / 編曲參考 Prompt**：`Sparse salt-flat and wetwood field ambience, solo cello heat haze, salt crust crackling under boots, underground water drips, wetwood condensation and root frogs, a three-note water motif growing clearer near hidden veins, no percussion, seamless loop, 82 BPM, 3/4 time`
