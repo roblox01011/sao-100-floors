@@ -90,7 +90,7 @@ human_curator: "@roblox01011"
 
 ## 9. 跨層連通
 
-- 下層 023（同步製作中）：測繪接口以 `flag_f024_survey_interface_from_f023` 留接口，023 定稿後對接，不替 023 定義內容。
+- 下層 023：消費端引用 023 產出的正式旗標 `flag_f023_forge_order_to_f024`（鍛造訂單送達本層的接口；舊稱 survey_interface 已廢止，不再並存雙 id），不替 023 定義內容。
 - 上層 025：正典錨點為 Giltstein 與最初的慘劇；本層只以《北方的傳聞》埋「情報驗證」伏筆（`flag_f024_info_verification_to_f025`），不定義 025 的 Boss、事件或結局。
 - 長線二雲帆商隊：本層為 22 層水產木材往上轉運的節點（`flag_f024_caravan_transit_open`）。
 
@@ -141,7 +141,7 @@ human_curator: "@roblox01011"
 
 野怪經驗衰減：怪低於玩家 8 級以上經驗 10%、低 12 級為 0；組隊依貢獻分配，LA +15% EXP＋專屬掉落。素材黑岩鋼／銀紋合金、旅店 350–650 Col／晚均在 Act III 帶內，不越幕。回復靠藥水（緩慢）與回復結晶（瞬間、珍貴），無治癒魔法。
 
-劍技幀數據範例【本計畫原創數值】：原作未公開任何劍技毫秒級幀數據，以下 ms 均為深化原創、不得引述為原作設定。依 repo CORE_MECHANICS_SPEC 範例與本層突刺弱點，代表技 Vertical Square（單手劍 4 連擊，正典幾何命名）：`pre_motion_ms: 220`、hits 於 260／430／610／820 ms（倍率 0.9／0.9／1.0／1.2、hitstop 55 ms）、`post_motion_delay_ms: 620`（硬直 0.4–1.8 s 帶內）、trail_color `#60C8FF`。分級基準：基礎 1 連擊 pre 120–180 ms／post 250–400 ms；中段 2–4 連擊 pre 180–260 ms／post 500–750 ms；高段 7–8 連擊 post 900–1300 ms；重單發（如 Vorpal Strike 級）post 1200–1800 ms 須為最長，呼應正典長硬直描寫。
+劍技幀數據範例【本計畫原創數值】：原作未公開任何劍技毫秒級幀數據，以下 ms 均為深化原創、不得引述為原作設定。依 repo CORE_MECHANICS_SPEC 範例與本層突刺弱點，代表技 Vertical Square（單手劍 4 連擊，正典幾何命名；本計畫劍技 id `skill-f024-vertical-square`）：`pre_motion_ms: 220`、hits 於 260／430／610／820 ms（倍率 0.9／0.9／1.0／1.2、hitstop 55 ms）、`post_motion_delay_ms: 620`（硬直 0.4–1.8 s 帶內）、trail_color `#60C8FF`。分級基準：基礎 1 連擊 pre 120–180 ms／post 250–400 ms；中段 2–4 連擊 pre 180–260 ms／post 500–750 ms；高段 7–8 連擊 post 900–1300 ms；重單發（如 Vorpal Strike 級）post 1200–1800 ms 須為最長，呼應正典長硬直描寫。
 
 ## 14. 技術段（Tech）【依 TECH_STACK_AND_ENGINE_MANUAL】
 

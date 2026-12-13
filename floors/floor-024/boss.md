@@ -8,6 +8,7 @@ archetype: "巨獸 / 場地機關 / 錨鏈牽制"
 recommended_raid_size: 36
 weaknesses: ["錨鏈關節", "浮橋段傾斜硬直", "突刺"]
 last_attack_bonus: "卡爾加斯的錨紋銀沙鋼（本計畫原創）"
+last_attack_bonus_type: "material"
 ai_assisted: true
 ai_role: "AI 依原作定位（遠比 25 層容易）與 Act III 規範原創 Boss 機制，待人類層主審校"
 human_curator: "@roblox01011"
@@ -29,7 +30,7 @@ human_curator: "@roblox01011"
 破壞兩條錨鏈關節後，平台停止旋轉、Boss 移動速度下降；血條每削去一條，絞盤自動重排一段平台，隊伍須重新站位。無秒殺機制，失敗主因是落水與站位混亂，符合「遠比 25 層容易」的正典定位。
 
 ## 4. 掉落與 LA【本計畫原創】
-LA「卡爾加斯的錨紋銀沙鋼」為 Act III 銀紋合金階梯素材；一般掉落湖底銀沙、黑岩重鐵，不超過 progression-curve Act III 帶。
+LA「卡爾加斯的錨紋銀沙鋼」（`type: material`）為 Act III 銀紋合金階梯素材；一般掉落湖底銀沙、黑岩重鐵，不超過 progression-curve Act III 帶。
 
 ## 5. 三階段與招式表【本計畫原創】
 
