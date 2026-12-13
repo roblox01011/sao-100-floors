@@ -70,3 +70,17 @@ human_curator: "@roblox01011"
 - `flag_f099_roster_locked: true`——48 人名冊與輪替定案；連戰中倒下者的位置依名冊順序遞補（無場外替補，呼應 Boss 房封閉的正典規則）。
 - **合規獎勵**：30,000 Col（攻略基金，Act X 物價階梯內）、高階回復藥水 ×10（藥水而非結晶，因 Boss 房結晶無效化為正典規則）、終末純鋼碎片 ×3（Act X 素材階梯「紅玉隕金／終末純鋼」之下位碎片，不發放紅玉宮星核金屬整錠，不越階）。無裝備獎勵；LA 獎勵屬守層 Boss 戰本身，不在此發放。
 - **跨層伏筆**：名冊的最後一頁留白，賽門說那是「給第 100 層的人寫的」。跨層長線《未完名冊》（本計畫原創）在 F099 為送行節點：歷層結識的 NPC 與生活玩家匯聚門前驛送行，名冊在此由「未完」走向「待續」；F100 紅玉宮層主可接力決定名冊最終如何收尾，本任務不替他層定稿。
+
+## 5. 深化狀態機（v2.0，引擎可載入）【本計畫原創】
+
+```yaml
+quest_state_machine:
+  quest_id: "quest-f099-final-preparation"
+  states: [unavailable, available, active, ready_to_turn_in, completed]
+  recoverable_states: [declined_recoverable, failed_recoverable]
+  stages: [briefing, supply_decision, roster_decision, warning_decision, sign_roster]
+  flags_set: [flag_f099_raid_prepared, flag_f099_supply_plan_chosen, flag_f099_roster_locked]
+  persistence: "階段與分支選擇寫入 save-schema world_flags；離區/登出/存讀檔不重置"
+  anti_softlock: "關鍵物品不可出售、可補發；關鍵 NPC 缺席時由同區 NPC 代收交付；每 Guard 皆有 recovery 路徑"
+  branch_consequences: "即時（資源/人力）+ 延遲（連戰配額/預警秒數）+ 持久（NPC 對話/場景狀態）三層，見 design-spec.yaml quests 段"
+```

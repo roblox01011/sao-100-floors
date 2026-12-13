@@ -102,3 +102,13 @@ ai_assisted: true
 - **常規掉落**（本計畫原創，依 Act X 素材階梯）：紅玉宮星核金屬碎片、終極純鋼錠、大量柯爾（Col）。
 - **Last Attack Bonus**：**Sleipnir Ring**——HIT+5、爆發槽充能提升、移動速度提升、DEF 下降。屬性為原遊戲設定；在本計畫數值系統中的換算由維護者核定，不在此編造。
 - 擊敗最終 Boss 後約 2 小時，通往第 100 層紅玉宮的轉移門開啟（正典規則）。
+
+## 9. 深化數值與幀數據（v2.0）【本計畫原創】
+
+完整機器可讀表見 [`design-spec.yaml`](./design-spec.yaml) 的 `boss_rush` 段。摘要：
+
+- **HP 校準**：標準血條 12,000,000 HP；Radiance／Blazing／Death／Chaos 各 2 條（24,000,000）、Rulers of Deities 3 條（36,000,000），總耐久 11 條對齊 Act X 10–12 基準。目標總時長 55–75 分鐘，無休息、結晶無效、封閉。
+- **階段**：每隻依模板三階段 100–60%／60–25%／25–0% 切換行為（第三戰假死重組、最終戰雙刀解放為 25% 情報差點）。
+- **幀數據**：16 招全表含 startup/active/recovery（60fps）、telegraph 秒數、hitbox 形狀、傷害（以 Lv130 HP 百分比）、應對。秒殺級招式（巨顎咬合 0.9s、蓄力斬 1.2s、俯衝 1.1s、落地碾壓 1.2s、逆袈裟 1.4s、衝鋒 0.9s）前搖一律 ≥0.8s；快速連段單段傷害 ≤16% HP 且有 Switch 窗口。
+- **風壓機關**：週期 38–52 秒、推力 6.5 m/s、鐘聲預警 3 秒（修鐘後 5 秒）；最終戰最後一條血風壓停止。
+- **仇恨/Switch**：坦組 Switch 輪替承接，Party Switch 約 3 秒；AI 夥伴於玩家硬直或 HP<50% 自動 Switch（見 design-spec behavior_trees）。
