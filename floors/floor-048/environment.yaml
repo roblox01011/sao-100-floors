@@ -99,6 +99,15 @@ mist_system:
   visibility_m: {clear: 800, canal_mist: 120, labyrinth: 60}
   density_range: [0.02, 0.18]
   note: "運河晨霧沿水道聚集，水車葉片切霧；能見度數值為原創規格"
+# 引擎載入正本 zones（與下方 sub_zones 同內容，sub_zones 保留相容既有引用）【本計畫原創規格】
+zones:
+  - {id: lindarth_town, name_zh: "琳達斯主城", zone_tag: safe_zone, center: [0, 0, 0], radius_m: 420}
+  - {id: quench_yard, name_zh: "淬火場聚落", zone_tag: safe_zone, center: [850, 0, 850], radius_m: 160}
+  - {id: caravan_station, name_zh: "商隊驛站", zone_tag: safe_zone, center: [0, 0, -800], radius_m: 150}
+  - {id: gentle_hills_riverbank, name_zh: "緩丘草地與河灘", zone_tag: field, center: [600, 0, 700], radius_m: 700}
+  - {id: upstream_source_forest, name_zh: "上游水源林", zone_tag: field, center: [-1400, 0, -1400], radius_m: 550}
+  - {id: sluice_labyrinth_tower, name_zh: "水閘迷宮塔", zone_tag: labyrinth, center: [1700, 0, -1700], radius_m: 260}
+  - {id: old_waterway_deep, name_zh: "舊水道維修廊深處", zone_tag: anti_crystal_zone, center: [120, -6, 260], radius_m: 90, note: "結晶禁用（原創）；入口段為 field 並設告示"}
 sub_zones:
   - {id: lindarth_town, name_zh: "琳達斯主城", zone_tag: safe_zone, center: [0, 0, 0], radius_m: 420}
   - {id: quench_yard, name_zh: "淬火場聚落", zone_tag: safe_zone, center: [850, 0, 850], radius_m: 160}
