@@ -1,0 +1,54 @@
+# 第 21 層 design-spec（合規＋品質修正，Tier 2）
+# 考據：原作/Progressive/Integral Factor 對 21 層查無；ALO New Aincrad stone golem 不可挪用、未採用。全層原創就地註明。
+floor: 21
+ai_assisted: true
+human_curator: "@roblox01011"
+level_band:
+  recommended: [34, 37]
+  center: 34
+  entry_note: "Act III 開幕入門承接帶，承接第20層 Lv.32-35（下層數值）入門體驗"
+  field: [28, 36]
+  labyrinth: [32, 38]
+  boss_raid_safe: [34, 40]
+  overlap_note: "與20層重疊34-35；幕邊界中心差<=2"
+exp_hp:
+  formulas:
+    exp_to_next: "round(120 * Lv^1.85)"
+    hp_max: "round(250 + (Lv-1)*140 + (Lv-1)^1.52 * 5.8)"
+  table:
+    - {lv: 34, exp_to_next: 81737, hp_max: 6049}
+    - {lv: 35, exp_to_next: 86240, hp_max: 6244}
+    - {lv: 36, exp_to_next: 90853, hp_max: 6439}
+    - {lv: 37, exp_to_next: 95577, hp_max: 6636}
+    - {lv: 38, exp_to_next: 100411, hp_max: 6833}
+economy:
+  inn_median_col_per_night: 420
+  inn_note: "Act III 幕首取帶下限側；跨幕漲幅<=1.3倍口徑註明（與20層相比）"
+  base_col: "30 * 1.035^(21-1) = 59.7"
+  expected_income_per_floor_col: 21000
+  income_formula: "inn_median * 50 = 420 * 50"
+  price_caliber: "消耗品固定；服務採Act帶中位（與+1.8%/層公式不混用）；裝備+3.5%/層"
+boss:
+  hp_bars: 5
+  damage_pct_hp:
+    denominator: "Lv35 HP_max 6244，減傷前"
+    auto_attack: {tank: [0.05, 0.12], non_tank: [0.15, 0.30]}
+    raidwide: [0.25, 0.40]
+    tankbuster_unmitigated: {tank: [0.70, 0.95], non_tank: ">=1.0"}
+    telegraph_s: {heavy: [1.0, 1.5], arena: [2.5, 4.0]}
+tech:
+  renderer: "Three.js WebGPU + TSL"
+  physics: "Rapier3D swept capsule"
+  asset_pipeline: "Tripo3D + PBR環境x半寫實角色，禁純黑白"
+  art_lock_prompt: "Japanese semi-realistic cinematic 3D, aqueduct terrace, water-clock sluice town, conifer lake mist, exposed steel sluice frame"
+zones:
+  fog_of_war: true
+  unit: "1 unit = 1 m"
+  boss_room: {tag: anti_crystal, diameter_m: 55, ceiling_m: 20}
+npc:
+  daily_routine: "package_stack（quest_override最高）套用四NPC，見各NPC卡深化段"
+  knowledge_boundary: "knows_well / heard_of(cap0.7相鄰層) / unaware(real_world, game_mechanics, future_events)"
+bible_compliance:
+  act: "Act III 開幕，Boss 5條，鋼鐵約25%，無魔法（水鐘/閘門物理）"
+  cross_floor: "承接20 Sunshine Forest/Killer Mantis記憶與讀影->讀水位；埋22珊瑚村松苗/魚苗/雲帆湖產訂單"
+  self_score: {ten_act: 19, senses: 19, tension: 18, interaction: 14, cross_floor: 15, zero_filler: 10, total: 95}

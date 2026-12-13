@@ -34,7 +34,7 @@ human_curator: "@roblox01011"
 
 ## 1. 空間結構與地圖拓撲
 
-直徑 8.0 km（INDEX 既定）。建議等級 Lv.34–38、守層 Boss 5 條血、攻略隊 30–42 人、旅店基準約 420 Col／晚，對齊 Act III progression curve（Lv.34–48、Boss 5–6 條、旅店 350–650 Col）與下層第 20 層（Lv.32–35、Boss 5 條）。素材階梯只用 Act III 既有項：針葉硬木、黑岩重鐵、湖底銀沙（本層為水道沉砂，少量）、狼王利齒（野外菁英掉落，稀有）。
+直徑 8.0 km（INDEX 既定）。建議等級 Lv.34–37（Act III 開幕入門帶，承接第 20 層 Lv.32–35 入門體驗；中心約 34，野外 28–36／迷宮 32–38／Boss 安全帶 34–40）、守層 Boss 5 條血、攻略隊 30–42 人、旅店基準約 420 Col／晚，對齊 Act III progression curve（Lv.34–48、Boss 5–6 條、旅店 350–650 Col）與下層第 20 層（Lv.32–35、Boss 5 條）。素材階梯只用 Act III 既有項：針葉硬木、黑岩重鐵、湖底銀沙（本層為水道沉砂，少量）、狼王利齒（野外菁英掉落，稀有）。
 
 水鐘循環 100 分鐘：**蓄水期**（25 分，水位上升、梯田灌溉、水車全開）→ **放水期**（30 分，主水道可通行小舟與木筏、迷宮下層退水）→ **退水期**（25 分，水道露出石階與沉砂、採集窗口）→ **靜水期**（20 分，水面如鏡、夜行怪接管水道、閘門維修窗口）。
 
@@ -79,7 +79,7 @@ human_curator: "@roblox01011"
 
 ### 第 20 層 → 本層（承接）
 - **已知設定（正典）**：第 20 層子迷宮 Sunshine Forest 為茂密森林練級場，月夜黑貓團曾在此打 Killer Mantis；主城與樓層 Boss 名正典查無。
-- **已知設定（本計畫已合併 `floors/floor-020/`，層主 @SYZBZ）**：太陽平原與古石陣，120 分鐘光照循環、影子即地圖與時鐘、影鐘鎮、守晷者 5 條血、Lv.32–35；任務旗標如 `flag_f020_sandlight_shade_shelter`。
+- **已知設定（本計畫已合併 `floors/floor-020/`，層主 @SYZBZ）**：太陽平原與古石陣，120 分鐘光照循環、影子即地圖與時鐘、影鐘鎮、守晷者 5 條血、Lv.32–35（下層數值，非本層）；任務旗標如 `flag_f020_sandlight_shade_shelter`。
 - **本層如何承接**：**能力曲線**——第 20 層教「讀影判時」，本層升級為「讀水位判時」，同一套測繪智慧從光換成水；主線「對錶」段直接借用影線校準法核對水鐘漂移。**地形過渡**——陽光林隙呼應 Sunshine Forest 的森林練級記憶，針葉林緣則預告上層；玩家在一層之內走完「陽光森林→針葉林緣」的植被交界。**人物與商路**——雲帆商隊把第 20 層的水晶砂與遮陽物資換成本層的木材與水產訂單；情報商賣的從「影線時刻表」變成「水鐘時刻表」，情報倫理一脈相承。
 
 ### 本層 → 第 22 層（埋線）
@@ -93,6 +93,11 @@ human_curator: "@roblox01011"
 | `flag_f020_sandlight_shade_shelter` 等 | 已合併 `floors/floor-020/` | 商路與測繪法承接的背景旗標 |
 | 長線二《雲帆商隊》F022 節點 | `lore/CROSS_FLOOR_THREADS.md` | 〈雲帆的湖產訂單〉預下訂單，不預寫上層 |
 | 本層 Flags | 本層任務檔 | `flag_f021_sluice_schedule_public`、`flag_f021_pine_seedlings_to_f022`、`flag_f021_caravan_lake_order`、`flag_f021_memorial_wall_open` 等，供上層引用 |
+
+## 深化規格索引（合規修正）
+
+- `design-spec.yaml`：EXP/HP 實算、收入≈旅館中位×50、base_col、Boss 傷害 %HP、tech 段（Three.js WebGPU+TSL/Rapier3D/Tripo3D）、zone/anti_crystal、NPC package_stack＋知識三級
+- 聖經對照與六維自評 95/100 見 PR #92 留言對照表
 
 ## AI 協作揭露
 
