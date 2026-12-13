@@ -130,3 +130,15 @@ human_curator: "@roblox01011"
 - 掉落：`base_col=30×1.035^(floor-1)`，29 層普通怪約 79 Col、菁英 ×2.5–4、Boss 池 ×100–300；任務獎金＝時薪×時數×{0.75/1.0/1.25/1.5}（正典查無，設計參考）。
 - Boss 傷害 %HP（分母 Lv.45 HP 8,236，減傷前）：普攻坦 5–12%/非坦 15–30%；敲擊錘重擊坦未減傷 70–95%/非坦 ≥100%；共振震波 raidwide 25–40%；telegraph 重攻 1.0–1.5s；enrage soft 每掉一條 +10–15%（正典查無，設計參考）。
 - NPC 知識邊界三級 knows_well/heard_of/unaware；daily_routine package_stack。六維維持 86→補規格後 **89/100**。
+
+### World Flag 登記表（跨層稽核補齊）【本計畫原創】
+| Flag | 產出事件 | 消費端 |
+| :--- | :--- | :--- |
+| `flag_f029_echo_bell_rung` | 《第二聲鐘》校準完成、回聲鐘準時回聲 | 30 層接口 |
+| `flag_f029_unfinished_route_to_f030` | Boss 擊破後峽谷上行路線開啟、商隊靜默路線延伸至上層入口（產出端定義；30 層已有消費端） | 30 層聽雨驛路線/傳聞 |
+| `flag_f029_boss_cleared` | 回聲巨像・坎農擊破，30 層轉移門解鎖 | 全域 progression |
+| `flag_f029_echo_bell_calibrated` / `flag_f029_sounding_calibrated` | 三處聽聲點校準 | 本層主線 |
+| `flag_f029_miner_rescued` | 《敲岩的人》被困礦工獲救 | 採集營 |
+| `flag_f029_caravan_escorted` | 《商隊靜默行》商隊抵達採集營 | 雲帆商隊長線 |
+| `flag_f029_silent_letter_resolved` | 《無聲洞的信》三結局擇一完成 | 奧姆傳聞冊 |
+- 地名接口：上層主城為**聽雨驛**（30 層，同步製作）；回聲驛（Echovar）傳聞中「上層的雨聲」即指聽雨驛方向，商隊靜默路線經 `flag_f029_unfinished_route_to_f030` 延伸至其入口，不定義 30 層內容。

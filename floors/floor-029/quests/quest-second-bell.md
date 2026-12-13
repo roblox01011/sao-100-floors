@@ -10,7 +10,7 @@ cross_floor_thread: "雲帆商隊（聽聲護衛）／通往 30 層接口"
 prerequisites:
   - "抵達回聲驛，建議等級 Lv.44–47【本計畫原創】"
 world_flags_set:
-  - "flag_f029_quest_bell_done"
+  - "flag_f029_echo_bell_calibrated"
 ai_assisted: true
 ai_workflow: "AI 依考據分層（29 層全原創）設計任務"
 human_curator: "@roblox01011"

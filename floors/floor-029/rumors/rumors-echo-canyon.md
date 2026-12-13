@@ -28,3 +28,5 @@ human_curator: "@roblox01011"
 | 「黑貓團事件在 28/29 層」 | 事件在 27 層迷宮塔；28 層僅為當時前線位置 |
 
 來源：[SAO Wiki「Aincrad」](https://swordartonline.fandom.com/wiki/Aincrad)、[SAO Wiki「Wolf Plains」](https://swordartonline.fandom.com/wiki/Wolf_Plains)、[Integral Factor Floor Guides](https://saointegralfactor.fandom.com/wiki/Floor_Guides)
+
+- 上層傳聞：峽谷頂端風裡有雨聲，商隊說那是 30 層**聽雨驛**的方向；回聲驛的鐘聲若準時，雨聲就近一分（傳聞層級，未查證，不定義 30 層內容）。
