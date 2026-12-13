@@ -116,3 +116,15 @@ human_curator: "@roblox01011"
 
 60fps 換算：所有高傷招 startup ≥48f（0.8s）。斬馬橫掃 66/18/90f、魔眼重拳 54/12/72f、紫焰吐息球 84/10/96f、鎖定躍斬 72/16/120f、紫球散射 96/30/108f、狂怒三連斬每段 54/14/60f（第三段 recovery 120f 卡刀）、紫焰連吐 108/48/144f；telegraph_start 為藍眼鎖定／拖地火花／紫光聚集開始幀，hitbox 為扇形／直線／落點圓，punish_window 對應各 Phase Switch 窗口。
 傷害以 Lv85 玩家 HP_Max 16,889（repo 專案公式）為基準：橫掃正面 20–28% HP、重拳 16–22%、紫球直擊 24–32%、躍斬落點 30–40%、散射單球 12–18%、三連斬單段 14–20%、連吐單球 10–16%。抗水晶區內回復靠藥水緩慢回復，不做無前搖秒殺。
+
+```yaml
+# 本計畫原創參數（分母=同層合格裝備最大 HP，減傷前；正典單下 % 查無）
+boss_damage_pct_hp:
+  auto_attack: {tank: "0.05-0.12", non_tank: "0.15-0.30"}
+  gleam_eyes_sword: {tank: "0.35-0.55", non_tank: "0.60-0.90"}
+  purple_orb_raidwide: "0.25-0.40"
+  tankbuster_unmitigated: {tank: "0.70-0.95", non_tank: ">=1.0"}
+  mechanic_fail: "0.50-1.00"
+  telegraph_s: {light: "0.3-0.6", heavy: "1.0-1.5", arena: "2.5-4.0", recovery: "0.5-1.0", lethal_min: 1.5}
+  enrage: {type: soft, per_hp_bar: "+10-15% dmg/atk_speed", canon: "查無，本計畫原創"}
+```
