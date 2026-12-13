@@ -37,3 +37,20 @@ known：本層地理與公開情報。believed：情報所三級標示。rumored
 
 ## 禮讓條款
 如其他人需要這一層，優先給他們；我們這份當作幫他們提供其他方面的想法，歡迎取用整合並註明出處即可。
+
+## daily_routine package_stack【本計畫原創，作息時刻正典查無】
+```yaml
+evaluation: package_stack
+variants: {priority: [world_flag_event, festival, rain, quest_stage, weekday, default]}
+packages:
+  - {id: quest_override, priority: 100, activity: quest_dialogue, location: work_location, interruptible_by: [combat, world_flag_event], must_complete: true}
+  - {id: sleep, priority: 80, activity: sleep, schedule: {start: "23:00", duration_min: 420}}
+  - {id: work, priority: 60, activity: work, schedule: {start: "08:00", duration_min: 600}, service_window: {open: "08:00", close: "18:00"}}
+  - {id: evening_social, priority: 40, activity: sandbox, schedule: {start: "18:30", duration_min: 150}, gossip_window: true}
+  - {id: fallback_home, priority: 0, activity: sandbox, conditions: []}
+knowledge_boundary:
+  knows_well: [{scope: own_floor_town, topics: [town_layout, local_prices, roster_public_info]}]
+  heard_of: [{scope: adjacent_floors, topics: [floor_cleared, night_city_rumor], confidence_cap: 0.7}, {scope: distant_floors, topics: [boss_names], confidence_cap: 0.4}]
+  unaware: [real_world, game_mechanics, future_events, other_floor_boss_mechanics]
+rumor_propagation: {exchange_when: [same_location, gossip_window], confidence_decay_per_hop: 0.9, cross_floor_delay_days: {same_floor: 0, adjacent: 1, distant_3plus: 3}, stop_below_confidence: 0.2}
+```
