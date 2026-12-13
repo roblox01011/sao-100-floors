@@ -92,7 +92,7 @@ human_curator: "@roblox01011"
 | Sunshine Forest／Killer Mantis | 原作正典（第 20 層） | 陽光林隙與針葉螳螂的致意呼應，明標原創 |
 | `flag_f020_sandlight_shade_shelter` 等 | 已合併 `floors/floor-020/` | 商路與測繪法承接的背景旗標 |
 | 長線二《雲帆商隊》F022 節點 | `lore/CROSS_FLOOR_THREADS.md` | 〈雲帆的湖產訂單〉預下訂單，不預寫上層 |
-| 本層 Flags | 本層任務檔 | `flag_f021_sluice_schedule_public`、`flag_f021_pine_seedlings_to_f022`、`flag_f021_caravan_lake_order`、`flag_f021_memorial_wall_open` 等，供上層引用 |
+| 本層 Flags | 本層任務檔 | `flag_f021_sluice_schedule_public`、`flag_f021_pine_seedlings_to_f022`（產出端在本層，消費端待第 22 層補）、`flag_f021_caravan_lake_order`、`flag_f021_memorial_wall_open` 等，供上層引用 |
 
 ## 深化規格索引（合規修正）
 
