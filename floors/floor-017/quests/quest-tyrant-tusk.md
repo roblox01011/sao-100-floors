@@ -4,7 +4,7 @@ floor: 17
 strata_act: 2
 title_zh: "暴牙獸道"
 title_en: "The Tyrant Tusk Trail"
-quest_type: "支線任務 / 菁英獸道與商隊捷徑"
+quest_type: "支線任務"
 estimated_duration_min: 55
 cross_floor_thread: "雲帆商隊經濟史；啟向第 18 層獸道與陷阱材料種子（不預設第 18 層主題）"
 prerequisites:
@@ -72,6 +72,6 @@ failure_rules:
 
 ## 4. 世界狀態、獎勵與伏筆
 
-- **旗標影響**：tarkus_driven_off 使商隊捷徑恢復、狼群巡邏委託增加；tarkus_redirected 使苗圃新增補植委託、獸道情報價格下降；trap_trail_restored 使獸道新增警鈴安全點，並留下陷阱材料清單。
+- **旗標影響**：flag_f017_tarkus_driven_off 使商隊捷徑恢復、狼群巡邏委託增加；flag_f017_tarkus_redirected 使苗圃新增補植委託、獸道情報價格下降；flag_f017_trap_trail_restored 使獸道新增警鈴安全點，並留下陷阱材料清單。
 - **合規獎勵**：4,800 Col、耐熱狼皮 ×3、黑曜石碎片 ×4、暴牙獸道地圖（道具，熔潮林索敵距離小幅上升，Act II 標準內）。
 - **上下層銜接**：獸道紀錄與陷阱材料清單隨 `flag_f017_echo_ledger_to_f018` 送往第 18 層測繪隊；原作已知第 18 層守層 Boss 為 The Dire Tusk，本任務只以「上層大型獠牙獸傳聞」作對照伏筆，不預寫第 18 層地貌或機制。第 19 層已有認領主題「哥布林巢穴與陷阱森林」，陷阱材料種子亦可供其作者取用，但不替他層定稿。

@@ -4,7 +4,7 @@ floor: 17
 strata_act: 2
 title_zh: "聽玄武岩的人"
 title_en: "The Basalt Listener"
-quest_type: "支線任務 / 測繪與回音校準"
+quest_type: "支線任務"
 estimated_duration_min: 45
 cross_floor_thread: "邊境測繪方法演進（F015 聽潮 ↔ F016 敲鹽殼 ↔ F017 聽玄武岩 ↔ F020 讀影）"
 prerequisites:
@@ -71,6 +71,6 @@ failure_rules:
 
 ## 4. 世界狀態、獎勵與伏筆
 
-- **旗標影響**：echo_calibration_shared 使脈動表精度上升、商隊班次穩定；survey_method_to_upper 使測繪方法整理成冊，隨回音帳本送往上層。
+- **旗標影響**：flag_f017_echo_calibration_shared 使脈動表精度上升、商隊班次穩定；flag_f017_survey_method_to_upper 使測繪方法整理成冊，隨回音帳本送往上層。
 - **合規獎勵**：4,200 Col、回音測量尺（道具，可查看當前脈動階段剩餘時間，Act II 標準內）、高空水晶砂 ×3。
 - **上下層銜接**：測量方法承接第 15 層海因茨聽鋼柱判潮、第 16 層敲鹽殼判地下水；校準冊隨 `flag_f017_echo_ledger_to_f018` 送往第 18 層，並為第 20 層影鐘鎮讀影測繪埋下「能量測量」的方法論伏筆，不替他層定稿。

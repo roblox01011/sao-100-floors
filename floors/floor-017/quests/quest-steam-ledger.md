@@ -4,7 +4,7 @@ floor: 17
 strata_act: 2
 title_zh: "第一本回音帳本"
 title_en: "The First Echo Ledger"
-quest_type: "攻略主線 / 冷凝與迷宮前置"
+quest_type: "主線戰役"
 estimated_duration_min: 75
 cross_floor_thread: "雲帆商隊經濟史（F008 麵粉 ↔ F015 峽鹽 ↔ F016 清水與濾布 ↔ F017 灰肥與苗木 ↔ F022）"
 prerequisites:
@@ -23,7 +23,7 @@ human_curator: "@roblox01011"
 
 # 📜 劇本與任務：第一本回音帳本
 
-> 原作未描寫第 17 層主城與冷凝制度；本任務人物、地點與分支均為【【本計畫原創】】。
+> 原作未描寫第 17 層主城與冷凝制度；本任務人物、地點與分支均為【本計畫原創】。
 
 > 第 16 層送來的水位帳本寫著：「水在地下，聽鹽殼就知道。」燼風驛的測繪師把帳本翻到最後一頁，苦笑著說：「這裡的水在天上，聽回音才知道。問題是，帳本和回音對不上。」
 
@@ -80,6 +80,6 @@ failure_rules:
 
 ## 4. 世界狀態、獎勵與伏筆
 
-- **旗標影響**：steam_ledger_calibrated 使回音廣場公告改為即時脈動制；pressure_table_public 使護送價格短期下降、灰肥商隊報酬上升；condenser_expanded 使冷凝棚新增濾芯商店；labyrinth_pressure_open 使迷宮入口壓力閘初始為中壓。
+- **旗標影響**：flag_f017_steam_ledger_calibrated 使回音廣場公告改為即時脈動制；flag_f017_pressure_table_public 使護送價格短期下降、灰肥商隊報酬上升；flag_f017_condenser_expanded 使冷凝棚新增濾芯商店；flag_f017_labyrinth_pressure_open 使迷宮入口壓力閘初始為中壓。
 - **合規獎勵**：5,600 Col、風蝕精鋼 ×4、高空水晶砂 ×4、回音水囊（道具，熱壓累積速度小幅下降，Act II 標準內）。
 - **上下層銜接**：冷凝棚濾布與蒸餾技術來自第 16 層汲脈鎮（巴魯蒸餾棚線）；測繪方法承接第 15 層海因茨鋼柱聲學與第 16 層敲鹽殼判水。任務完成後，燼風驛與雲帆商隊簽下往上補給約定，Boss 擊破後以 `flag_f017_echo_ledger_to_f018` 把回音帳本與灰肥清單送往尚未定稿的第 18 層，只留種子不替他層定主題。

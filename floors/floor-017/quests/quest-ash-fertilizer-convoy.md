@@ -4,7 +4,7 @@ floor: 17
 strata_act: 2
 title_zh: "灰肥商隊的第一班車"
 title_en: "First Ash-Fertilizer Convoy"
-quest_type: "支線任務 / 雲帆商隊護送"
+quest_type: "支線任務"
 estimated_duration_min: 50
 cross_floor_thread: "雲帆商隊經濟史（F008 麵粉 ↔ F015 峽鹽 ↔ F016 清水與濾布 ↔ F017 灰肥與苗木 ↔ F022）"
 prerequisites:
@@ -72,6 +72,6 @@ failure_rules:
 
 ## 4. 世界狀態、獎勵與伏筆
 
-- **旗標影響**：ash_convoy_lowland 使灰肥降價、低地怪物密度上升；ash_convoy_highroad 使高地棧道加寬、商隊提速；caravan_ash_fertilizer 使改裝貨車成為商隊標準配備，後續護送報酬上升。
+- **旗標影響**：flag_f017_ash_convoy_lowland 使灰肥降價、低地怪物密度上升；flag_f017_ash_convoy_highroad 使高地棧道加寬、商隊提速；flag_f017_caravan_ash_fertilizer 使改裝貨車成為商隊標準配備，後續護送報酬上升。
 - **合規獎勵**：4,600 Col、火山灰肥 ×6、耐熱樹脂 ×3、灰土食堂煙燻根菜 ×5（料理，熱壓累積小幅減緩，Act II 標準內）。
-- **上下層銜接**：貨物清單承接第 15 層峽鹽、第 16 層濾布與清水補給；灰肥與苗木隨 `flag_f017_echo_ledger_to_f018` 送往第 18 層補給點，雲帆商隊經濟史由此從下層物資流通擴展為上層農業補給，不替第 18 層定主題。
+- **上下層銜接**：貨物清單承接第 15 層峽鹽、第 16 層濾布與清水補給；灰肥與苗木隨 `flag_f017_echo_ledger_to_f018` 送往第 18 層結繩驛補給點，雲帆商隊經濟史由此從下層物資流通擴展為上層農業補給，不替第 18 層定主題。
