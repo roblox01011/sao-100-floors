@@ -257,3 +257,28 @@ reference_pack_2_calibration:  # 第二輪深挖 C 組【設計參考/原創校�
   tech_implementation:
     threejs: "three/webgpu 入口、await renderer.init()、TSL NodeMaterial；ShaderMaterial/onBeforeCompile/EffectComposer 不相容，改 TSL/PostProcessing；鎖定 three 版本"
     rapier: "Kinematic Character Controller offset 0.01、capsule 角色、劍柄-劍尖膠囊掃掠防漏判、換層 world.free() 釋放 WASM 記憶體"
+
+exp_yield:  # 【本計畫原創設計】旅程模擬：Act X 每層 +3.4 級
+  floor_99_to_100_increment: 3936822
+  level_interpolation: [129.9, 133.3]
+  one_time:
+    quest_main: 450000
+    quest_side_total: 520000
+    boss_rush_milestone: [300000, 320000, 340000, 380000, 460000]
+    boss_rush_total: 1800000
+    last_attack_bonus_mult: 1.15
+    one_time_total: 2770000
+    coverage_percent: 70
+  repeatable:
+    name_zh: "朝聖試煉（競技場回響戰）"
+    note: "可重複事件，非守層 Boss、非野外常駐刷怪；避免終盤刷怪牆"
+    exp_per_hour: 200000
+    hours_to_fill_remainder: 5.8
+  boss_damage_rule: "以玩家 HP 百分比設計（attacks.damage_pct_hp），不用絕對值外推"
+income_baseline:  # 【本計畫原創設計】統一規格
+  formula: "expected_income_per_player = inn_median_col * 50"
+  inn_median_col: 16000
+  expected_income_col: 800000
+  breakdown_col: {quest_rewards: 80000, boss_rush_col: 420000, material_sale: 180000, gathering_services: 120000}
+  lodging_7_nights_percent: 14
+six_dimension_self_eval: {strata_fit: 19, sensory_physics: 19, narrative_tension: 19, interactivity: 15, cross_floor_ecology: 14, density: 9, total: 95}
