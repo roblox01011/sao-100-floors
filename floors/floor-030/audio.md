@@ -49,3 +49,9 @@ human_curator: "@roblox01011"
 - **Phase 2**：134 BPM，三十鐘連響成為節奏骨架；情報員報鐘序的聲音設計要能穿過音樂，排水閘門開啟時低頻水聲退去。
 - **Phase 3**：142 BPM 轉 E 小調。回報動機第三個音缺席，終局低鳴前全場沉默一拍；Boss 倒下後不接凱旋合唱，先聽見排水退去、雨鐘逐一回報，最後才回到主城吉他單音。
 - **AI / 編曲參考 Prompt**：`Original boss battle against a giant bell warden in a drainage bell chamber, driving strings, war drums locked to bell tongue swings, rain chains as percussion, thirty small bells ringing attack sequences, sudden silence before final low toll, three-note reporting motif with third note missing, no choir, no magic sparkle, 126 BPM, D minor`
+
+## 5. 既有 BGM / SFX ID 對接（本計畫原創規格）
+
+- 全塔 BGM 引用既有 ID，不另造：主城傳送門廣場可用 `bgm-teleport-plaza` 作抵達 stinger，Boss 擊敗後用 `bgm-boss-cleared`，名冊／未回報段落可用 `bgm-requiem` 低音量墊底；本層主城、野外、迷宮與 Boss 主題仍為上文原創規格。
+- SFX 引用既有 ID：UI 用 `ui-menu-swipe`／`ui-button-click`／`ui-confirm`／`ui-hp-warning`；系統用 `sys-teleport-gate`／`sys-safe-zone-block`／`sys-polygon-shatter`；戰鬥用 `combat-skill-charge`／`combat-parry-clang`／`combat-guard-break`／`combat-switch-dash`；水晶用 `item-crystal-shatter`（本層 Boss 房可用水晶）；鍛造用 `craft-anvil-strike`／`craft-quench-steam`。雨鐘、雨鏈、水門為本層原創 Foley，須原創合成或 CC0／CC BY-SA。
+- 腳步聲對接 `environment.yaml` 的 tactile_surfaces：梯田石渠邊、針葉林腐殖土、黑岩排水峽石面、Boss 房積水地面各一組。
