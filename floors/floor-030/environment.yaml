@@ -118,3 +118,31 @@ gameplay_modifiers:
     hooks:
       - "雷雨導引前有雷聲與雨鏈火花，startup 90f"
       - "站上木質高台或離開積水連線可避開"
+
+# zones: 引擎載入用（與 sub_zones 同步，safe_zone 含 spawn；本計畫原創座標校準）
+zones:
+  - zone_id: "floor-030-tricampana-town"
+    name_zh: "聽雨驛特里鐘"
+    zone_tag: "safe_zone"
+    tags: ["safe_zone", "teleport_gate", "bell_ledger"]
+    spawn: {type: "teleport_gate", safe: true}
+  - zone_id: "floor-030-rain-terraces"
+    name_zh: "雨幕梯田與針葉林"
+    zone_tag: "field"
+    tags: ["field", "rain", "conifer_forest"]
+  - zone_id: "floor-030-blackrock-drainage"
+    name_zh: "黑岩排水峽"
+    zone_tag: "field"
+    tags: ["field", "drainage", "blackrock_iron"]
+  - zone_id: "floor-030-silver-sand-pool"
+    name_zh: "湖底銀沙沉澱池"
+    zone_tag: "field"
+    tags: ["field", "silver_sand", "water_level"]
+  - zone_id: "floor-030-bell-labyrinth"
+    name_zh: "排水鐘樓迷宮"
+    zone_tag: "labyrinth"
+    tags: ["labyrinth", "water_level", "bell_mechanism"]
+  - zone_id: "floor-030-boss-room"
+    name_zh: "三十鐘守衛 Boss 房"
+    zone_tag: "boss_room"
+    tags: ["boss_room", "retreat_allowed", "crystal_allowed"]
