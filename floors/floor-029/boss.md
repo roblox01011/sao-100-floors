@@ -53,3 +53,50 @@ human_curator: "@roblox01011"
 
 - 常規掉落：黑岩重鐵、銀紋合金片、共振振片。
 - LA 獎勵：「回聲之核」鍛造素材，成品不超過黑岩鋼／銀紋合金階梯（遵守曲線 max_weapon_tier_leap: 1）。
+
+## 合規補齊：幀數據 JSON【本計畫原創規格】
+
+> 場地：聲學廳直徑 42 m、挑高 19 m（≥40 m / ≥18 m 基準），zone tag `labyrinth`；不設 anti_crystal（該為 75 層正典特例）。所有大招前搖 ≥0.8 秒；Switch 窗口為敲擊錘格擋後僵直。
+
+```json
+{
+  "boss_id": "boss-floor-029",
+  "hp_bars": 6,
+  "raid_size": 36,
+  "zone_tags": ["labyrinth"],
+  "arena": { "diameter_m": 42, "ceiling_height_m": 19 },
+  "moves": [
+    {
+      "move_id": "canon-hammer-slam",
+      "pre_motion_ms": 1000,
+      "post_motion_delay_ms": 1200,
+      "switch_window_ms": 1200,
+      "hits": [
+        { "at_ms": 1050, "damage_mult": 2.4, "damage_type": "blunt", "root_impulse": [0, 0, 2.8], "hitbox": "sector_front_120", "hitstop_ms": 65 }
+      ]
+    },
+    {
+      "move_id": "canon-resonance-wave",
+      "pre_motion_ms": 1200,
+      "post_motion_delay_ms": 1500,
+      "switch_window_ms": 1500,
+      "hits": [
+        { "at_ms": 1250, "damage_mult": 2.0, "damage_type": "blunt", "root_impulse": [0, 1.2, 0], "hitbox": "ring_full_arena", "hitstop_ms": 80 }
+      ]
+    }
+  ],
+  "sword_skill_reference": {
+    "skill_id": "sword-vertical-square",
+    "weapon_type": "one_handed_sword",
+    "required_proficiency": 200,
+    "trail_color": "#60C8FF",
+    "pre_motion_ms": 220,
+    "post_motion_delay_ms": 620,
+    "hits": [
+      { "at_ms": 260, "damage_mult": 1.15, "damage_type": "slash", "root_impulse": [0, 0, 1.8], "hitbox": "arc_vertical_up", "hitstop_ms": 35 },
+      { "at_ms": 610, "damage_mult": 1.25, "damage_type": "slash", "root_impulse": [0, 0, 1.2], "hitbox": "arc_vertical_dn", "hitstop_ms": 40 },
+      { "at_ms": 820, "damage_mult": 1.65, "damage_type": "slash", "root_impulse": [0, 0, 2.4], "hitbox": "arc_horizontal_l", "hitstop_ms": 65 }
+    ]
+  }
+}
+```

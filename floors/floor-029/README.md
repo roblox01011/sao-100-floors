@@ -75,3 +75,43 @@ human_curator: "@roblox01011"
 - 環境規格：見 [`environment.yaml`](./environment.yaml)（參數為本計畫原創）。
 - 音樂規格：見 [`audio.md`](./audio.md)（全原創，嚴禁官方 OST）。
 - 考據異聞：見 [`rumors/rumors-echo-canyon.md`](./rumors/rumors-echo-canyon.md)。
+
+## 合規補齊：設計聖經對照與引擎規格【本計畫原創規格】
+
+### 數值對照（CORE_MECHANICS_SPEC / progression-curve Act III）
+| 項目 | 聖經基準 | 本層 |
+| :--- | :--- | :--- |
+| 等級帶 | Act III Lv.34–48 | 建議 Lv.44–47 |
+| Boss 血條 | Act III 5–6 | 6（坎農，見 boss.md） |
+| 攻略人數 | Act III 30–48 | 36 |
+| 旅店 | 350–650 Col/晚 | 回聲驛旅店 420–620 Col【原創定價】 |
+| 礦材階梯 | 黑岩鋼 / 銀紋合金 | 掉落與 LA 素材不超過此階梯 |
+| EXP 公式 | `round(120·Lv^1.85)` | Lv.44→131,695；Lv.45→137,285；Lv.47→148,786 |
+| HP 公式 | `round(250+(Lv-1)·140+(Lv-1)^1.52·5.8)` | Lv.44→8,033；Lv.45→8,236；Lv.47→8,644 |
+| 雙屬性 | STR（攻擊/負重/重兵器門檻）、AGI（速度/收招/高速劍技），無 INT/MP | 靜默移動與聽聲定位吃 AGI；採集與破壁吃 STR 門檻 |
+| 鋼鐵可見度 | Act III 約 25% | 峽谷深處鉚接鋼柱，約 25% |
+
+### 空間、美術與地圖規格（ART_DIRECTION_BIBLE）【本計畫原創詮釋】
+- 尺規：1 unit = 1 m；樓層直徑 7.2 km；Boss 房直徑 ≥40 m、挑高 ≥18 m（坎農聲學廳 42 m / 19 m）。
+- 日系半寫實電影級 3D：黑岩、針葉木、灰燼岩壁以物理寫實 PBR（BaseColor+Normal+ORM，KTX2/WebP）；角色 7.2–7.5 頭身。
+- Tripo3D 鎖定詞（怪物/建築）：`, stylized photorealistic Japanese RPG 3D game asset, Final Fantasy VII Remake and Sword Art Online Progressive film material quality, physically based realistic weathered metal, carved limestone, worn leather and organic textures, crisp silhouette, clean topology, muted cinematic natural palette, no cartoon cel-shading, no low-poly, no neon cyberpunk glow, neutral studio lighting for PBR baking`
+- 角色鎖定詞：`, stylized semi-realistic anime 3D character model, 7.3 heads tall elegant proportions, Sword Art Online Progressive theatrical film aesthetic meets Final Fantasy VII Remake PBR realism, clean refined Japanese anime facial features with soft subsurface skin shading, realistic woven fabric leather and brushed steel armor textures, T-pose or A-pose ready for Mixamo humanoid rigging, no chibi, no photorealistic western uncanny face`
+- 戰爭迷霧：入層只亮回聲驛轉移門；峽谷/迷宮靠踏足或向情報型 NPC（奧姆）購買測繪圖解鎖（`unlocked_map_chunks`）。
+- Zone tags：回聲驛 `safe_zone`；峽谷與林緣 `field`；回聲迷宮塔 `labyrinth`；Boss 房 `labyrinth`（本層不設 anti_crystal，封鎖/反結晶為 75 層正典特例，不挪用）。
+
+### 技術規格（TECH_STACK）【本計畫原創詮釋】
+- Three.js `WebGPURenderer` + TSL（降級 WebGL2）：劍技光軌、死亡多邊形消散、峽谷霧效皆 TSL 標準件。
+- Rapier3D（WASM）物理：敲擊錘掃掠碰撞、地面摩擦對接 `environment.yaml`、落石與擊退。
+- 資產管線：Tripo3D → 減面 → Mixamo 綁骨 → gltf-transform（Meshopt/Draco+KTX2）→ `.glb`；單殼串流只常駐本層，換層 dispose。
+- NPC：persona YAML 載入知識邊界與 world_flags；回聲延遲以 WebAudio 卷積/延遲節點實作 0.4 秒回聲。
+
+### 六維自評（NARRATIVE_CRAFT_STANDARD，100 分）
+| 維度 | 配分 | 自評 | 依據 |
+| :--- | :---: | :---: | :--- |
+| 世界觀與十幕契合 | 20 | 17 | Act III 數值全對照、無魔法、鋼鐵 25% |
+| 五感與物理真實 | 20 | 18 | 回聲延遲、無聲洞、灰燼與松脂氣味 |
+| 劇情張力與人性 | 20 | 16 | 無聲洞的信、敲岩求救的代價分支 |
+| 互動結構與可玩性 | 15 | 13 | 靜默護衛、聽聲定位、world_flags |
+| 跨層伏筆與生態 | 15 | 14 | 承接 27/28、flag 接口 30、雲帆商隊 |
+| 零水文精煉密度 | 10 | 8 | 規格化敘述為主 |
+| **合計** | **100** | **86** | |

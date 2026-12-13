@@ -44,3 +44,9 @@ persona:
       condition: "隨時"
       response_scope: "僅述公開傳聞並標明可信度；不定義 28/30 層內容"
 ```
+
+## 合規補齊：NPC 五類對照（CORE_MECHANICS_SPEC）【本計畫原創詮釋】
+
+- 類型：2. 情報商 NPC（測繪圖解戰爭迷霧、傳聞可信度分級，寫入 unlocked_map_chunks）
+- 知識邊界：僅知本層公開資訊與自身職責；上下層僅述傳聞並標可信度，不定義 28/30 層內容。
+- 引擎對接：persona YAML 載入知識邊界與 world_flags；daily_routine 驅動移動。

@@ -60,3 +60,31 @@ sensory_details:
     ambient_bed: "峽谷風聲與遠處松濤，底下墊著若有似無的回聲尾巴"
     midground_events: ["回聲鐘的鐘聲與岩壁回聲（第二聲）", "採集營敲岩聽聲的規律敲擊", "灰燼蝠群黃昏出洞的振翅聲"]
     spatial_acoustics: "峽谷內回聲延遲約 0.4 秒、增益明顯；驛站街道因建築遮擋回聲較弱；無聲洞內 RT60 趨近於零，說話像被棉花包住"
+
+# 合規補齊：sub_zones 分區環境掛載【本計畫原創規格】
+sub_zones:
+  - zone_id: "echo-post"
+    zone_tags: ["safe_zone"]
+    humidity_percent: 52
+    visibility_m: 300
+    echo_delay_s: 0.4
+  - zone_id: "ashen-canyon"
+    zone_tags: ["field"]
+    humidity_percent: 45
+    visibility_m: 500
+    echo_delay_s: 0.4
+  - zone_id: "pine-edge"
+    zone_tags: ["field"]
+    humidity_percent: 58
+    visibility_m: 350
+    echo_delay_s: 0.2
+  - zone_id: "silent-cave"
+    zone_tags: ["field"]
+    humidity_percent: 65
+    visibility_m: 40
+    echo_delay_s: 0.0
+  - zone_id: "echo-labyrinth"
+    zone_tags: ["labyrinth"]
+    humidity_percent: 55
+    visibility_m: 60
+    echo_delay_s: 0.4

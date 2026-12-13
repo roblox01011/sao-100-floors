@@ -44,3 +44,9 @@ persona:
       condition: "隨時"
       response_scope: "僅述公開傳聞並標明可信度；不定義 28/30 層內容"
 ```
+
+## 合規補齊：NPC 五類對照（CORE_MECHANICS_SPEC）【本計畫原創詮釋】
+
+- 類型：3. 任務與日常居民 NPC（靜默嚮導）＋ 5. AI 攻略夥伴型介面（護衛任務中以手勢報 Switch 窗口）
+- 知識邊界：僅知本層公開資訊與自身職責；上下層僅述傳聞並標可信度，不定義 28/30 層內容。
+- 引擎對接：persona YAML 載入知識邊界與 world_flags；daily_routine 驅動移動。
