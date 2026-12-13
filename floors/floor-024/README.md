@@ -30,7 +30,7 @@ human_curator: "@roblox01011"
 | 2026 年事件 | 2026 年 1 月（New ALO、非死亡遊戲時期）亞絲娜經 Panareze 前往北方小島與絕劍優紀決鬥（Mother's Rosario） | — | 本層文件僅在異聞錄註明此時代差異，不寫成 SAO 時期事件 |
 | NPC／商店 | **原作未描寫**本層具名 NPC 與商店 | — | 全部 NPC、商店與物價【本計畫原創】 |
 
-**名稱說明（命名註記）**：計畫 INDEX 原將本層列為「自由創作區／✨ 自由原創」未命名；查證原作有正典主城 Panareze，故本層命名為「帕納雷澤與浮橋群島（Panareze）」、類型改列 ⭐ 原著錨點。浮橋群島為正典地貌的中文概括；換橋系統等玩法為【本計畫原創】。
+**名稱說明（命名註記）**：計畫 INDEX 原將本層列為「自由創作區／✨ 自由原創」未命名；查證原作有正典主城 Panareze，故本層命名為「帕納雷澤與浮橋群島（Panareze）」、類型改列 ⭐ 原著錨點。浮橋群島為正典地貌的中文概括；換橋系統等玩法為【本計畫原創】。Panareze 語源官方查無、無官方中文譯名，「帕納雷澤」為本計畫音譯選擇，不得引述為官方譯名。
 
 **考據來源**（查證日期：2026-12-14）：
 - SAO Wiki「24th Floor (Aincrad)」：https://swordartonline.fandom.com/wiki/24th_Floor_(Aincrad)
@@ -106,7 +106,7 @@ human_curator: "@roblox01011"
 
 ## 11. NPC 五類對照【本計畫原創】
 
-依 CORE_MECHANICS_SPEC 的 NPC 五類（商人鐵匠裁縫／情報商／任務居民／城鎮衛兵／AI 攻略夥伴），本層歸屬如下；未設專職者以兼任與系統機制補足，不另造人：
+依 CORE_MECHANICS_SPEC 的 NPC 五類（商人鐵匠裁縫／情報商／任務居民／城鎮衛兵／AI 攻略夥伴），本層歸屬如下；未設專職者以兼任與系統機制補足，不另造人。其中商人／情報商／任務居民有原作實例，城鎮衛兵與 AI 攻略夥伴原作無直接對應（原作安全圈靠防犯罪代碼、夥伴是真人玩家），屬專案設計擴充【本計畫原創】，不得稱正典：
 
 | NPC | 五類歸屬 | 系統接口 |
 |:--- |:--- |:--- |
@@ -121,7 +121,7 @@ human_curator: "@roblox01011"
 
 - 畫風：日系半寫實電影級 3D，環境建築寫實 PBR（濕木、拉絲鍛鐵鉚釘、青苔石基、湖面大氣散射），禁 Low-Poly／卡通／螢光；UI 曜石黑半透＋象牙白＋香檳金 1px 細線。
 - 尺規：1 unit = 1 m、Y-up；角色 7.2–7.5 頭身（男 1.72 m／女 1.62 m、眼高 1.58 m）；門框 2.3 × 1.3 m；迷宮塔走廊寬 ≥ 3.6 m（Switch 交錯）；Boss 房圓形水池競技場直徑 44 m、挑高 20 m（≥ 40 m／≥ 18 m 標準）。
-- PBR：Albedo 禁純黑 #000000／純白 #FFFFFF（建議 #14161A–#EBE7DF）；Act III 色溫約 5600K 過渡，禁螢光紫賽博跳色；Metallic-Roughness、BaseColor+Normal+ORM、KTX2/WebP。
+- PBR：Albedo 禁純黑 #000000／純白 #FFFFFF（建議 #14161A–#EBE7DF）；Act III 主光色溫約 5600K（正午日光），輔光：橋頭燈籠／絞盤場工作燈 1800–2700K、黃昏湖面 3000K、霧島陰影 6500K，禁螢光紫賽博跳色；Metallic-Roughness（ORM：R=AO、G=Roughness、B=Metalness，linear）、BaseColor（sRGB）+Normal+ORM、KTX2/WebP、ACES 色調映射。材質參數【本計畫原創規格】：濕橋板 roughness 0.10–0.30／metalness 0、乾木樑 0.55–0.70／0、風化木與樹皮 0.70–0.90／0、石基與石灰岩 0.80–0.95／0、拉絲鍛鐵錨鏈 0.25–0.45／1.0、鏽蝕鐵件 0.55–0.80／0.85–1.0（鏽斑處降至 0–0.3）、水面 0.02–0.10／0。
 - AI 資產 Prompt 鎖定詞（場景／怪物）：`semi-realistic cinematic 3D, photorealistic PBR materials, weathered wood and riveted steel, volumetric lake mist, no cartoon cel-shading, no low-poly, no neon`；角色另加 `7.3 heads tall, Mixamo humanoid rig, subsurface skin`【依美術聖經】。
 - 預算：單層 Draw Calls < 120、60 fps；概念圖 WebP/JPG 單檔 ≤ 500 KB；Boss 模型 .glb 壓縮 2–5 MB，大型模型外部託管並登記 manifest，不直接 commit。
 
@@ -137,10 +137,12 @@ human_curator: "@roblox01011"
 
 野怪經驗衰減：怪低於玩家 8 級以上經驗 10%、低 12 級為 0；組隊依貢獻分配，LA +15% EXP＋專屬掉落。素材黑岩鋼／銀紋合金、旅店 350–650 Col／晚均在 Act III 帶內，不越幕。回復靠藥水（緩慢）與回復結晶（瞬間、珍貴），無治癒魔法。
 
+劍技幀數據範例【本計畫原創數值】：原作未公開任何劍技毫秒級幀數據，以下 ms 均為深化原創、不得引述為原作設定。依 repo CORE_MECHANICS_SPEC 範例與本層突刺弱點，代表技 Vertical Square（單手劍 4 連擊，正典幾何命名）：`pre_motion_ms: 220`、hits 於 260／430／610／820 ms（倍率 0.9／0.9／1.0／1.2、hitstop 55 ms）、`post_motion_delay_ms: 620`（硬直 0.4–1.8 s 帶內）、trail_color `#60C8FF`。分級基準：基礎 1 連擊 pre 120–180 ms／post 250–400 ms；中段 2–4 連擊 pre 180–260 ms／post 500–750 ms；高段 7–8 連擊 post 900–1300 ms；重單發（如 Vorpal Strike 級）post 1200–1800 ms 須為最長，呼應正典長硬直描寫。
+
 ## 14. 技術段（Tech）【依 TECH_STACK_AND_ENGINE_MANUAL】
 
-- 引擎：Three.js `WebGPURenderer` + TSL（降級 WebGL2）；TypeScript + Vite；單殼引擎按需串流，常駐 1 引擎＋1 樓層，換層 dispose，目標 60 fps。
-- 物理：Rapier3D WASM，摩擦係數對接 `environment.yaml` 的 `friction`（濕滑橋板 0.35、石基 0.75、蘆葦泥灘 0.45）；浮橋段以剛體＋錨鏈約束模擬起伏，Boss 夾橋以約束釋放呈現沉段。
+- 引擎：Three.js `WebGPURenderer` + TSL（降級 WebGL2）；入口 `import * as THREE from 'three/webgpu'`，`await renderer.init()` 後才首幀渲染；材質用 NodeMaterial 系（`MeshStandardNodeMaterial` 等，掛 `colorNode`／`emissiveNode`／`roughnessNode`／`positionNode`），`ShaderMaterial`／`onBeforeCompile`／`EffectComposer` 在 WebGPURenderer 不支援、須改寫 TSL／PostProcessing 節點鏈；鎖定 three 版本號。TypeScript + Vite；單殼引擎按需串流，常駐 1 引擎＋1 樓層，換層 dispose，目標 60 fps。
+- 物理：Rapier3D WASM（`@dimforge/rapier3d-compat`，`await RAPIER.init()`、重力 -9.81、timestep 1/60），摩擦係數對接 `environment.yaml` 的 `friction`（濕滑橋板 0.35、石基 0.75、蘆葦泥灘 0.45）；角色移動用 Kinematic Character Controller（offset 0.01、autostep／snapToGround、capsule 形狀）；劍技命中以劍柄→劍尖膠囊掃掠防漏判，突進技開 CCD；浮橋段以剛體＋錨鏈約束模擬起伏，Boss 夾橋以約束釋放呈現沉段；換層卸載須 `world.free()` 釋放 WASM 物件防逐層洩漏。
 - 資產管線：Tripo3D／Meshy／Rodin 生成 → 減面 → Mixamo 綁骨 → gltf-transform → `.glb`；核心 NPC 15k–30k 面、群眾 5k–10k 面。
 - 特效：劍技光軌（色票同 combat）、Hitstop 45–70 ms、Boss 紅光前搖 ≥ 0.8 s＋水面漣漪危區、Switch 0.25 s 殘影、ACES + Selective Bloom + 2% Film Grain、環境光風霧讀 `lighting.sunlight_kelvin_noon`／`wind.speed_m_s_range`／`mist_system`。
 - 音訊：Web Audio HRTF 讀 `spatial_acoustics`（霧島群濃霧雙倍衰減）；NPC Persona YAML + LLM／本地小模型讀知識邊界與 world_flags；存檔 save-schema.json（IndexedDB＋.sao.json）含轉移門與 flags。

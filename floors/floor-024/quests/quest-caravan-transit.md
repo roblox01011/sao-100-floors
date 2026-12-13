@@ -11,6 +11,7 @@ prerequisites: []
 world_flags_set:
   - "flag_f024_caravan_transit_open"
 ai_assisted: true
+ai_role: "AI 依原作考據與計畫規範原創任務（分支與 World Flags），待人類層主審校；原作事件僅作背景、不改寫結局"
 human_curator: "@roblox01011"
 ai_workflow: "AI 依原作考據與計畫規範輔助擴寫，待人類層主審校"
 ---
