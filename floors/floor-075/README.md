@@ -95,3 +95,47 @@ human_curator: "@roblox01011"
 - 環境物理與五感規格：見 [`environment.yaml`](./environment.yaml)（參數為本計畫原創規格，非原作數據）。
 - 城鎮／野外／迷宮／Boss 音樂規格：見 [`audio.md`](./audio.md)（全原創編曲規格，嚴禁官方 OST）。
 - 考據異聞（遊戲版分歧與相似 Boss 對照）：見 [`rumors/rumors-collinia.md`](./rumors/rumors-collinia.md)。
+
+## 深化 v2：設計聖經對照與引擎規格【本計畫原創規格】
+
+> Tier 2 相容擴寫：不改動正典錨點（Collinia、骸骨獵殺者 5 條 HP、32 人攻略、14 人死亡、反結晶＋封鎖房間）。**血條標清**：`hp_bars: 5` 為原作正典值，低於 Act VII 通用帶 7–8 條，屬正典優先的刻意偏離（README 考據表已註明）；任何「8 條」敘述皆非本層 Boss 設定，請勿誤讀。
+
+### 數值對照（CORE_MECHANICS_SPEC / progression-curve Act VII）
+| 項目 | 聖經基準 | 本層 |
+| :--- | :--- | :--- |
+| 等級帶 | Act VII Lv.78–96 | 建議 Lv.90–96 |
+| Boss 血條 | Act VII 7–8（通用） | **5（正典優先，刻意偏離）** |
+| 攻略人數 | Act VII 42–48（通用） | **32（正典優先，刻意偏離）** |
+| 旅店 | 3,200–6,500 Col/晚 | 哥林尼亞旅店 3,800–6,200 Col【原創定價】 |
+| 礦材階梯 | 結晶龍鋼 / 星鋼 | 掉落與 LA 素材不超過此階梯 |
+| EXP 公式 | `round(120·Lv^1.85)` | Lv.90→494,914；Lv.93→525,866；Lv.96→557,677 |
+| HP 公式 | `round(250+(Lv-1)·140+(Lv-1)^1.52·5.8)` | Lv.90→18,037；Lv.93→18,733；Lv.96→19,433（對照 74 層前線約 14,500） |
+| 雙屬性 | STR（攻擊/負重/重兵器門檻）、AGI（速度/收招/高速劍技），無 INT/MP | 本層重盾坦組吃 STR 門檻，鐮刀臂閃避與 Switch 節奏吃 AGI |
+
+### 空間與地圖規格【本計畫原創】
+- 尺規：1 unit = 1 m；樓層直徑 2.6 km；Boss 房直徑 ≥40 m、挑高 ≥18 m（骸骨獵殺者天花板垂降登場需挑高）。
+- 戰爭迷霧：入層只亮哥林尼亞轉移門廣場；野外/迷宮靠踏足或向情報型 NPC 購買測繪圖解鎖（`unlocked_map_chunks`）。
+- Zone tags：哥林尼亞 `safe_zone`；野外 `field`；迷宮塔 `labyrinth`；Boss 房 `anti_crystal_zone`（正典：反結晶＋封鎖，禁用轉移/回復結晶，藥水可用）。
+- 跨層：承接 74 層閃耀魔眼戰後的前線狀態；《未完名冊》長線向 76 層埋線（`flag_f075_roster_carried_up`），不替 76 層定稿。
+
+### 美術規格（ART_DIRECTION_BIBLE）【本計畫原創詮釋】
+- 日系半寫實電影級 3D：白石灰岩磚、神殿式建築、寬水道與競技場以物理寫實 PBR（BaseColor+Normal+ORM，KTX2/WebP）呈現風化與水痕；角色 7.2–7.5 頭身。
+- Tripo3D 鎖定詞（怪物/建築）：`, stylized photorealistic Japanese RPG 3D game asset, Final Fantasy VII Remake and Sword Art Online Progressive film material quality, physically based realistic weathered metal, carved limestone, worn leather and organic textures, crisp silhouette, clean topology, muted cinematic natural palette, no cartoon cel-shading, no low-poly, no neon cyberpunk glow, neutral studio lighting for PBR baking`
+- 角色鎖定詞：`, stylized semi-realistic anime 3D character model, 7.3 heads tall elegant proportions, Sword Art Online Progressive theatrical film aesthetic meets Final Fantasy VII Remake PBR realism, clean refined Japanese anime facial features with soft subsurface skin shading, realistic woven fabric leather and brushed steel armor textures, T-pose or A-pose ready for Mixamo humanoid rigging, no chibi, no photorealistic western uncanny face`
+
+### 技術規格（TECH_STACK）【本計畫原創詮釋】
+- Three.js `WebGPURenderer` + TSL（降級 WebGL2）：劍技光軌、死亡多邊形消散、水道反射皆 TSL 標準件。
+- Rapier3D（WASM）物理：鐮刀臂掃掠碰撞、地面摩擦對接 `environment.yaml`、擊退衝量。
+- 資產管線：Tripo3D → 減面 → Mixamo 綁骨 → gltf-transform（Meshopt/Draco+KTX2）→ `.glb`；單殼串流只常駐本層，換層 dispose。
+- NPC：persona YAML 直接載入知識邊界與 world_flags（見各 NPC 卡深化段）。
+
+### 六維自評（NARRATIVE_CRAFT_STANDARD，100 分）
+| 維度 | 配分 | 自評 | 依據 |
+| :--- | :---: | :---: | :--- |
+| 世界觀與十幕契合 | 20 | 18 | 正典錨點全保留、偏離皆標明；鋼鐵可見度約 65%（Act VII） |
+| 五感與物理真實 | 20 | 17 | environment sub_zones、聲景、水道與石灰岩觸感 |
+| 劇情張力與人性 | 20 | 19 | 五分鐘之門、未完名冊的代價分支 |
+| 互動結構與可玩性 | 15 | 13 | 任務狀態機、world_flags、NPC 五類對照 |
+| 跨層伏筆與生態 | 15 | 13 | 承接 74、名冊向 76 埋線 |
+| 零水文精煉密度 | 10 | 8 | 規格化敘述為主 |
+| **合計** | **100** | **88** | |
