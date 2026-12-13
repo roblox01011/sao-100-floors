@@ -76,6 +76,6 @@ failure_rules:
 
 ## 4. 世界狀態、獎勵與伏筆
 
-- **旗標影響**：false_spring_exposed 使假圖商消失、真情報短期漲價；caravan_water_route 解鎖鹽原補給站；salt_scale_trust 使奧倫情報對玩家折扣。
+- **旗標影響**：`flag_f016_false_spring_exposed` 使假圖商消失、真情報短期漲價；`flag_f016_caravan_water_route` 解鎖鹽原補給站；`flag_f016_salt_scale_trust` 使奧倫情報對玩家折扣。
 - **合規獎勵**：4,200 Col、風蝕精鋼 ×3、濾布 ×4、防鹽塵面巾（防具，鹽塵遮蔽減輕，Act II 標準內）。
 - **上下層銜接**：奧倫的貨源與路線情報承接第 15 層鹽官托比亞斯的峽鹽商隊；若下層走 `flag_f015_salt_convoy_canyon_route`，鹽灘怪物密度上升使商隊更依賴本層鹽殼大道，假泉圖因此熱賣。重繪後的水脈路線圖副本將隨 `flag_f016_water_ledger_to_f017` 送往第 17 層測繪隊，不替上層定主題。

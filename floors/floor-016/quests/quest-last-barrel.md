@@ -80,6 +80,6 @@ failure_rules:
 
 ## 4. 世界狀態、獎勵與伏筆
 
-- **旗標影響**：ration_reformed 使配水廣場公告改為即時水位制；private_cistern_exposed 使清水短期降價、商隊護送報酬上升；distillery_expanded 使蒸餾棚新增濾芯商店；labyrinth_sluice_open 使迷宮入口水閘初始為中水位。
+- **旗標影響**：`flag_f016_water_ration_reformed` 使配水廣場公告改為即時水位制；`flag_f016_private_cistern_exposed` 使清水短期降價、商隊護送報酬上升；`flag_f016_distillery_expanded` 使蒸餾棚新增濾芯商店；`flag_f016_labyrinth_sluice_open` 使迷宮入口水閘初始為中水位。
 - **合規獎勵**：5,200 Col、風蝕精鋼 ×4、高空水晶砂 ×4、汲脈水囊（道具，熱壓累積速度小幅下降，Act II 標準內）。
 - **上下層銜接**：蒸餾棚鹽鍋與防鏽油來自第 15 層布萊恩港的峽鹽補給（托比亞斯商隊線）；測脈方法承接海因茨的鋼柱聲學判讀。任務完成後，汲脈鎮與雲帆商隊簽下往上補給約定，Boss 擊破後以 `flag_f016_water_ledger_to_f017` 把水位帳本與清水送往尚未定稿的第 17 層，只留種子不替他層定主題。

@@ -77,6 +77,6 @@ failure_rules:
 
 ## 4. 世界狀態、獎勵與伏筆
 
-- **旗標影響**：shell_to_smith 解鎖耐鹽蝕維護與完整殼縫情報；shell_to_water_office 使清水降價；shell_kept_as_shield 提供 Boss 戰一次性卡鋏窗口；hermit_shell_intel 更新 Boss 情報板。
+- **旗標影響**：`flag_f016_shell_to_smith` 解鎖耐鹽蝕維護與完整殼縫情報；`flag_f016_shell_to_water_office` 使清水降價；`flag_f016_shell_kept_as_shield` 提供 Boss 戰一次性卡鋏窗口；`flag_f016_hermit_shell_intel` 更新 Boss 情報板。
 - **合規獎勵**：3,800 Col、換殼隱者硬殼碎片 ×2、濕木硬根 ×3。
 - **上下層銜接**：空殼的耐鹽蝕處理承接第 15 層防鏽鐵匠克勞斯的鹽浴回火工藝（其源頭可追溯至第 14 層「風切」銘文長線）；與下層守層 Boss 斷潮重螯・克萊斯的鹽晶甲殼對照，攻略組第一次系統化記錄「甲殼類 Boss 弱點隨殼態改變」。測量數據隨水位帳本送往第 17 層，不替上層定主題。

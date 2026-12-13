@@ -76,6 +76,6 @@ failure_rules:
 
 ## 4. 世界狀態、獎勵與伏筆
 
-- **旗標影響**：dozuchi_driven_off 使根道巡邏減少但清水漲價；root_channels_diverted 使凝露回收恢復、哨站價格下降；wetwood_roots_repaired 新增根道休息點與硬根商店。
+- **旗標影響**：`flag_f016_dozuchi_driven_off` 使根道巡邏減少但清水漲價；`flag_f016_root_channels_diverted` 使凝露回收恢復、哨站價格下降；`flag_f016_wetwood_roots_repaired` 新增根道休息點與硬根商店。
 - **合規獎勵**：4,600 Col、濕木硬根 ×6、高空水晶砂 ×3、根脈地圖（道具，濕木林索敵距離小幅提升）。
 - **上下層銜接**：希婭聽根判水的手法與第 15 層海因茨聽鋼柱判潮同源，都是 Act II「以聲音讀水」的生存技；根脈地圖副本將隨 `flag_f016_water_ledger_to_f017` 送往第 17 層，作為上層測繪的地下水參考，不替上層定主題。Dozuchi 的深層隧道指向迷宮塔地下水閘，為 Boss 蓄水廳水位系統提供生態解釋。
