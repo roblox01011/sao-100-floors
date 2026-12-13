@@ -1,0 +1,62 @@
+# 第 29 層全感官環境規格【本計畫原創】
+# 原作對 29 層查無描寫，以下參數全為原創規格，依 Act III 基調制定。
+floor: 29
+zone_id: "floor-029-echo-post"
+zone_name: "灰燼峽與回聲驛"
+human_curator: "@roblox01011"
+ai_assisted: true
+ai_role: "AI 協助建立環境參數與五感規格"
+
+physics:
+  gravity_m_s2: 9.81
+  atmospheric_pressure_kpa: 95.0
+  air_density_kg_m3: 1.13
+
+climate:
+  base_temp_c:
+    day: 17.0
+    night: 7.0
+  humidity_percent: 52
+  wind:
+    dominant_direction: "NE"
+    speed_m_s_range: [1.5, 5.5]
+    gust_character: "峽谷風沿岩壁被收束，風聲帶明顯回聲尾巴；無風時反而最安靜，連松針落地都聽得見"
+  weather_cycle:
+    - state: "clear_cool"
+      probability: 0.55
+    - state: "canyon_mist"
+      probability: 0.25
+    - state: "brief_shower"
+      probability: 0.20
+
+lighting:
+  sky_dome_ceiling_height_m: 380
+  sunlight_kelvin_noon: 5600
+  sunset_kelvin: 2800
+  night_ambient_source: "驛站石燈與採集營礦燈的暖光；峽谷深處只有鋼柱檢修燈的冷白點光"
+  steel_castle_visibility: "約 25%（Act III 基準）。峽谷深處鉚接鋼柱貫穿岩壁，柱身染黑；抬頭可見上層底盤陰影邊緣"
+
+sensory_details:
+  olfactory_scents:
+    - source: "灰燼峽岩壁"
+      intensity: 0.6
+      note: "燒過的岩石、灰燼與冷鐵味，雨後轉為潮濕礦物氣息"
+    - source: "針葉林緣"
+      intensity: 0.5
+      note: "松脂與針葉腐植土的清冽氣味，是峽谷裡唯一柔軟的味道"
+    - source: "回聲驛市集"
+      intensity: 0.4
+      note: "熱湯、烤餅與皮革保養油；因為大家壓低聲音，市集聞起來比聽起來熱鬧"
+  tactile_surfaces:
+    - material: "黑岩磚街道"
+      friction: 0.72
+      temperature_feel: "日間微溫、入夜冰涼，表面有細灰，靴底會留下淺色腳印"
+      footstep_feedback: "清脆且帶 0.4 秒回聲尾巴；跑步聲會被岩壁放大，鎮民聽聲就知道誰在趕路"
+    - material: "吸音岩（無聲洞）"
+      friction: 0.60
+      temperature_feel: "多孔、微溫，像摸著乾海綿"
+      footstep_feedback: "完全無聲——腳步、衣物摩擦、自己的呼吸聲都被吞沒"
+  soundscape_layers:
+    ambient_bed: "峽谷風聲與遠處松濤，底下墊著若有似無的回聲尾巴"
+    midground_events: ["回聲鐘的鐘聲與岩壁回聲（第二聲）", "採集營敲岩聽聲的規律敲擊", "灰燼蝠群黃昏出洞的振翅聲"]
+    spatial_acoustics: "峽谷內回聲延遲約 0.4 秒、增益明顯；驛站街道因建築遮擋回聲較弱；無聲洞內 RT60 趨近於零，說話像被棉花包住"
