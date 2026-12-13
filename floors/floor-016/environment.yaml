@@ -42,36 +42,48 @@ lighting:
 zones:
   - zone_id: "floor-016-veinwell-town"
     name_zh: "汲脈鎮"
+    zone_tag: safe_zone
+    spawn: true
     canon_status: "本計畫原創"
     temp_c_range: [24.0, 36.0]
     humidity_percent_range: [30, 48]
     note: "鹽殼台地上的配水主城；鹽粉、蒸餾白汽、集露布與汲水塔鋼柱"
   - zone_id: "floor-016-venasaxum-water-vein"
     name_zh: "維納薩克薩姆水脈"
+    zone_tag: field
+    spawn: false
     canon_status: "Integral Factor 遊戲版區名；地形原創"
     temp_c_range: [28.0, 39.0]
     humidity_percent_range: [22, 40]
     note: "鹽殼裂隙帶，地下水聲可聞而不可直飲；鹽花與高空水晶砂沉積"
   - zone_id: "floor-016-venasaltus-wetwood"
     name_zh: "維納薩爾圖斯濕木林"
+    zone_tag: field
+    spawn: false
     canon_status: "Integral Factor 遊戲版區名；地形原創"
     temp_c_range: [21.0, 31.0]
     humidity_percent_range: [62, 86]
     note: "樹根棧橋、葉面凝露與根道空洞；鹽塵低但足下不穩"
   - zone_id: "floor-016-wetwood-rainmarsh"
     name_zh: "雨林沼澤子區"
+    zone_tag: field
+    spawn: false
     canon_status: "社群貢獻 @isc777 Issue #112，Tier 2 整合"
     temp_c_range: [23.0, 32.0]
     humidity_percent_range: [78, 95]
     note: "濕木林南端低窪，六至七成水面覆蓋、倒木成橋；環境聲隨危險度由鳥鳴轉為寂靜，鱷群接近時鳥鳴驟停"
   - zone_id: "floor-016-salt-mirror-heatplain"
     name_zh: "鹽鏡熱原"
+    zone_tag: field
+    spawn: false
     canon_status: "本計畫原創"
     temp_c_range: [32.0, 42.0]
     humidity_percent_range: [16, 28]
     note: "蒸發池與熱擾動造成假湖景象；熱壓與鹽塵遮蔽最強"
   - zone_id: "floor-016-underground-aqueduct"
     name_zh: "地下汲水廊與鹽閘迷宮塔"
+    zone_tag: labyrinth
+    spawn: false
     canon_status: "本計畫原創"
     temp_c_range: [18.0, 27.0]
     humidity_percent_range: [55, 80]
