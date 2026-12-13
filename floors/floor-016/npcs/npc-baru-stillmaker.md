@@ -13,6 +13,8 @@ human_curator: "@roblox01011"
 
 # 🧑‍🎨 人物檔案：巴魯·蒸餾師（Baru Stillmaker）
 
+> 註：本層 NPC 巴魯與第 35 層 Boss 巴魯加無關，僅名字形近。
+
 > 本人物為，非原作角色。
 
 ## 1. 基本側寫
