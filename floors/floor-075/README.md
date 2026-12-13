@@ -139,3 +139,10 @@ human_curator: "@roblox01011"
 | 跨層伏筆與生態 | 15 | 13 | 承接 74、名冊向 76 埋線 |
 | 零水文精煉密度 | 10 | 8 | 規格化敘述為主 |
 | **合計** | **100** | **88** | |
+
+### PBR 與色溫規格（reference-pack-2 C 組）【本計畫原創詮釋】
+- 白石灰岩：roughness 0.80–0.95、metalness 0；黑曜石迷宮：roughness 0.10–0.25、metalness 0（鏡面黑石）；拉絲鋼/鍛鐵：roughness 0.25–0.45、metalness 1.0；水道水面：roughness 0.02–0.10。
+- 貼圖：Metallic-Roughness 工作流，BaseColor（sRGB）+Normal+ORM（linear），KTX2/WebP；Albedo 禁純黑純白，ACES Filmic。
+- 色溫：哥林尼亞正午主光 5,400–5,800K；競技場黃昏 2,700–3,200K；黑曜石迷宮冷光 8,000–10,000K 環境光＋火把 1,800K 輔光。
+- 實作要點：Three.js `three/webgpu` 入口、`await renderer.init()`、TSL NodeMaterial（ShaderMaterial/EffectComposer 不相容，改 PostProcessing 節點鏈）；Rapier3D Kinematic Character Controller、劍技膠囊掃掠、換層 `world.free()` 防 WASM 洩漏。
+- 查無明寫：劍技毫秒幀數據、EXP/HP 官方公式、結晶 NPC 售價、城鎮平面圖——原作未公開，本層數值皆專案規格並已標註。
