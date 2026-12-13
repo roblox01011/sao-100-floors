@@ -124,3 +124,9 @@ human_curator: "@roblox01011"
 - 色溫：峽谷正午 5,400–5,800K；驛站夜間窗光 2,700K；無聲洞僅礦燈 1,800K 點光。
 - 實作要點：Three.js WebGPU+TSL（`await renderer.init()`、NodeMaterial）、Rapier3D 角色控制器與膠囊掃掠、換層 `world.free()`。
 - 查無明寫：29 層正典主題/Boss、劍技毫秒幀數據、EXP/HP 官方公式、結晶售價、城鎮平面圖——皆查無，本層全原創並逐檔標註。
+
+### reference-pack-3 統一規格套用【本計畫原創規格】
+- 收入：每層預期收入 ≈ 旅館中位價 ×50（本層中位約 520 → 約 26,000 Col，住宿 7 晚約 14%）；faucet/sink 1.05–1.15。
+- 掉落：`base_col=30×1.035^(floor-1)`，29 層普通怪約 79 Col、菁英 ×2.5–4、Boss 池 ×100–300；任務獎金＝時薪×時數×{0.75/1.0/1.25/1.5}（正典查無，設計參考）。
+- Boss 傷害 %HP（分母 Lv.45 HP 8,236，減傷前）：普攻坦 5–12%/非坦 15–30%；敲擊錘重擊坦未減傷 70–95%/非坦 ≥100%；共振震波 raidwide 25–40%；telegraph 重攻 1.0–1.5s；enrage soft 每掉一條 +10–15%（正典查無，設計參考）。
+- NPC 知識邊界三級 knows_well/heard_of/unaware；daily_routine package_stack。六維維持 86→補規格後 **89/100**。
