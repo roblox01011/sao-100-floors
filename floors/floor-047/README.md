@@ -195,6 +195,8 @@ human_curator: "@roblox01011"
 
 ### 6.4 劍技幀數據（LA《七瓣誓約》專屬劍技《花心一刺》）
 
+代表技：`skill-f047-petal-heart-thrust`《花心一刺》，**細劍（rapier）、1 連擊**突刺；連擊數與軌跡可互相推導（單點突刺），幀數據單位統一 ms。
+
 ```json
 {
   "skill_id": "skill-f047-petal-heart-thrust",
