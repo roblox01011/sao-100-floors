@@ -57,3 +57,22 @@ LA「卡爾加斯的錨紋銀沙鋼」rarity 對應 `LastAttackBonus`，屬 Act 
 | 吐泡霧幕 | 0.9 s | 0% | 0 | 致盲／索敵下降，無直接傷害 |
 
 原招式表未載絕對傷害值，本節為新增 HP% 規格並保留 Lv40 絕對值對照；數值均為【本計畫原創】，非原作公布數值。
+
+### 6.1 統一參數塊（第三輪規格核對）【本計畫原創】
+
+分母＝同樓層合格裝備最大 HP、減傷前；上表單一 % 為非坦克基準，下表補坦克／非坦克分列。本 Boss 依正典定位「遠比 25 層（四分之一層）容易」，**刻意不設 tankbuster 與秒殺技**，機制失敗懲罰亦低於統一表 50–100% 帶——此為本層定位選擇，非規格缺漏；25 層起才適用 tankbuster 未減傷坦 70–95%／四分之一層 ≥100% 帶。
+
+```yaml
+boss_damage_pct_hp:  # 分母: 同層合格裝備 HP, 減傷前【本計畫原創】
+  anchor_chain_sweep: {tank: 0.10, non_tank: 0.18}   # 半場打擊, 盾格後約 0.07
+  bridge_clamp_fail: 0.12                              # 機制失敗(落水擠壓), 撤離可免
+  twin_claw: {tank: 0.13, non_tank: 0.22}              # 單段斬擊, 彈反免傷
+  chain_sweep_each: {tank: 0.08, non_tank: 0.14}      # 連環橫掃每段, Switch 可斷第二段
+  whirlpool_per_sec: 0.10                              # 站沉段結算
+  mist_blind: 0.0
+  tankbuster: null                                     # 本層不設(正典定位遠易於25層)
+telegraph_s: {light: 0.9, heavy: 1.0-1.2, arena: 1.2, recovery: 0.5-1.0}
+  # 連環橫掃第二段 0.8s 為聖經下限, 雙重預兆(漣漪+鏈聲)補償; 秒殺技不存在, 不適用 >=1.5s 帶
+enrage: {type: soft, per_hp_bar: "+10% atk_speed", hard_enrage: null}
+  # 正典查無 enrage, 標原創; Phase 3 狂暴即 soft enrage 累積表現
+```
