@@ -53,7 +53,10 @@ human_curator: "@roblox01011"
 - 第 15 層《潮汐鹽峽與懸索渡口》（層主 @Lun8211，claim Issue #26）已有合併檔案：布萊恩港、測潮人海因茨、鐵索匠瑪爾塔、雲帆商隊鹽官托比亞斯、防鏽鐵匠克勞斯，及 World Flags `flag_f015_salt_convoy_canyon_route`、`flag_f015_cableway_reinforced`。本層承接其峽鹽補給、聲學判水與鹽浴回火長線，人物與旗標引用均為專案內原創銜接，非原作。
 - 第 17 層截至 2026-12-13 寫作時 INDEX 為自由原創、待認領，公開搜尋未見認領 Issue／PR 或已合併檔案；本層只以 `flag_f016_water_ledger_to_f017` 留下水位帳本、根脈地圖與商隊補給種子，不替第 17 層定主題。送出前將再複查認領狀態。
 
-## 7. 主要查證來源
+## 7. 社群貢獻整合
+- 雨林沼澤子區、沼澤鱷群、鱷魚王琦利克（野外菁英定位）與「環境聲隨危險度由鳥鳴轉寂靜」構想，來自社群貢獻：@isc777（Issue #112），以 Tier 2 相容方式整合進濕木林生態，不推翻鹽脈濕木主設計與守層 Boss The Strike Hermit。
+
+## 8. 主要查證來源
 
 - SAO Wiki：Aincrad 已知地點清單（第 11 層後跳至第 19 層） — https://swordartonline.fandom.com/wiki/Aincrad
 - KADOKAWA：《ソードアート・オンライン プログレッシブ》系列頁（第 9–10 卷仍為第 8 層） — https://www.kadokawa.co.jp/series/56431/?i=322603000285
