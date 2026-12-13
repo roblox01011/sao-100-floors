@@ -15,7 +15,7 @@ world_flags_set:
 - "flag_f017_tarkus_redirected"
 - "flag_f017_trap_trail_restored"
 ai_assisted: true
-ai_workflow: "Tarkus 名稱為 Integral Factor 遊戲版錨點；獸道、分支與獎勵全為本計畫原創"
+ai_workflow: "Tarkus 名稱為 Integral Factor 遊戲版錨點；獸道、分支與獎勵全為【本計畫原創】"
 human_curator: "@roblox01011"
 ---
 

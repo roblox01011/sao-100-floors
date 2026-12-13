@@ -14,7 +14,7 @@ world_flags_set:
 - "flag_f017_echo_calibration_shared"
 - "flag_f017_survey_method_to_upper"
 ai_assisted: true
-ai_workflow: "測繪方法演進為專案跨層原創銜接；本任務人物與分支全為本計畫原創"
+ai_workflow: "測繪方法演進為專案跨層原創銜接；本任務人物與分支全為【本計畫原創】"
 human_curator: "@roblox01011"
 ---
 

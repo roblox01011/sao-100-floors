@@ -15,7 +15,7 @@ world_flags_set:
 - "flag_f017_ash_convoy_highroad"
 - "flag_f017_caravan_ash_fertilizer"
 ai_assisted: true
-ai_workflow: "雲帆商隊為專案跨層長線；本任務人物、路線與分支全為本計畫原創"
+ai_workflow: "雲帆商隊為專案跨層長線；本任務人物、路線與分支全為【本計畫原創】"
 human_curator: "@roblox01011"
 ---
 
