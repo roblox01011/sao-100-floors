@@ -28,4 +28,15 @@ persona:
   boundaries: ["不知道上層（24 層）內情", "不代言原作角色", "無魔法解釋"]
   price_or_service:
     - {"item": "研磨服務", "price_col": 450, "note": "支線後折扣"}
+  daily_routine:
+    morning: "06:00 掃工坊備砥石"
+    afternoon: "研磨粗胚、送水送炭"
+    evening: "練研磨角度、保養砥石"
 ```
+
+## 5. 作息表（daily_routine）【本計畫原創】
+| 時段 | 行為 |
+|---|---|
+| 清晨 | 06:00 掃工坊備砥石 |
+| 白天 | 研磨粗胚、送水送炭 |
+| 傍晚 | 練研磨角度、保養砥石 |

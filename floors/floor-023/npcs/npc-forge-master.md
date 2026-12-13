@@ -28,4 +28,15 @@ persona:
   boundaries: ["不知道上層（24 層）內情", "不代言原作角色", "無魔法解釋"]
   price_or_service:
     - {"item": "刃物鍛造／強化", "price_col": 0, "note": "依素材議價，Act III 階梯"}
+  daily_routine:
+    morning: "05:30 開爐看火色"
+    afternoon: "鍛打前線訂單、驗炭材"
+    evening: "收錘擦刃、寫交期簿"
 ```
+
+## 5. 作息表（daily_routine）【本計畫原創】
+| 時段 | 行為 |
+|---|---|
+| 清晨 | 05:30 開爐看火色 |
+| 白天 | 鍛打前線訂單、驗炭材 |
+| 傍晚 | 收錘擦刃、寫交期簿 |

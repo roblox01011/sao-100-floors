@@ -74,3 +74,5 @@ human_curator: "@roblox01011"
 - **Zone tags**：鍛冶橫丁／炭窯村／花原驛 = `safe_zone`；山茶花原／黑岩丘陵 = `field`；血眼塔 = `labyrinth`（非 anti_crystal_zone，結晶可用；語音指令、目的地須已去過）。
 - **Tech 段**（TECH_STACK_AND_ENGINE_MANUAL）：Three.js WebGPURenderer + TSL（降級 WebGL2）；Rapier3D WASM 物理讀 environment.yaml friction（0.60–0.78）；TypeScript + Vite；Tripo3D/Meshy 建模 → 減面 → Mixamo 綁骨 → gltf-transform → .glb（Boss 2–5 MB、外部託管 manifest 登記，不直接 commit 大模型）；Web Audio HRTF 讀 spatial_acoustics，引用既有 SFX ID `craft-anvil-strike`／`craft-quench-steam`／`combat-switch-dash` 與 BGM ID `bgm-teleport-plaza`／`bgm-boss-cleared`；單層 Draw Calls <120、目標 60 fps、換層 dispose；world_flags 可存檔（save-schema）。
 - **六維自評**（NARRATIVE_CRAFT_STANDARD）：十幕契合 17/20、五感物理 16/20、劇情張力 15/20、互動可玩 12/15、跨層伏筆 13/15、零水文 8/10，合計 **81/100**（Signature 層密度；深化目標補主線長劇本與劍技表）。
+- **統一經濟規格**【本計畫原創】：Act III 旅店中位價 500 Col（350–650 帶）；本層主線總收入 ≈ 旅館中位價 ×50 ≈ 25,000 Col（任務獎勵＋野外掉落換算），支線單筆 2,000–6,000 Col、修理費約 1–2 單位（500–1,000 Col）、餐食約 0.2–0.3 單位。
+- **Boss 傷害規格（玩家 HP %）**【本計畫原創】：以 Lv.38 HP 6,833 為基準——普通爪擊 8–12%（約 550–820）、落錘衝擊波 15–20%（約 1,025–1,367）、血眼凝視（前搖 ≥0.8s）25–30%（約 1,708–2,050，非秒殺）、閉眼狂怒連掃每段 10–14%；必留 Switch 窗口，坦克輪替與回復結晶節奏據此校準。

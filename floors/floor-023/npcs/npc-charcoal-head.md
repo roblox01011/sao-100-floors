@@ -28,4 +28,15 @@ persona:
   boundaries: ["不知道上層（24 層）內情", "不代言原作角色", "無魔法解釋"]
   price_or_service:
     - {"item": "針葉硬木炭", "price_col": 320, "note": "每捆，炭價隨供應旗標浮動"}
+  daily_routine:
+    morning: "05:00 巡窯看煙色"
+    afternoon: "出窯分炭、押炭車"
+    evening: "結算炭帳、封窯"
 ```
+
+## 5. 作息表（daily_routine）【本計畫原創】
+| 時段 | 行為 |
+|---|---|
+| 清晨 | 05:00 巡窯看煙色 |
+| 白天 | 出窯分炭、押炭車 |
+| 傍晚 | 結算炭帳、封窯 |
