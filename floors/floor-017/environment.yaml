@@ -1,6 +1,6 @@
 # 第 17 層全感官環境規格（Floor 17 Sensory Environment Spec）
 # 考據分層：Integral Factor 遊戲版僅提供「火山沃土、茂密森林」與 Eruptide Volcanic Grove / Eruptide Volcanic Forest 區名；
-# 以下數值、城鎮、玩法參數全為本計畫原創規格，非原作或遊戲版數值。
+# 以下數值、城鎮、玩法參數全為【本計畫原創】規格，非原作或遊戲版數值。
 floor: 17
 zone_id: "floor-017-cinderpost"
 zone_name: "燼風驛、熔潮林與回音管群（熔潮林與回音驛站）"
@@ -42,7 +42,7 @@ lighting:
 zones:
   - zone_id: "floor-017-cinderpost"
     name_zh: "燼風驛"
-    canon_status: "本計畫原創"
+    canon_status: "【本計畫原創】"
     temp_c_range: [23.0, 34.0]
     humidity_percent_range: [45, 68]
     note: "玄武岩台地上的回音驛站主城；灰土、冷凝白汽、聽音銅管與測繪塔鋼柱"
@@ -60,13 +60,13 @@ zones:
     note: "高大耐熱森林、玄武岩柱與獸道；灰霧常駐，足下黑曜石濕滑"
   - zone_id: "floor-017-ashsoil-plain"
     name_zh: "灰雨沃原"
-    canon_status: "本計畫原創"
+    canon_status: "【本計畫原創】"
     temp_c_range: [28.0, 38.0]
     humidity_percent_range: [40, 65]
     note: "火山灰沃土與商隊黑土道；灰雨後濕滑陷車，採集灰肥最佳"
   - zone_id: "floor-017-echo-tubes"
     name_zh: "玄武岩回音管群與熔潮回音塔"
-    canon_status: "本計畫原創"
+    canon_status: "【本計畫原創】"
     temp_c_range: [20.0, 30.0]
     humidity_percent_range: [50, 82]
     note: "天然熔岩管、人工銅管與壓力閘；音高決定空洞、水流與怪物方向"
@@ -113,7 +113,7 @@ sensory_details:
 
 gameplay_modifiers:
   heat_pressure:
-    note: "本計畫原創玩法：噴泉蒸汽幕、低地熱區與 Boss 房熱區累積熱壓；退入林蔭、高地棧道、冷凝棚旁或水槽邊消退。不直接致死，逼玩家輪替與補給"
+    note: "【本計畫原創】玩法：噴泉蒸汽幕、低地熱區與 Boss 房熱區累積熱壓；退入林蔭、高地棧道、冷凝棚旁或水槽邊消退。不直接致死，逼玩家輪替與補給"
     max_stacks: 5
     gain: "噴泉蒸汽幕每 10 秒 +1 層；一般低地熱區每 25 秒 +1 層；高地棧道與冷凝棚旁不累積"
     decay: "退入陰影或冷凝區後每 3 秒 -1 層"
@@ -128,7 +128,7 @@ gameplay_modifiers:
     detection_range_modifier: -0.15
     note: "灰雨時索敵距離下降，黑曜石路面濕滑；耐灰面巾可減輕視野遮蔽，聲音情報價值上升"
   steam_pressure:
-    note: "本計畫原創玩法：地熱泉群與 Boss 蒸汽廳共用壓力語言：低壓利於斬散熱褶，中壓利於冷凝注水，高壓強化蒸汽幕並封閉低地路線"
+    note: "【本計畫原創】玩法：地熱泉群與 Boss 蒸汽廳共用壓力語言：低壓利於斬散熱褶，中壓利於冷凝注水，高壓強化蒸汽幕並封閉低地路線"
     states: ["low", "middle", "high"]
   crystal_rules:
     note: "不移植 Integral Factor Chapter 2 高等級限制；本層回復與轉移結晶依一般規則使用"

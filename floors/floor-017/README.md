@@ -9,7 +9,7 @@ diameter_km: 8.4
 recommended_level: "29-33"
 biome: "火山沃土、茂密熔潮林、地熱蒸汽脈、玄武岩回音管與灰燼驛站"
 ai_assisted: true
-ai_role: "AI 依原作／遊戲版考據分層、上下層銜接與計畫規範協助擴寫整層；原作未描寫處、城鎮、NPC、任務、價格與機制均標註為本計畫原創"
+ai_role: "AI 依原作／遊戲版考據分層、上下層銜接與計畫規範協助擴寫整層；原作未描寫處、城鎮、NPC、任務、價格與機制均標註為【本計畫原創】"
 human_curator: "@roblox01011"
 ---
 
@@ -21,7 +21,7 @@ human_curator: "@roblox01011"
 
 ## 考據分層（先讀這張表）
 
-第 17 層在專案 INDEX 標為 ✨自由原創。為遵守「盡量還原原版、不知道就是查、不要猜或想像」，本層嚴格分三層；**凡未在表中列為原作或遊戲版的名稱、人物、價格、任務與機制，一律是，不得反過來當原作證據。**
+第 17 層在專案 INDEX 標為 ✨自由原創。為遵守「盡量還原原版、不知道就是查、不要猜或想像」，本層嚴格分三層；**凡未在表中列為原作或遊戲版的名稱、人物、價格、任務與機制，一律是【【本計畫原創】】，不得反過來當原作證據。**
 
 | 分層 | 查證結果與本層採用方式 | 處理原則 |
 |:--- |:--- |:--- |
@@ -29,7 +29,7 @@ human_curator: "@roblox01011"
 | **遊戲版非正典（Integral Factor）** | 《Sword Art Online: Integral Factor》Chapter 2 17F 為火山地帶，土壤肥沃、森林茂密；野外區名為 **Eruptide Volcanic Grove** 與 **Eruptide Volcanic Forest**；地城 Boss 為 **Tarkus the Tyrant Tusk**；17F 迷宮守層 Boss 為 **Wex the Extreme Wyrm**。遊戲資料另載敵人弱點含突刺與 Holy 元素，以及 Chapter 2 高等級玩法。 | 只借用「火山沃土與茂密森林」主題、兩個區域英文名與兩名 Boss 英文名作遊戲版錨點；等級、數值、Holy 元素、道具限制與 Chapter 2 劇情**不移植**。突刺只以物理弱點呈現。中文譯名與所有可玩機制均為並就地標註。 |
 | **** | 主城「燼風驛」、蒸汽苗圃、黑曜觀測台、街道分區、商店與物價、四名 NPC、四個任務與 World Flags、野外新增怪物、生態鏈、迷宮內部結構、Tarkus 與 Wex 的本層造型／階段機制／掉落數值／LA 獎勵、環境與音樂參數、建議等級與 Boss 血條。 | 依 Act II「邊境開拓與高空奇觀」、鋼鐵可見度約 20% 與 progression curve 設計；逐檔標明原創。 |
 
-> 名稱說明：`Eruptide Volcanic Grove`、`Eruptide Volcanic Forest`、`Tarkus the Tyrant Tusk`、`Wex the Extreme Wyrm` 為 Integral Factor 遊戲版英文名；「熔潮林苑」「熔潮林」「暴牙塔克斯」「極龍韋克斯」是本計畫為中文閱讀所作的譯名／稱號，屬，不是官方中文譯名。
+> 名稱說明：`Eruptide Volcanic Grove`、`Eruptide Volcanic Forest`、`Tarkus the Tyrant Tusk`、`Wex the Extreme Wyrm` 為 Integral Factor 遊戲版英文名；「熔潮林苑」「熔潮林」「暴牙塔克斯」「極龍韋克斯」是本計畫為中文閱讀所作的譯名／稱號，屬【【本計畫原創】】，不是官方中文譯名。
 
 ## 1. 空間結構與地圖拓撲（Map & Spatial Layout）
 
@@ -71,7 +71,7 @@ human_curator: "@roblox01011"
 ### 迷宮區與隱藏區域
 
 - **迷宮區：熔潮回音塔（東側約 3.1 km）**：塔身由玄武岩、黑曜石與鉚接鋼板拼合，入口是三道壓力閘：外閘擋灰雨，中閘平衡蒸汽，內閘靠配重與冷凝水槽開啟。塔內分為「灰土層 → 回音管層 → 蒸汽廳」三段，機關只用蒸汽壓力、冷凝水位、灰土配重與聲學共振，**無魔法**。
-- 守層 Boss 房在塔頂蒸汽廳，Boss 為遊戲版錨點 **Wex the Extreme Wyrm** 的本計畫原創實作（見 [`boss.md`](./boss.md)）。原作未描寫此 Boss；遊戲版 Holy 弱點與高等級數值不移植。
+- 守層 Boss 房在塔頂蒸汽廳，Boss 為遊戲版錨點 **Wex the Extreme Wyrm** 的【本計畫原創】實作（見 [`boss.md`](./boss.md)）。原作未描寫此 Boss；遊戲版 Holy 弱點與高等級數值不移植。
 - **隱藏區域：測繪塔檢修夾層**：入口在回音測繪塔背陰側，夜間鋼柱冷卻收縮後露出縫隙。夾層內留著建造者的脈動刻痕、一具鏽死的聽音儀與指向更高層測繪方法的校準圖。清晨受熱膨脹前必須離開，否則會被關到下一個夜幕；不致命，但補給與時間一起賠進去。
 
 ```text
@@ -80,7 +80,7 @@ human_curator: "@roblox01011"
 [灰雨沃原*] ──(商隊黑土道*)──> [燼風驛*・轉移門] ──(回音管群*)──> [Eruptide Volcanic Grove] ──(高地棧道*)──> [黑曜觀測台*]
 │ │ │ │
 └──(冷凝棚巷*) └──(測繪驛舍*) └──(熔潮林獸道)──> [Eruptide Volcanic Forest] ──> [熔潮回音塔*] ──> [Boss 房]
-* = 本計畫原創名稱／分區；英文區名為 Integral Factor 遊戲版錨點，內部地形仍為原創
+* = 【本計畫原創】名稱／分區；英文區名為 Integral Factor 遊戲版錨點，內部地形仍為原創
 ```
 
 ### 商店與物價（，依 Act II 曲線）
@@ -114,7 +114,7 @@ Act II 旅店基準為每晚 180–380 Col；以下只作本計畫經濟規格�
 
 ## 4. 關鍵人物與 NPC（Characters）
 
-原作角色不製作成本層常駐 NPC。以下四張人物卡全為：
+原作角色不製作成本層常駐 NPC。以下四張人物卡全為【【本計畫原創】】：
 
 - [`npcs/npc-mira-ashledger.md`](./npcs/npc-mira-ashledger.md)——米拉·灰帳，燼風驛冷凝與商隊帳務官（被困玩家，原創），把水、灰與班次寫在同一本帳裡。
 - [`npcs/npc-thorn-echo.md`](./npcs/npc-thorn-echo.md)——索恩·回音，玄武岩聽音測繪師（系統 NPC，原創），相信地底的聲音比地圖誠實。
