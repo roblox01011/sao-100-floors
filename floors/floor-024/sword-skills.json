@@ -1,0 +1,111 @@
+{
+  "ai_assisted": true,
+  "floor": 24,
+  "human_curator": "@roblox01011",
+  "rules": {
+    "no_cooldown_bar": true,
+    "no_magic": true,
+    "no_new_unique_skill": true,
+    "post_delay_band_ms": [
+      400,
+      1800
+    ],
+    "proficiency_range": [
+      0,
+      1000
+    ]
+  },
+  "skills": [
+    {
+      "hits": [
+        {
+          "hitstop_ms": 55,
+          "multiplier": 1.2
+        }
+      ],
+      "light_color": "#7FD4FF",
+      "name_en": "Horizontal",
+      "name_zh": "水平斬",
+      "notes": "基礎1連，pre 120-180/post 250-400 帶（本計畫原創 ms）",
+      "post_ms": 320,
+      "pre_ms": 150,
+      "proficiency_required": 150,
+      "skill_id": "skill-f024-horizontal",
+      "weapon": "one_hand_sword"
+    },
+    {
+      "hits": [
+        {
+          "hitstop_ms": 50,
+          "multiplier": 1.3
+        }
+      ],
+      "light_color": "#FFD9E8",
+      "name_en": "Linear",
+      "name_zh": "直線突刺",
+      "notes": "突刺技，對應本層 Boss 弱點「突刺」（本計畫原創 ms）",
+      "post_ms": 360,
+      "pre_ms": 140,
+      "proficiency_required": 250,
+      "skill_id": "skill-f024-linear",
+      "weapon": "rapier"
+    },
+    {
+      "hits": [
+        {
+          "at_ms": 260,
+          "hitstop_ms": 55,
+          "multiplier": 0.9
+        },
+        {
+          "at_ms": 430,
+          "hitstop_ms": 55,
+          "multiplier": 0.9
+        },
+        {
+          "at_ms": 610,
+          "hitstop_ms": 55,
+          "multiplier": 1.0
+        },
+        {
+          "at_ms": 820,
+          "hitstop_ms": 55,
+          "multiplier": 1.2
+        }
+      ],
+      "light_color": "#60C8FF",
+      "name_en": "Vertical Square",
+      "name_zh": "垂直四方斬",
+      "notes": "中段4連，數值與 README 第13節範例一致（本計畫原創 ms）",
+      "post_ms": 620,
+      "pre_ms": 220,
+      "proficiency_required": 450,
+      "skill_id": "skill-f024-vertical-square",
+      "weapon": "one_hand_sword"
+    },
+    {
+      "hits": [
+        {
+          "hitstop_ms": 70,
+          "multiplier": 2.5
+        }
+      ],
+      "light_color": "#BFE8FF",
+      "name_en": "Vorpal Strike",
+      "name_zh": "幻影突刺",
+      "notes": "重單發，post 1200-1800 帶須為最長，呼應正典長硬直描寫（本計畫原創 ms）",
+      "post_ms": 1500,
+      "pre_ms": 340,
+      "proficiency_required": 800,
+      "skill_id": "skill-f024-vorpal-strike",
+      "weapon": "one_hand_sword"
+    }
+  ],
+  "source_tiers": {
+    "canon": "劍技/Switch 原作規則、無魔法；Vertical Square 為正典幾何命名",
+    "design_reference": "Horizontal / Linear 等技名依原作幾何命名句式",
+    "original": "全部 ms/倍率/門檻數值均為本計畫原創，原作未公開 ms 數據，不得引述為原作設定"
+  },
+  "spec_id": "sword-skills-floor-024",
+  "version": "1.0-engine-load"
+}

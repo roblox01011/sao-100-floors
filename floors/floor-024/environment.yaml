@@ -14,11 +14,15 @@ physics:
   note: "Act III 中下層高度；水域移動與落水攀橋為主要物理負擔【本計畫原創】"
 
 climate:
-  # 統一欄位名 temperature（單位 °C）；alias: base_temp_c（舊欄位名，引擎載入相容註解）
+  # 統一欄位名 temperature（單位 °C）為主欄位；base_temp_c 為引擎載入器 alias 欄位，
+  # 數值與 temperature.day_c/night_c 一致，兩者不得矛盾，修改時須同步。
   temperature:
     day_c: 20.0
     night_c: 13.0
     unit: "°C"
+  base_temp_c:  # alias of temperature（引擎載入相容）
+    day: 20.0
+    night: 13.0
   humidity_percent: 74
   wind:
     dominant_direction: "NE"
@@ -45,6 +49,37 @@ sensory_details:
   original_note: "以上感官規格均為【本計畫原創】"
 
 # --- 合規補充：zone tags／戰爭迷霧／引擎可載欄位【本計畫原創規格】 ---
+# 引擎載入正本 zones（與下方 sub_zones 同內容，sub_zones 保留相容既有引用）【本計畫原創規格】
+zones:
+  - id: "panareze-main-island"
+    name_zh: "帕納雷澤主城"
+    name_en: "Panareze Main Island"
+    zone_tag: "safe_zone"
+    fog_of_war: "arrive_unlocked"
+  - id: "reed-forge-post-isles"
+    name_zh: "蘆葦島／鍛島／驛島"
+    name_en: "Reed, Forge and Post Isles"
+    zone_tag: "safe_zone"
+    fog_of_war: "unlock_on_first_landing"
+  - id: "shoals-mist-isles-wreck-reef"
+    name_zh: "淺灘島鏈／霧島群／沉船礁"
+    name_en: "Shoals, Mist Isles and Wreck Reef"
+    zone_tag: "field"
+    fog_of_war: "explore_or_buy_chart"
+  - id: "north-isle-labyrinth"
+    name_zh: "北島迷宮塔（含 Boss 房）"
+    name_en: "North Isle Labyrinth Tower"
+    zone_tag: "labyrinth"
+    fog_of_war: "unlock_by_exploration"
+    crystal_use: "allowed"
+  - id: "anchor-chain-graveyard"
+    name_zh: "錨鏈墓場（沉船礁深處菁英區）"
+    name_en: "Anchor-Chain Graveyard"
+    zone_tag: "anti_crystal_zone"
+    fog_of_war: "explore_only"
+    crystal_use: "forbidden"
+    note: "入口有系統警告；須撤出至礁外才能使用結晶【本計畫原創】"
+
 sub_zones:
   - id: "panareze-main-island"
     name_zh: "帕納雷澤主城"

@@ -1,0 +1,131 @@
+# 第 24 層「帕納雷澤與浮橋群島（Panareze）」引擎可載入規格（併入 PR #98 大包）
+# 出處分層：Panareze 人工島主城、浮橋群島湖沼地貌、2023 年 1–2 月抵達、
+# Boss 遠比 25 層容易；《關鍵鬥士》Lacustris Lake Town /
+# Brug the Brutal Brancher 等不載入本規格，僅異聞錄對照；
+# 2026 年亞絲娜/優紀決鬥屬 New ALO 非死亡遊戲時期，不寫成 SAO 時期事件。
+# 本檔座標、數值、幀數據、作息與觸發條件均為本計畫原創校準值，
+# 不得宣稱為原作設定。命名註記：INDEX 原列自由創作區未命名，依正典主城
+# 命名「帕納雷澤與浮橋群島」；「帕納雷澤」為本計畫音譯，非官方譯名。
+floor: 24
+spec_id: "design-spec-floor-024"
+version: "1.0-engine-load"
+human_curator: "@roblox01011"
+ai_assisted: true
+ai_role: "AI 依本層既有 README/boss/environment 規格整理引擎可載入正本，經層主審校"
+canon_status: "canon_anchor_with_original_expansion"
+frame_rate_basis: 60
+units: {length: "m", time: "s", frame: "1/60s", currency: "Col"}
+source_tiers:
+  canon: "Panareze（パナレーゼ）大湖中央人工島主聚落、無數小島以浮橋相連的湖沼層、攻略組約 2023 年 1–2 月抵達、本層 Boss 遠比 25 層容易"
+  integral_factor_non_canon: "Lacustris Lake Town、Arboris Island、Brug the Brutal Brancher、Phad the Dragonian Pugilist，僅異聞錄對照，與 Panareze 勿混用"
+  original: "換橋時刻、衛星島聚落、北島迷宮塔、Boss 錨鏈巨蟹・卡爾加斯、全部 NPC/任務/商店/物價與本檔全部數值"
+progression:
+  strata_act: 3
+  diameter_km: 7.7
+  steel_visibility_percent: 25
+  recommended_level: [38, 42]
+  raid_size: 36
+  formulas:
+    exp_to_next: "round(120 * Lv^1.85)"
+    hp_max: "round(250 + (Lv-1)*140 + (Lv-1)^1.52 * 5.8)"
+    attributes: ["STR", "AGI"]
+    points_per_level: 3
+  level_table:
+    - {level: 38, hp_max: 6833, exp_to_next: 100411}
+    - {level: 40, hp_max: 7230, exp_to_next: 110406}
+    - {level: 42, hp_max: 7630, exp_to_next: 120835}
+  exp_decay: {below_player_by_8: 0.10, below_player_by_12: 0.0, last_attack_bonus_exp_mult: 1.15}
+  metal_tier: "黑岩鋼 / 銀紋合金"
+  key_materials: ["湖底銀沙", "針葉硬木", "黑岩重鐵"]
+  inn_night_col: [350, 650]
+  inn_median_col: 500
+economy:
+  income_baseline_col: 25000
+  income_formula: "inn_median_col * 50 = 500 * 50"
+  income_split: {mob_loot_materials: 11250, quest_rewards: 7500, gathering_crafting: 6250}
+  base_col: "30 * 1.035^(floor-1) = 66 at F24"
+  type_mult: {normal: 1.0, elite: "2.5-4", field_boss: "10-20", floor_boss_pool: "100-300"}
+  price_layers: {basic_consumable: "canon fixed (black bread 1 Cor)", service: "Act III band (inn 350-650 Col, ferry/chart fees)", tier_equipment_index: 2.21}
+  faucet_sink_ratio: [1.05, 1.15]
+  sinks: {inn_7_nights_median: 3500, ferry_and_chart_fees: "Act III band", transaction_tax: 0.03}
+  note: "價格與收入公式均為本計畫原創經濟規格，非原作價格"
+map:
+  coordinate_system: {origin: "帕納雷澤轉移門廣場（島心高台）", x: "東正", z: "南正", y_up: true, scale: "1 unit = 1 m"}
+  radius_m: 3850
+  nodes:
+    - {id: panareze-main-island, name_zh: "帕納雷澤主城", name_en: "Panareze Main Island", pos: [0, 0, 0], zone_tag: safe_zone, fog_of_war: arrive_unlocked}
+    - {id: reed-forge-post-isles, name_zh: "蘆葦島／鍛島／驛島", name_en: "Reed, Forge and Post Isles", pos: [900, 0, 600], zone_tag: safe_zone, fog_of_war: unlock_on_first_landing}
+    - {id: shoals-mist-isles-wreck-reef, name_zh: "淺灘島鏈／霧島群／沉船礁", name_en: "Shoals, Mist Isles and Wreck Reef", pos: [-1100, 0, -900], zone_tag: field, fog_of_war: explore_or_buy_chart}
+    - {id: north-isle-labyrinth, name_zh: "北島迷宮塔（含 Boss 房）", name_en: "North Isle Labyrinth Tower", pos: [0, 0, -2600], zone_tag: labyrinth, fog_of_war: unlock_by_exploration, crystal_use: allowed}
+    - {id: anchor-chain-graveyard, name_zh: "錨鏈墓場（沉船礁深處菁英區）", name_en: "Anchor-Chain Graveyard", pos: [-1500, -4, -1300], zone_tag: anti_crystal_zone, fog_of_war: explore_only, crystal_use: forbidden}
+  edges:
+    - {from: panareze-main-island, to: reed-forge-post-isles, mode: "浮橋（換橋時刻輪替）/渡船"}
+    - {from: panareze-main-island, to: shoals-mist-isles-wreck-reef, mode: "渡船/浮橋"}
+    - {from: shoals-mist-isles-wreck-reef, to: north-isle-labyrinth, mode: "北島航道（flag_f024_north_isle_route_open 後穩定開啟）"}
+  art_scale: {corridor_min_width_m: 3.6, door_m: [2.3, 1.3], boss_room_diameter_m: 44, boss_room_ceiling_m: 20, head_body_ratio: [7.2, 7.5]}
+  fog_of_war: "初抵僅亮帕納雷澤主城；野外與迷宮親踏或購買航道圖解鎖 unlocked_map_chunks；換橋後未踏航道重新霧面呈現"
+  spawn_policy:
+    field_mobs:
+      - {id: lake_crab, name_zh: "湖灘蟹鉗獸", zone: shoals-mist-isles-wreck-reef}
+      - {id: reed_eel, name_zh: "蘆葦伏鰻", zone: shoals-mist-isles-wreck-reef}
+      - {id: mist_heron, name_zh: "霧行鷺", zone: shoals-mist-isles-wreck-reef}
+      - {id: reef_turtle, name_zh: "礁甲龜", zone: anchor-chain-graveyard}
+    gathering_nodes:
+      - {id: lake_silver_sand, zone: shoals-mist-isles-wreck-reef, yield: "湖底銀沙"}
+      - {id: reed_fiber, zone: reed-forge-post-isles, yield: "蘆葦纖維"}
+zones:
+  - {id: "panareze-main-island", name_zh: "帕納雷澤主城", zone_tag: safe_zone, fog_of_war: arrive_unlocked}
+  - {id: "reed-forge-post-isles", name_zh: "蘆葦島／鍛島／驛島", zone_tag: safe_zone, fog_of_war: unlock_on_first_landing}
+  - {id: "shoals-mist-isles-wreck-reef", name_zh: "淺灘島鏈／霧島群／沉船礁", zone_tag: field, fog_of_war: explore_or_buy_chart}
+  - {id: "north-isle-labyrinth", name_zh: "北島迷宮塔（含 Boss 房）", zone_tag: labyrinth, fog_of_war: unlock_by_exploration, crystal_use: allowed}
+  - {id: "anchor-chain-graveyard", name_zh: "錨鏈墓場（沉船礁深處菁英區）", zone_tag: anti_crystal_zone, fog_of_war: explore_only, crystal_use: forbidden}
+boss:
+  boss_id: "boss-floor-024"
+  name_zh: "錨鏈巨蟹・卡爾加斯（本計畫原創）"
+  name_en: "Kargas, the Anchor-Chain Crab (original)"
+  hp_bars: 5
+  raid_size: 36
+  weaknesses: ["錨鏈關節", "浮橋段傾斜硬直", "突刺"]
+  zone_tag: labyrinth
+  crystal_use: allowed
+  damage_pct_hp:
+    anchor_chain_sweep: {tank: 0.10, non_tank: 0.18}
+    bridge_clamp_fail: 0.12
+    twin_claw: {tank: 0.13, non_tank: 0.22}
+    chain_sweep_each: {tank: 0.08, non_tank: 0.14}
+    whirlpool_per_sec: 0.10
+    mist_blind: 0.0
+    tankbuster: null
+  telegraph_s: {light: 0.9, heavy: "1.0-1.2", arena: 1.2, recovery: "0.5-1.0"}
+  enrage: {type: soft, per_hp_bar: "+10% atk_speed", hard_enrage: null}
+  la_item: {name_zh: "卡爾加斯的錨紋銀沙鋼", type: "material", note: "Act III 銀紋合金階梯素材（本計畫原創）"}
+  canon_note: "原作未描寫 Boss 名稱與迷宮細節，僅知遠比 25 層容易；本 Boss 刻意不設 tankbuster 與秒殺技"
+quests:
+  - {id: quest-f024-pontoon-schedule, title_zh: "換橋時刻", reward_col: 3000, writes_flags: [flag_f024_north_isle_route_open, flag_f024_pontoon_rushed, flag_f024_pontoon_coordinated]}
+  - {id: quest-f024-caravan-transit, title_zh: "浮橋下的貨", reward_col: 1500, writes_flags: [flag_f024_caravan_transit_open, flag_f024_caravan_cargo_intact, flag_f024_caravan_cargo_lost]}
+  - {id: quest-f024-unfinished-chart, title_zh: "測繪師的未完地圖", reward_col: 1500, reads_flags: [flag_f023_forge_order_to_f024], writes_flags: [flag_f024_mist_isles_charted, flag_f024_mist_channel_only]}
+  - {id: quest-f024-northern-rumor, title_zh: "北方的傳聞", reward_col: 1500, writes_flags: [flag_f024_info_verification_to_f025, flag_f024_rumor_debunked_public, flag_f024_rumor_warned_private]}
+npcs:
+  - {character_id: char-f024-bella, name_zh: "蓓拉・橋守人", name_en: "Bella the Bridgekeeper", is_ai_npc: true}
+  - {character_id: char-f024-zhou, name_zh: "老周", name_en: "Old Zhou", is_ai_npc: true}
+  - {character_id: char-f024-saman, name_zh: "莎蔓", name_en: "Saman", is_ai_npc: false}
+  - {character_id: char-f024-ian, name_zh: "伊恩", name_en: "Ian", is_ai_npc: false, note: "與 74/75 層同名伊恩為同名不同人，以 character_id 為準"}
+sword_skills_file: "sword-skills.json"
+cross_floor:
+  reads_flags: ["flag_f023_forge_order_to_f024"]
+  writes_flags: ["flag_f024_north_isle_route_open", "flag_f024_caravan_transit_open", "flag_f024_mist_isles_charted", "flag_f024_info_verification_to_f025"]
+  seeds_next_floor: "25 層僅以情報驗證伏筆留接口，不定義 025 Boss/事件/結局"
+  long_thread: "雲帆商隊 F022→F024→上層"
+tech:
+  renderer: {engine: "Three.js", entry: "three/webgpu", api: "WebGPURenderer + TSL NodeMaterial", fallback: "WebGL2", init: "await renderer.init()", incompatibilities: "ShaderMaterial/onBeforeCompile/EffectComposer 改寫為 TSL/PostProcessing 節點鏈", version_lock: "pin three version in package.json", draw_calls_max: 120, target_fps: 60}
+  physics: {engine: "Rapier3D", package: "@dimforge/rapier3d-compat", init: "await RAPIER.init()", gravity_m_s2: -9.81, timestep: "1/60", character: "Kinematic Character Controller (offset 0.01, autostep/snapToGround, capsule)", sword_sweep: "capsule sweep + CCD（突進技）", pontoon: "浮橋段剛體＋錨鏈約束模擬起伏，Boss 夾橋以約束釋放呈現沉段", friction_source: "environment.yaml friction（濕滑橋板 0.35、石基 0.75、蘆葦泥灘 0.45、迷宮濕石 0.55）", teardown: "world.free() on floor change"}
+  model_pipeline: {generate: "Tripo3D", steps: ["decimate", "Mixamo rig/animation", "gltf-transform compress", ".glb"], boss_model_mb: [2, 5], texture_max_kb: 500, npc_tris: [15000, 30000], crowd_tris: [5000, 10000], large_models: "external hosting manifest"}
+  audio: {engine: "Web Audio HRTF", ids: ["bgm-teleport-plaza", "bgm-boss-cleared", "combat-switch-dash", "combat-parry-clang", "item-crystal-shatter", "sys-teleport-gate"]}
+  npc: {persona: "YAML + LLM", knowledge: "knowledge_boundary three-tier injection"}
+  save_schema: {persist: ["world_flags", "unlocked_map_chunks", "pontoon_schedule_state", "quest_stage_branch"]}
+  i18n: {keys: ["name_zh", "name_en"]}
+acceptance_tests:
+  - "validate_floors.py 通過；design-spec.yaml / environment.yaml 可被 YAML parser 載入，zones 含 safe_zone spawn"
+  - "climate.temperature 與 base_temp_c alias 數值一致（day 20.0 / night 13.0）"
+  - "Boss 招式前搖 >=0.8s、無 tankbuster/秒殺技，LA type=material"
+  - "旗標 id 與 quests frontmatter 一致（flag_f023_forge_order_to_f024 為讀取端）"
