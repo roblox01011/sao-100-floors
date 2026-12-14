@@ -271,6 +271,9 @@ function selectFloor(f, scrollToAtlas = false) {
   } else if (f.floor === 41) {
     const suffix = LANG === 'en' ? '?lang=en' : '';
     actions.push(`<a class="btn-ivory" href="${BASE}/demos/floor-${pad}/${suffix}">${T.btnWhitecat}</a>`);
+  } else if (f.floor === 30) {
+    const suffix = LANG === 'en' ? '?lang=en' : '';
+    actions.push(`<a class="btn-ivory" href="${BASE}/demos/floor-030/${suffix}">${T.btnPlay3DBoss(30)}</a>`);
   } else if (f.floor === 80) {
     actions.push(`<a class="btn-ivory" href="${BASE}/demos/floor-080/">${T.btnPlay3DF080}</a>`);
   }
