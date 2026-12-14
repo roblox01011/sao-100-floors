@@ -73,3 +73,6 @@ human_curator: "@roblox01011"
 - **統一規格**（reference-pack-3）：收入≈旅館中位 280×50≈14,000 Col、base_col(18)≈54、Boss 傷害 %HP 參數塊、等級帶與 17/19 重疊、EXP/HP 公式對照（Lv29–32）皆入 design-spec.yaml。
 - **美術尺規**：Boss 房 44m／挑高 19m、走廊 ≥3.6m、門框 2.3×1.3m、PBR 禁純黑白、色溫 5600K／2700K。
 - **六維自評**：十幕 18/20、五感 18/20、張力 17/20、互動 14/15、跨層 14/15、零水文 9/10，合計 **90/100**（深化目標 95+ 待主線長劇本補完後再評，不灌水）。
+
+## 可玩 Demo
+- [3D 濕原探索](../../docs/demos/floor-018/index.html) · [Boss 廳 The Dire Tusk](../../docs/demos/floor-018/boss.html)（共用 link-start-login／aincrad-lighting 光影／sao-vfx，零重複二進位）【本計畫原創】

@@ -47,8 +47,9 @@ persona:
       - {id: work, priority: 60, activity: work, schedule: {start: "08:00", duration_min: 600}, service_window: {open: "08:00", close: "18:00"}}
       - {id: fallback_home, priority: 0, activity: sandbox, conditions: []}
     morning: "05:30 校聽樁"
-    afternoon: "送回音帳本、測繪空心"
+    noon: "送回音帳本、測繪空心"
     evening: "整理判讀紀錄"
+    night: "整理回音帳本後就寢"
   knowledge_boundary:
     knows_well: [{scope: own_floor_town, topics: [local_prices, town_layout, profession]}]
     heard_of: [{scope: adjacent_floors, topics: [floor_cleared, famous_players], confidence_cap: 0.7}, {scope: distant_floors, topics: [boss_names], confidence_cap: 0.4}]

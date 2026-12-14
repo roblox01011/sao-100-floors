@@ -47,8 +47,9 @@ persona:
       - {id: work, priority: 60, activity: work, schedule: {start: "08:00", duration_min: 600}, service_window: {open: "08:00", close: "18:00"}}
       - {id: fallback_home, priority: 0, activity: sandbox, conditions: []}
     morning: "06:00 驛站點貨看繩鈴"
-    afternoon: "押隊過棧道、議價"
+    noon: "押隊過棧道、議價"
     evening: "寫商路回報"
+    night: "驛站夜值、聽繩鈴辨商路"
   knowledge_boundary:
     knows_well: [{scope: own_floor_town, topics: [local_prices, town_layout, profession]}]
     heard_of: [{scope: adjacent_floors, topics: [floor_cleared, famous_players], confidence_cap: 0.7}, {scope: distant_floors, topics: [boss_names], confidence_cap: 0.4}]

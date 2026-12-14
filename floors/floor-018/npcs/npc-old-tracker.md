@@ -47,8 +47,9 @@ persona:
       - {id: work, priority: 60, activity: work, schedule: {start: "08:00", duration_min: 600}, service_window: {open: "08:00", close: "18:00"}}
       - {id: fallback_home, priority: 0, activity: sandbox, conditions: []}
     morning: "05:00 巡濕原獸道"
-    afternoon: "帶路判陷阱"
+    noon: "帶路判陷阱"
     evening: "磨獵刀、講舊事"
+    night: "守獵徑夜哨、聽無風鈴響"
   knowledge_boundary:
     knows_well: [{scope: own_floor_town, topics: [local_prices, town_layout, profession]}]
     heard_of: [{scope: adjacent_floors, topics: [floor_cleared, famous_players], confidence_cap: 0.7}, {scope: distant_floors, topics: [boss_names], confidence_cap: 0.4}]
