@@ -42,3 +42,8 @@ See `design-spec.yaml` for the machine-readable package: level and EXP/HP tables
 - `npcs/` — four NPC persona cards with knowledge boundaries and daily routines.
 - `items/item-echo-straight-sword.md` — Last Attack Bonus weapon spec.
 - `rumors/canon-and-rumors.md` — canon, game, and original tiering with sources.
+
+## Playable demo (second-wave package, local, awaiting release)
+
+- World: `docs/demos/floor-017/index.html`; Boss hall: `docs/demos/floor-017/boss.html`.
+- Shared modules: link-start-login, aincrad-lighting, glb-rig-loader, sao-vfx; zero duplicate binaries.

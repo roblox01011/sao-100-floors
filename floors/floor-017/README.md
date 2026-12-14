@@ -242,3 +242,10 @@ Act II 旅店基準為每晚 180–380 Col；以下只作本計畫經濟規格�
 - **Boss %HP**：見 boss.md 第 7 節，分母為同層合格裝備最大 HP（減傷前）。
 - **NPC**：四名 NPC 人格卡補 package_stack 作息（quest_override 最高優先）與 knowledge_boundary 三級（knows_well／heard_of／unaware），營業窗與作息時刻標原創。
 - **六維 95+**：補齊統一規格後自評修訂為 95/100（十幕 19、五感 19、張力 19、互動 14、跨層 14、零水文 10），待維護者評審，不自稱已達標。
+
+## 可玩 Demo（第二波大包，本地完成待放行）
+
+- 主世界：`docs/demos/floor-017/index.html`（燼風驛／熔潮林／回音管群，4 NPC 全登場、任務鏈可跑通、怪物即時戰鬥）
+- Boss 廳：`docs/demos/floor-017/boss.html`（極龍韋克斯 5 血條、三階段、Switch、壓力閘、LA）
+- 共用模組：link-start-login、aincrad-lighting 光影、glb-rig-loader、sao-vfx；零重複二進位，引用 floor-001 模型。
+- 上下層 flag：承 flag_f016_water_ledger_to_f017，任務鏈完成寫入 flag_f017_echo_ledger_to_f018 送往 18 層結繩驛。
