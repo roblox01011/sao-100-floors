@@ -15,6 +15,8 @@ human_curator: "@roblox01011"
 
 # Floor 47: Floria, the Flower Garden & Hill of Memories (English Edition)
 
+> 🎮 **Playable demo**: [3D world](../../docs/demos/floor-047/?lang=en) | [Boss hall](../../docs/demos/floor-047/boss.html?lang=en) (original procedural scene, shared floor-001 assets, zero duplicate binaries)
+
 > [繁體中文主頁](./README.md) | [Design Spec](./design-spec.yaml) | [Floor Boss](./boss.md) | [Sensory Environment](./environment.yaml) | [Audio Spec](./audio.md) | [Source Notes & Rumors](./rumors/rumors-and-source-notes.md)
 
 > Stepping out of the Teleport Gate, the first breath is sweet: sun-warmed pollen, damp earth in the seams of red brick, and the coolness of a distant stream carried on the wind. Underfoot, two narrow paths cross between the flower beds, and almost every pair of passersby is holding hands; yet walk out through the silver-white flower arch of the south gate, and the plant-type monsters deep in the grassy hills will remind you — the romance here was never a guarantee of safety.
