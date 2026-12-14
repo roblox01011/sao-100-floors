@@ -17,6 +17,10 @@ human_curator: "@roblox01011"
 
 > 踏出轉移門，腳下不是街道，是一座浮在湖心的人工島。晨霧還沒散，整座湖像一面被風輕輕推皺的銀鏡，無數小島散在水面上，浮橋一段一段把牠們串起來，橋板隨水波起伏，踩上去先聽見木頭與鐵鏈的輕響，鼻尖是湖水、蘆葦與烤魚的味道。遠處北島的迷宮塔影子壓在霧裡——而通往那裡的橋，今早剛被橋守人換了方向。
 
+> **🌐 Languages / Playable Demo**：繁體中文（本頁） · **[English Edition (`README.en.md`)](./README.en.md)** · **[3D 完整世界試玩 ↗](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-024/)** · **[Boss 決戰廳 ↗](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-024/boss.html)** · **[Play in English ↗](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-024/?lang=en)**
+>
+> **可玩 Demo**（[`docs/demos/floor-024/`](../../docs/demos/floor-024/index.html)）：Panareze 湖心人工島與浮橋群島 3D 可探索世界＋北島迷宮塔 Boss 廳；接全站共用 `link-start-login.js`、`aincrad-lighting.js`（4× MSAA Contact AO＋Bloom）、GLB 綁骨載入器與 `sao-vfx.js`，模型/PBR 引用 `../floor-001/` 零重複二進位。4 位 NPC 全登場、4 條任務鏈（flag 狀態機，消費 `flag_f023_forge_order_to_f024`、埋 `flag_f024_info_verification_to_f025`）、怪物即時戰鬥、換橋時刻、渡船/商店/旅店經濟、存檔相容、三段畫質與手機觸控。內容照本層文件，原創部分均已註明。
+
 ## 0. 考據分層（Canon / Game / Original）
 
 > 本層有原作正典錨點（主城與地貌），但 SAO 時期事件、NPC 與 Boss 原作未描寫。以下嚴格分層；未標註者不得視為原作設定，查無之處寫「原作未描寫」。

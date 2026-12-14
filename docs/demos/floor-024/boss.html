@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 24 層 Boss：錨鏈巨蟹・卡爾加斯 | SAO 100 Floors</title>
+<meta name="description" content="第 24 層守層 Boss 戰：錨鏈巨蟹・卡爾加斯（本計畫原創，原作未描寫，遠比 25 層容易）。5 條血、三階段、前搖 ≥0.8 秒、Switch、錨鏈關節破壞與 LA「卡爾加斯的錨紋銀沙鋼」。" />
+<link rel="canonical" href="https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-024/boss.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="第 24 層 Boss：錨鏈巨蟹・卡爾加斯 | SAO 100 Floors" />
+<meta property="og:description" content="5 條血、三階段、浮橋平台競技場、Switch 與錨鏈關節破壞。" />
+<meta property="og:image" content="https://waterdolphinkiller.github.io/sao-100-floors/og-image.jpg" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+  :root{--glass:rgba(10,22,32,.88);--ivory:#f3efe6;--muted:#a9bccb;--gold:#d6a85a;--lake:#4cc9f0;--red:#f43f5e;--green:#34e0a1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0b1620;color:var(--ivory);font-family:"Noto Serif TC","Microsoft JhengHei",Georgia,serif;user-select:none}
+  #boss-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  #damage-layer{position:fixed;inset:0;pointer-events:none;z-index:14;overflow:hidden}
+  .dmg-pop{position:absolute;font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:21px;text-shadow:0 2px 8px rgba(0,0,0,.9);transform:translate(-50%,-50%);animation:dmgFloat .95s cubic-bezier(.16,1,.3,1) forwards;white-space:nowrap}
+  @keyframes dmgFloat{0%{opacity:0;transform:translate(-50%,-20%) scale(.85)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-160%) scale(.96)}}
+  .panel{background:var(--glass);border:1px solid rgba(214,168,90,.45);border-radius:12px;backdrop-filter:blur(8px);box-shadow:0 10px 34px rgba(0,0,0,.45)}
+  #boss-hud{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;width:min(760px,94vw);padding:14px 20px;display:none;text-align:center}
+  #boss-hud.visible{display:block}
+  #boss-name{font-size:20px;letter-spacing:.1em}
+  #boss-sub{font-size:11.5px;color:var(--muted);letter-spacing:.16em;margin:3px 0 9px}
+  .hpbar{height:15px;background:rgba(255,255,255,.13);border-radius:7px;overflow:hidden;position:relative}
+  .hpbar>i{display:block;height:100%;background:linear-gradient(90deg,#c81e3a,#f43f5e);transition:width .2s}
+  .hpbar .seg{position:absolute;top:0;bottom:0;width:2px;background:rgba(10,16,24,.85)}
+  #telegraph{margin-top:9px;font-size:15px;color:#ffb0a0;min-height:22px;font-weight:700;letter-spacing:.05em}
+  #player-hud{position:fixed;bottom:16px;left:16px;z-index:20;padding:12px 16px;min-width:240px;display:none}
+  #player-hud.visible{display:block}
+  .bar{height:12px;background:rgba(255,255,255,.14);border-radius:6px;overflow:hidden;margin:5px 0}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,#34e0a1,#7fe8c0);transition:width .25s}
+  #controls-hint{position:fixed;bottom:16px;right:16px;z-index:20;padding:9px 14px;font-size:12.5px;color:var(--muted);display:none;line-height:1.65}
+  #controls-hint.visible{display:block}
+  #toast{position:fixed;bottom:118px;left:50%;transform:translateX(-50%);z-index:30;padding:11px 22px;font-size:15px;display:none;max-width:90vw;text-align:center}
+  .btn{background:var(--glass);color:var(--ivory);border:1px solid rgba(214,168,90,.55);border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;text-decoration:none;font-family:inherit;display:inline-block}
+  .btn:hover{border-color:var(--gold);color:#ffe9b8}
+  #hero{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,rgba(56,32,28,.5),rgba(6,12,20,.9));padding:20px}
+  #hero-card{max-width:720px;text-align:center;padding:36px 42px}
+  #hero-card .code{letter-spacing:.32em;color:#ff9a8a;font-size:12.5px;margin-bottom:10px}
+  #hero-card h1{font-size:clamp(27px,5vw,42px);line-height:1.3;margin-bottom:12px}
+  #hero-card p{color:var(--muted);line-height:1.75;font-size:15px;margin-bottom:10px}
+  #hero-card .canon{font-size:12.5px;border-top:1px solid rgba(214,168,90,.35);padding-top:10px}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .btn-primary{background:linear-gradient(180deg,#e8c078,#c99a48);color:#241a08;border:none;border-radius:999px;padding:13px 34px;font-size:16.5px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.08em}
+  #result{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:rgba(6,14,22,.72);padding:20px}
+  #result-card{max-width:620px;text-align:center;padding:34px 40px}
+  #result-card h2{font-size:30px;margin-bottom:12px}
+  #result-card p{color:var(--muted);line-height:1.75;margin-bottom:10px}
+  .touch-btns{display:none;position:fixed;right:16px;bottom:96px;z-index:25;flex-direction:column;gap:10px}
+  .touch-btns button{width:64px;height:64px;border-radius:50%;background:rgba(10,22,32,.62);color:var(--ivory);border:1.5px solid rgba(214,168,90,.6);font-size:14px;font-family:inherit}
+  @media(pointer:coarse){.touch-btns.on{display:flex}#controls-hint{display:none!important}}
+  .joy-zone{display:none;position:fixed;left:18px;bottom:96px;width:118px;height:118px;border-radius:50%;background:rgba(10,22,32,.45);border:1.5px solid rgba(214,168,90,.55);z-index:25;touch-action:none}
+  .joy-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:rgba(243,239,230,.85);transform:translate(-50%,-50%)}
+  @media(pointer:coarse){.joy-zone.on{display:block}}
+</style>
+</head>
+<body>
+<canvas id="boss-canvas"></canvas>
+<div id="damage-layer"></div>
+
+<div id="boss-hud" class="panel">
+  <div id="boss-name">錨鏈巨蟹・卡爾加斯</div>
+  <div id="boss-sub">KARGAS, THE ANCHOR-CHAIN CRAB · 5 HP BARS · PHASE 1</div>
+  <div class="hpbar"><i id="boss-hp-fill" style="width:100%"></i></div>
+  <div id="telegraph"></div>
+</div>
+<div id="player-hud" class="panel">
+  <div><span id="hud-player-name">Player</span> Lv.40 · <span id="aggro-label"></span></div>
+  <div class="bar"><i id="hp-fill" style="width:100%"></i></div>
+  <div id="player-stats" style="font-size:13px;color:var(--muted)"></div>
+</div>
+<div id="controls-hint" class="panel"></div>
+<div id="toast" class="panel"></div>
+<div class="joy-zone" id="joy"><div class="joy-knob" id="joy-knob"></div></div>
+<div class="touch-btns" id="touch-btns">
+  <button id="touch-atk" type="button">攻擊</button>
+  <button id="touch-switch" type="button">Switch</button>
+</div>
+
+<div id="hero">
+  <div id="hero-card" class="panel">
+    <div class="code">FLOOR 024 BOSS // NORTH ISLE LABYRINTH TOWER</div>
+    <h1 id="hero-title">錨鏈巨蟹・卡爾加斯</h1>
+    <p id="hero-desc"></p>
+    <p class="canon" id="hero-canon"></p>
+    <div class="hero-btns">
+      <button class="btn-primary" id="btn-start" type="button">LINK START · 開戰</button>
+      <a class="btn" id="link-world" href="./index.html">🌊 返回帕納雷澤</a>
+    </div>
+  </div>
+</div>
+
+<div id="result">
+  <div id="result-card" class="panel">
+    <h2 id="result-title"></h2>
+    <p id="result-desc"></p>
+    <div class="hero-btns">
+      <a class="btn" id="result-world" href="./index.html">🌊 返回帕納雷澤</a>
+      <button class="btn" id="result-retry" type="button">再戰一場</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { launchLinkStartLogin } from '../../shared/link-start-login.js';
+import { initSaoVfx } from '../../sao-vfx.js';
+import { Floor024BossGame } from './game.js';
+import { LANG, t, BOSS, loadSave, persistSave } from './world-data.js';
+
+try { initSaoVfx(); } catch {}
+const $ = (id) => document.getElementById(id);
+if (LANG === 'en') {
+  document.documentElement.lang = 'en';
+  document.title = 'Floor 24 Boss: Kargas, the Anchor-Chain Crab | SAO 100 Floors';
+  $('link-world').href = './index.html?lang=en';
+  $('result-world').href = './index.html?lang=en';
+}
+$('hero-desc').textContent = t(
+  '塔頂半沉的圓形水池競技場（直徑 44 m），四段浮橋平台以絞盤相連、隨錨鏈牽引傾斜旋轉。巨蟹甲殼纏滿人工島的舊錨鏈，螯鉗能夾斷浮橋段——卡住橋板時，就是 6 秒 Switch 窗口。橋守學徒與你並肩作戰（Q 交換仇恨）。',
+  'A half-sunk circular pool arena (44 m) atop the tower; four pontoon platforms tilt and rotate on winches. The crab wears the island\'s old anchor chains and can clamp a deck — that stagger is your 6-second Switch window. The bridge apprentice fights beside you (Q to swap aggro).');
+$('hero-canon').textContent = t(
+  '考據：原作未描寫第 24 層 Boss，僅知遠比 25 層容易；本 Boss 與全部機制為本計畫原創（5 條血、推薦 36 人、無 tankbuster 與秒殺技、前搖皆 ≥0.8 秒）。《關鍵鬥士》Brug the Brutal Brancher 為非正典，不採用。',
+  'Canon: the original work never depicts this boss, only that it is far easier than Floor 25\'s. Kargas and all mechanics are original (5 bars, 36-player raid, no tankbuster or one-shots, telegraphs ≥0.8 s). Integral Factor\'s Brug is non-canon and not used.');
+$('controls-hint').innerHTML = t(
+  'WASD 移動 · Shift 疾跑 · 拖曳視角 · J 攻擊 · 1–4 劍技（突刺打弱點）<br>Q Switch 交換仇恨 · F 盾格擋（減傷 60%） · R 藥水',
+  'WASD move · Shift sprint · drag camera · J attack · 1–4 skills (thrust = weakness)<br>Q Switch aggro · F block (−60%) · R potion');
+$('boss-name').textContent = t(BOSS.nameZh, BOSS.nameEn);
+$('link-world').textContent = t('🌊 返回帕納雷澤', '🌊 Back to Panareze');
+$('result-world').textContent = t('🌊 返回帕納雷澤', '🌊 Back to Panareze');
+$('result-retry').textContent = t('再戰一場', 'Fight again');
+
+let save = loadSave();
+try { const p = localStorage.getItem('sao_player_id'); if (p) $('hud-player-name').textContent = p; } catch {}
+if (!save.world_flags.flag_f024_north_isle_route_open) {
+  $('hero-desc').textContent += t(
+    '（提示：尚未完成《換橋時刻》開啟北島航道——可先回主世界找蓓拉，或直接挑戰 Demo Boss 戰。）',
+    ' (Note: the north channel quest is unfinished — see Bella in the world, or challenge the demo boss directly.)');
+}
+
+let toastTimer = null;
+function toast(msg, ms = 4400) {
+  const el = $('toast'); el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, ms);
+}
+function refreshPlayer() {
+  const p = save.player;
+  $('hp-fill').style.width = `${Math.max(0, p.hp / p.hpMax * 100)}%`;
+  $('player-stats').textContent = `HP ${Math.ceil(p.hp)} / ${p.hpMax} · ${p.col} Col · ${t('藥水', 'potions')}×${save.inventory.potion || 0}`;
+  persistSave(save);
+}
+
+const game = new Floor024BossGame($('boss-canvas'), save, {
+  onBossHp: (hp, max, bars) => {
+    $('boss-hp-fill').style.width = `${hp / max * 100}%`;
+    $('boss-sub').textContent = `KARGAS, THE ANCHOR-CHAIN CRAB · ${Math.ceil(hp / (max / bars))}/${bars} HP BARS · PHASE ${game.phase}`;
+  },
+  onPhase: () => {},
+  onTelegraph: (move) => {
+    $('telegraph').textContent = `⚠ ${t(move.nameZh, move.nameEn)} — ${t('前搖', 'wind-up')} ${move.telegraphS.toFixed(1)}s`;
+  },
+  onTelegraphTick: (move, remain) => {
+    $('telegraph').textContent = `⚠ ${t(move.nameZh, move.nameEn)} — ${remain.toFixed(1)}s`;
+    if (remain <= 0.02) setTimeout(() => { $('telegraph').textContent = ''; }, 350);
+  },
+  onPlayerDamage: (dmg, move) => {
+    save.player.hp -= dmg;
+    toast(`${t(move.nameZh, move.nameEn)} ${t('命中', 'hits')} −${dmg} HP`);
+    if (save.player.hp <= 0) {
+      game.state = 'dead';
+      save.player.hp = Math.round(save.player.hpMax * 0.5);
+      refreshPlayer();
+      $('result-title').textContent = t('在浮橋平台上倒下…', 'Down on the pontoon deck…');
+      $('result-desc').textContent = t(
+        '橋守學徒把你拖回未沉的平台。記住：聽錨鏈聲、看水面漣漪，前搖至少 0.8 秒；黃血時 Q Switch 讓學徒拉仇恨。',
+        'The apprentice drags you to a raised platform. Listen for chains, watch ripples — every wind-up is at least 0.8 s. Switch (Q) when your HP runs yellow.');
+      $('result').style.display = 'flex';
+    }
+    refreshPlayer();
+  },
+  onDamageNumber: (pos, dmg, color, label) => {
+    const s = game.projectToScreen(pos);
+    if (s.behind) return;
+    const el = document.createElement('div');
+    el.className = 'dmg-pop';
+    el.textContent = label ? `${label} ${dmg}` : dmg;
+    el.style.left = `${s.x}px`; el.style.top = `${s.y}px`; el.style.color = color || '#fff';
+    $('damage-layer').appendChild(el);
+    setTimeout(() => el.remove(), 980);
+  },
+  onSwitch: (aggro) => {
+    $('aggro-label').textContent = t(`仇恨：${aggro === 'ally' ? '橋守學徒' : '你'}`, `Aggro: ${aggro === 'ally' ? 'apprentice' : 'you'}`);
+  },
+  onClear: () => {
+    save.boss_cleared = true;
+    save.world_flags.flag_f024_boss_cleared = true;
+    if (!save.progression.unlocked_floors.includes(25)) save.progression.unlocked_floors.push(25);
+    save.inventory.la_anchor_silver_steel = (save.inventory.la_anchor_silver_steel || 0) + 1;
+    save.inventory.lake_silver_sand = (save.inventory.lake_silver_sand || 0) + 3;
+    save.player.col += 4500;
+    refreshPlayer();
+    $('result-title').textContent = t('🏆 錨鏈巨蟹・卡爾加斯 擊破！', '🏆 Kargas defeated!');
+    $('result-desc').textContent = t(
+      `Last Attack Bonus：「${BOSS.laZh}」（素材，Act III 銀紋合金階梯）＋湖底銀沙×3＋4500 Col。25 層轉移門解鎖（progression.unlocked_floors）。情報驗證的伏筆（flag_f024_info_verification_to_f025）留給上層——沒驗證過的橋，不要踩。`,
+      `Last Attack Bonus: ${BOSS.laEn} (material) + Lake Silver Sand×3 + 4500 Col. Floor 25 gate unlocked. The verification thread (flag_f024_info_verification_to_f025) passes upward — never step on an unverified bridge.`);
+    setTimeout(() => { $('result').style.display = 'flex'; }, 1400);
+  },
+  onToast: (msg) => toast(msg),
+});
+game.start();
+refreshPlayer();
+$('aggro-label').textContent = t('仇恨：你', 'Aggro: you');
+// hp bar segment dividers (5 bars)
+const hpbar = document.querySelector('.hpbar');
+for (let i = 1; i < BOSS.hpBars; i++) {
+  const seg = document.createElement('div');
+  seg.className = 'seg'; seg.style.left = `${i / BOSS.hpBars * 100}%`;
+  hpbar.appendChild(seg);
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() === 'r') {
+    if ((save.inventory.potion || 0) > 0 && save.player.hp < save.player.hpMax) {
+      save.inventory.potion--;
+      save.player.hp = Math.min(save.player.hpMax, save.player.hp + 1800);
+      toast(t('回復藥水 +1800 HP。', 'Potion +1800 HP.'));
+      refreshPlayer();
+    } else toast(t('沒有回復藥水。', 'No potions.'));
+  }
+});
+$('result-retry').addEventListener('click', () => location.reload());
+
+/* touch */
+const joy = $('joy'), knob = $('joy-knob');
+let joyId = null;
+joy.addEventListener('pointerdown', (e) => { joyId = e.pointerId; joy.setPointerCapture(joyId); });
+joy.addEventListener('pointermove', (e) => {
+  if (e.pointerId !== joyId) return;
+  const r = joy.getBoundingClientRect();
+  let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+  let dz = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+  const len = Math.hypot(dx, dz);
+  if (len > 1) { dx /= len; dz /= len; }
+  knob.style.transform = `translate(calc(-50% + ${dx * 34}px), calc(-50% + ${dz * 34}px))`;
+  game.setMoveVector(dx, dz);
+});
+const joyEnd = () => { joyId = null; knob.style.transform = 'translate(-50%,-50%)'; game.setMoveVector(0, 0); };
+joy.addEventListener('pointerup', joyEnd);
+joy.addEventListener('pointercancel', joyEnd);
+$('touch-atk').addEventListener('click', () => game.attack(0));
+$('touch-switch').addEventListener('click', () => game.switchAlly());
+
+$('btn-start').addEventListener('click', () => {
+  game.audio.ensure();
+  launchLinkStartLogin({
+    floorNumber: 24,
+    floorTitle: t('錨鏈巨蟹・卡爾加斯', 'Kargas, the Anchor-Chain Crab'),
+    floorSubtitle: 'FLOOR 024 BOSS // ANCHOR-CHAIN CRAB',
+    allowCustomId: true,
+    onComplete: ({ playerId }) => {
+      if (playerId) $('hud-player-name').textContent = playerId;
+      $('hero').style.display = 'none';
+      for (const id of ['boss-hud', 'player-hud', 'controls-hint']) $(id).classList.add('visible');
+      $('touch-btns').classList.add('on');
+      $('joy').classList.add('on');
+      game.startFight();
+    },
+  });
+});
+</script>
+</body>
+</html>

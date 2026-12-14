@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 24 層：帕納雷澤與浮橋群島（完整 3D 探索世界）| SAO 100 Floors</title>
+<meta name="description" content="SAO 100 Floors 第 24 層完整 3D 可探索世界：正典主城 Panareze 湖心人工島、浮橋群島與換橋時刻、4 位 NPC、4 條任務鏈、怪物即時戰鬥，直通原創守層 Boss「錨鏈巨蟹・卡爾加斯」。" />
+<link rel="canonical" href="https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-024/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="第 24 層：帕納雷澤與浮橋群島 — 完整 3D 可探索世界 | SAO 100 Floors" />
+<meta property="og:description" content="Panareze 湖心人工島、浮橋換橋時刻、4 NPC 與 4 任務鏈、Boss 錨鏈巨蟹・卡爾加斯（原創）。" />
+<meta property="og:image" content="https://waterdolphinkiller.github.io/sao-100-floors/og-image.jpg" />
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+  :root{--glass:rgba(10,22,32,.88);--ivory:#f3efe6;--muted:#a9bccb;--gold:#d6a85a;--lake:#4cc9f0;--red:#f43f5e;--green:#34e0a1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0b1620;color:var(--ivory);font-family:"Noto Serif TC","Microsoft JhengHei",Georgia,serif;user-select:none}
+  #world-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  #damage-layer{position:fixed;inset:0;pointer-events:none;z-index:14;overflow:hidden}
+  .dmg-pop{position:absolute;font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:20px;text-shadow:0 2px 8px rgba(0,0,0,.9);transform:translate(-50%,-50%);animation:dmgFloat .95s cubic-bezier(.16,1,.3,1) forwards;white-space:nowrap}
+  @keyframes dmgFloat{0%{opacity:0;transform:translate(-50%,-20%) scale(.85)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-160%) scale(.96)}}
+  .panel{background:var(--glass);border:1px solid rgba(214,168,90,.45);border-radius:12px;backdrop-filter:blur(8px);box-shadow:0 10px 34px rgba(0,0,0,.45)}
+  #hud{position:fixed;top:14px;left:14px;z-index:20;padding:12px 16px;min-width:250px;display:none}
+  #hud.visible{display:block}
+  #hud h1{font-size:17px;letter-spacing:.06em}
+  #hud .sub{font-size:11px;color:var(--muted);letter-spacing:.14em;margin:2px 0 8px}
+  .bar{height:12px;background:rgba(255,255,255,.14);border-radius:6px;overflow:hidden;margin:4px 0}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,#34e0a1,#7fe8c0);transition:width .25s}
+  .bar.hp-low>i{background:linear-gradient(90deg,#f43f5e,#ff8a6a)}
+  #hud-stats{font-size:13px;color:var(--muted)}
+  #quest-tracker{position:fixed;top:14px;right:14px;z-index:20;padding:12px 16px;max-width:330px;display:none;font-size:13.5px;line-height:1.55}
+  #quest-tracker.visible{display:block}
+  #quest-tracker h2{font-size:13px;color:var(--gold);letter-spacing:.18em;margin-bottom:6px}
+  #quest-tracker li{margin-left:16px;color:var(--ivory)}
+  #quest-tracker .done{color:var(--green)}
+  #top-actions{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:21;display:none;gap:8px}
+  #top-actions.visible{display:flex}
+  .btn{background:var(--glass);color:var(--ivory);border:1px solid rgba(214,168,90,.55);border-radius:999px;padding:8px 16px;font-size:13.5px;cursor:pointer;text-decoration:none;font-family:inherit}
+  .btn:hover{border-color:var(--gold);color:#ffe9b8}
+  #controls-hint{position:fixed;bottom:14px;left:14px;z-index:20;padding:9px 14px;font-size:12.5px;color:var(--muted);display:none;line-height:1.6}
+  #controls-hint.visible{display:block}
+  #hotbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:20;display:none;gap:6px}
+  #hotbar.visible{display:flex}
+  .hb{padding:7px 11px;font-size:12px;text-align:center;color:var(--muted)}
+  .hb b{color:var(--ivory);display:block;font-size:13px}
+  #interact-prompt{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:22;padding:9px 20px;font-size:15px;display:none}
+  #toast{position:fixed;bottom:140px;left:50%;transform:translateX(-50%);z-index:30;padding:11px 22px;font-size:15px;display:none;max-width:88vw;text-align:center}
+  #dialogue{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:40;width:min(680px,94vw);padding:18px 22px;display:none}
+  #dialogue h3{color:var(--gold);font-size:17px;margin-bottom:2px}
+  #dialogue .role{font-size:12px;color:var(--muted);margin-bottom:9px}
+  #dialogue p{font-size:15.5px;line-height:1.65;margin-bottom:13px}
+  #dialogue .opts{display:flex;flex-wrap:wrap;gap:8px}
+  #hero{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,rgba(20,50,72,.55),rgba(6,14,22,.88));padding:20px}
+  #hero-card{max-width:720px;text-align:center;padding:38px 42px}
+  #hero-card .code{letter-spacing:.34em;color:var(--lake);font-size:12.5px;margin-bottom:10px}
+  #hero-card h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin-bottom:12px}
+  #hero-card p{color:var(--muted);line-height:1.75;font-size:15px;margin-bottom:10px}
+  #hero-card .canon{font-size:12.5px;border-top:1px solid rgba(214,168,90,.35);padding-top:10px}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .btn-primary{background:linear-gradient(180deg,#e8c078,#c99a48);color:#241a08;border:none;border-radius:999px;padding:13px 34px;font-size:16.5px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.08em}
+  .btn-primary:hover{filter:brightness(1.08)}
+  #touch-controls{display:none;position:fixed;inset:0;z-index:15;pointer-events:none}
+  @media(pointer:coarse){#touch-controls.on{display:block}#controls-hint{display:none!important}}
+  .joy-zone{position:absolute;left:18px;bottom:84px;width:118px;height:118px;border-radius:50%;background:rgba(10,22,32,.45);border:1.5px solid rgba(214,168,90,.55);pointer-events:auto;touch-action:none}
+  .joy-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:rgba(243,239,230,.85);transform:translate(-50%,-50%)}
+  .touch-btns{position:absolute;right:16px;bottom:84px;display:flex;flex-direction:column;gap:10px;pointer-events:auto}
+  .touch-btns button{width:62px;height:62px;border-radius:50%;background:rgba(10,22,32,.6);color:var(--ivory);border:1.5px solid rgba(214,168,90,.6);font-size:14px;font-family:inherit}
+  #radar{position:fixed;bottom:14px;right:14px;z-index:20;display:none;border-radius:50%}
+  #radar.visible{display:block}
+</style>
+</head>
+<body>
+<canvas id="world-canvas"></canvas>
+<div id="damage-layer"></div>
+
+<div id="hud" class="panel">
+  <h1 id="hud-title">第 24 層：帕納雷澤與浮橋群島</h1>
+  <div class="sub">FLOOR 024 // PANAREZE · <span id="hud-player-name">Player</span> Lv.40</div>
+  <div class="bar" id="hp-bar"><i style="width:100%"></i></div>
+  <div id="hud-stats"></div>
+</div>
+<div id="quest-tracker" class="panel"><h2 id="qt-title">任務</h2><ul id="qt-list"></ul></div>
+<div id="top-actions">
+  <a class="btn" id="link-boss" href="./boss.html">⚔ Boss 決戰廳</a>
+  <button class="btn" id="btn-quality" type="button">畫質：平衡</button>
+  <button class="btn" id="btn-time" type="button">時刻：上午</button>
+  <button class="btn" id="btn-sound" type="button">聲音：開</button>
+  <a class="btn" href="../../">🏰 觀測塔</a>
+</div>
+<div id="controls-hint" class="panel"></div>
+<div id="hotbar"></div>
+<div id="interact-prompt" class="panel"></div>
+<div id="toast" class="panel"></div>
+<canvas id="radar" width="132" height="132"></canvas>
+<div id="dialogue" class="panel">
+  <h3 id="dlg-name"></h3><div class="role" id="dlg-role"></div>
+  <p id="dlg-text"></p><div class="opts" id="dlg-opts"></div>
+</div>
+<div id="touch-controls">
+  <div class="joy-zone" id="joy"><div class="joy-knob" id="joy-knob"></div></div>
+  <div class="touch-btns">
+    <button id="touch-atk" type="button">攻擊</button>
+    <button id="touch-talk" type="button">對話</button>
+  </div>
+</div>
+
+<div id="hero">
+  <div id="hero-card" class="panel">
+    <div class="code">FLOOR 024 // PANAREZE &amp; THE PONTOON ARCHIPELAGO</div>
+    <h1 id="hero-title">帕納雷澤與浮橋群島</h1>
+    <p id="hero-desc"></p>
+    <p class="canon" id="hero-canon"></p>
+    <div class="hero-btns">
+      <button class="btn-primary" id="btn-link-start" type="button">LINK START</button>
+      <a class="btn" id="hero-boss" href="./boss.html">⚔ 直赴 Boss 決戰廳</a>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { launchLinkStartLogin } from '../../shared/link-start-login.js';
+import { initSaoVfx } from '../../sao-vfx.js';
+import { Floor024WorldEngine } from './world-engine.js';
+import { Floor024Audio } from './world-audio.js';
+import {
+  LANG, t, NPC_DEFS, QUEST_DEFS, SHOP, SELL_PRICES, SWORD_SKILLS, LANDMARKS,
+  loadSave, persistSave, resetSave,
+} from './world-data.js';
+
+try { initSaoVfx(); } catch {}
+const $ = (id) => document.getElementById(id);
+if (LANG === 'en') {
+  document.documentElement.lang = 'en';
+  document.title = 'Floor 24: Panareze and the Pontoon Archipelago (3D World) | SAO 100 Floors';
+  $('link-boss').href = './boss.html?lang=en';
+  $('hero-boss').href = './boss.html?lang=en';
+}
+$('hero-desc').textContent = t(
+  '踏出轉移門，腳下不是街道，是一座浮在湖心的人工島。晨霧未散，無數小島散在銀鏡般的湖面上，浮橋一段段把牠們串起——而通往北島迷宮塔的橋，今早剛被橋守人換了方向。讀換橋牌、搭渡船、護送商隊與測繪，開啟北島航道。',
+  'Step through the gate onto an artificial island in a great lake. Isles scatter across silver water, linked by pontoon bridges that rotate with the schedule. Read the pontoon board, ride the ferry, escort caravan and surveyor, and open the north-isle channel.');
+$('hero-canon').textContent = t(
+  '考據：Panareze 人工島主城與浮橋群島為原作正典；NPC、任務、Boss「錨鏈巨蟹・卡爾加斯」與全部數值為本計畫原創。《關鍵鬥士》Lacustris Lake Town 為遊戲非正典，不採用。推薦等級 38–42。',
+  'Canon: Panareze and the pontoon archipelago are from the original work; NPCs, quests, the boss Kargas and all numbers are this project\'s original expansion. Integral Factor\'s Lacustris Lake Town is non-canon and not used. Recommended Lv.38–42.');
+$('controls-hint').innerHTML = t(
+  'WASD 移動 · Shift 疾跑 · 拖曳視角 · 滾輪縮放 · V 鳥瞰<br>E 對話 · J/雙擊 攻擊 · 1–4 劍技 · R 藥水',
+  'WASD move · Shift sprint · drag camera · wheel zoom · V overview<br>E talk · J/double-click attack · 1–4 sword skills · R potion');
+$('hotbar').innerHTML = SWORD_SKILLS.map(s =>
+  `<div class="hb panel"><b>${s.key} ${t(s.nameZh, s.nameEn)}</b>${t('前搖', 'pre')} ${s.preMs}ms · ${t('硬直', 'post')} ${s.postMs}ms</div>`).join('');
+
+let save = loadSave();
+const audio = new Floor024Audio();
+let muted = false;
+try { const p = localStorage.getItem('sao_player_id'); if (p) $('hud-player-name').textContent = p; } catch {}
+
+let toastTimer = null;
+function toast(msg, ms = 4200) {
+  const el = $('toast'); el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, ms);
+}
+function refreshHud() {
+  const p = save.player;
+  const frac = Math.max(0, p.hp / p.hpMax);
+  $('hp-bar').querySelector('i').style.width = `${frac * 100}%`;
+  $('hp-bar').classList.toggle('hp-low', frac < 0.3);
+  const inv = Object.entries(save.inventory).filter(([, n]) => n > 0)
+    .map(([id, n]) => `${id}×${n}`).join(' · ');
+  $('hud-stats').textContent = `HP ${Math.ceil(p.hp)} / ${p.hpMax} · ${p.col} Col${inv ? ' · ' + inv : ''}`;
+  const list = QUEST_DEFS.map(q => {
+    const st = save.quests[q.id];
+    if (!st) return `<li>${t(q.titleZh, q.titleEn)} — ${t('未接取（找', 'not started (see ')}${npcName(q.giver)}${t('）', ')')}</li>`;
+    if (st.done) return `<li class="done">✔ ${t(q.titleZh, q.titleEn)}</li>`;
+    const stage = q.stages[st.stage];
+    const prog = stage?.kind === 'kill' ? ` (${st.progress || 0}/${stage.count})` : '';
+    return `<li>${t(q.titleZh, q.titleEn)}：${stage ? t(stage.textZh, stage.textEn) : ''}${prog}</li>`;
+  }).join('');
+  $('qt-list').innerHTML = list;
+  persistSave(save);
+}
+function npcName(id) {
+  const n = NPC_DEFS.find(x => x.id === id);
+  return n ? t(n.nameZh, n.nameEn) : id;
+}
+
+/* ---------- quest state machine (flag_rules from quest documents) ---------- */
+function questAdvance(q, st) {
+  st.stage++; st.progress = 0;
+  const stage = q.stages[st.stage];
+  if (!stage) { completeQuest(q, st); return; }
+  toast(`${t('任務更新', 'Quest updated')}《${t(q.titleZh, q.titleEn)}》：${t(stage.textZh, stage.textEn)}`);
+  if (stage.kind === 'choice') openChoice(q, st, stage);
+  refreshHud();
+}
+function completeQuest(q, st) {
+  st.done = true;
+  for (const f of q.completeFlags) save.world_flags[f] = true;
+  save.player.col += q.rewardCol;
+  audio.questDone();
+  toast(`✔《${t(q.titleZh, q.titleEn)}》${t('完成', 'complete')} +${q.rewardCol} Col — ${t(q.completeZh, q.completeEn)}`, 7000);
+  refreshHud();
+}
+function onQuestEvent(kind, target) {
+  for (const q of QUEST_DEFS) {
+    const st = save.quests[q.id];
+    if (!st || st.done) continue;
+    const stage = q.stages[st.stage];
+    if (!stage || stage.kind !== kind) continue;
+    if (kind === 'kill' && stage.target === target) {
+      st.progress = (st.progress || 0) + 1;
+      if (st.progress >= stage.count) questAdvance(q, st); else refreshHud();
+    } else if ((kind === 'talk' || kind === 'go') && stage.target === target) {
+      questAdvance(q, st);
+    }
+  }
+}
+function openChoice(q, st, stage) {
+  showDialogue(t(q.titleZh, q.titleEn), t('抉擇（分支寫入 World Flag）', 'Choice (branch writes a World Flag)'),
+    t(stage.textZh, stage.textEn),
+    stage.options.map(opt => ({
+      label: t(opt.labelZh, opt.labelEn),
+      fn: () => {
+        save.world_flags[opt.flag] = true;
+        st.branch = opt.id;
+        closeDialogue();
+        toast(`${t('已記錄分支', 'Branch recorded')}：${opt.flag}`);
+        questAdvance(q, st);
+      },
+    })));
+}
+
+/* ---------- dialogue / services ---------- */
+function showDialogue(name, role, text, options) {
+  $('dlg-name').textContent = name;
+  $('dlg-role').textContent = role;
+  $('dlg-text').textContent = text;
+  const box = $('dlg-opts'); box.innerHTML = '';
+  for (const opt of options) {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.type = 'button'; b.textContent = opt.label;
+    b.addEventListener('click', opt.fn);
+    box.appendChild(b);
+  }
+  const close = document.createElement('button');
+  close.className = 'btn'; close.type = 'button'; close.textContent = t('離開', 'Leave');
+  close.addEventListener('click', closeDialogue);
+  box.appendChild(close);
+  $('dialogue').style.display = 'block';
+}
+function closeDialogue() { $('dialogue').style.display = 'none'; }
+
+function openNpcDialogue(def) {
+  audio.ensure();
+  const options = [];
+  // quest offers / turn-ins handled by talk events
+  for (const q of QUEST_DEFS.filter(x => x.giver === def.id)) {
+    const st = save.quests[q.id];
+    if (!st) {
+      if (q.requiresFlag && !save.world_flags[q.requiresFlag]) {
+        options.push({
+          label: t(`《${q.titleZh}》（等待 23 層鍛造訂單 ${q.requiresFlag}）`, `${q.titleEn} (awaiting Floor 23 forge order)`),
+          fn: () => showDialogue(npcName(def.id), t(def.roleZh, def.roleEn),
+            t('訂單還沒到。23 層的浮橋鐵件與防水工具送達（flag_f023_forge_order_to_f024）後，測繪才能開始——空白就寫空白，不許猜。',
+              'The order has not arrived. Surveying starts once Floor 23 ironwork lands (flag_f023_forge_order_to_f024). Blank stays blank.'),
+            [{
+              label: t('（Demo 模擬：收到 23 層訂單）', '(Demo: simulate the Floor 23 delivery)'),
+              fn: () => { save.world_flags[q.requiresFlag] = true; refreshHud(); openNpcDialogue(def); },
+            }]),
+        });
+      } else {
+        options.push({
+          label: t(`接取《${q.titleZh}》`, `Accept: ${q.titleEn}`),
+          fn: () => {
+            save.quests[q.id] = { stage: 0, progress: 0, done: false };
+            toast(`${t('接取任務', 'Quest accepted')}《${t(q.titleZh, q.titleEn)}》`);
+            refreshHud(); closeDialogue();
+            const stage = q.stages[0];
+            if (stage.kind === 'choice') openChoice(q, save.quests[q.id], stage);
+          },
+        });
+      }
+    }
+  }
+  // services per NPC role (Act III economy band; original prices)
+  if (def.id === 'char-f024-zhou') {
+    for (const [labelZh, labelEn, x, z] of [['搭渡船去驛島（120 Col）', 'Ferry to Post Isle (120 Col)', 58, 68], ['搭渡船去淺灘島鏈（120 Col）', 'Ferry to the Shoals (120 Col)', -70, 38]]) {
+      options.push({
+        label: t(labelZh, labelEn),
+        fn: () => {
+          if (save.player.col < 120) { toast(t('Col 不足。', 'Not enough Col.')); return; }
+          save.player.col -= 120; audio.teleport(); closeDialogue();
+          engine.teleport(x, z); refreshHud();
+        },
+      });
+    }
+  }
+  if (def.id === 'char-f024-ian') {
+    options.push({
+      label: t('購買霧島航道圖（400 Col）', 'Buy Mist Isles chart (400 Col)'),
+      fn: () => {
+        if (save.player.col < 400) { toast(t('Col 不足。', 'Not enough Col.')); return; }
+        save.player.col -= 400;
+        if (!save.unlocked_map_chunks.includes('shoals-mist-isles-wreck-reef'))
+          save.unlocked_map_chunks.push('shoals-mist-isles-wreck-reef');
+        toast(t('航道圖已寫入 unlocked_map_chunks（只賣測過的）。', 'Chart added to unlocked_map_chunks (surveyed only).'));
+        refreshHud();
+      },
+    });
+  }
+  if (def.id === 'char-f024-saman') {
+    for (const [id, price] of Object.entries(SELL_PRICES)) {
+      const n = save.inventory[id] || 0;
+      if (n > 0) options.push({
+        label: t(`出售 ${id}×${n}（${price * n} Col）`, `Sell ${id}×${n} (${price * n} Col)`),
+        fn: () => { save.player.col += price * n; save.inventory[id] = 0; refreshHud(); openNpcDialogue(def); },
+      });
+    }
+  }
+  if (def.id === 'char-f024-bella') {
+    options.push({
+      label: t(`查看換橋牌（目前：${save.pontoon_schedule_state === 'morning' ? '晨橋' : '暮橋'}）`, `Read pontoon board (now: ${save.pontoon_schedule_state})`),
+      fn: () => showDialogue(npcName(def.id), t(def.roleZh, def.roleEn),
+        t('晨橋通蘆葦島與驛島；暮橋通鍛島與霧島群。北島航道需完成《換橋時刻》後穩定開啟。錯過時刻就搭老周的渡船。',
+          'Morning: Reed & Post. Evening: Forge & Mist Isles. The north channel opens after The Pontoon Schedule. Missed a rotation? Take Old Zhou\'s ferry.'), []),
+    });
+    options.push({
+      label: t('旅店休息（500 Col，中位價）', 'Rest at inn (500 Col, median)'),
+      fn: () => {
+        if (save.player.col < 500) { toast(t('Col 不足。', 'Not enough Col.')); return; }
+        save.player.col -= 500; save.player.hp = save.player.hpMax;
+        toast(t('在南岸旅店休息一晚，HP 全回復。', 'Rested at the south-shore inn; HP restored.'));
+        refreshHud();
+      },
+    });
+    for (const item of SHOP) {
+      options.push({
+        label: t(`購買${item.nameZh}（${item.price} Col）`, `Buy ${item.nameEn} (${item.price} Col)`),
+        fn: () => {
+          if (save.player.col < item.price) { toast(t('Col 不足。', 'Not enough Col.')); return; }
+          save.player.col -= item.price;
+          save.inventory[item.id] = (save.inventory[item.id] || 0) + 1;
+          refreshHud();
+        },
+      });
+    }
+  }
+  showDialogue(npcName(def.id), t(def.roleZh, def.roleEn),
+    `${t(def.greetZh, def.greetEn)}「${t(def.catchphraseZh, def.catchphraseEn)}」`, options);
+  onQuestEvent('talk', def.id);
+}
+
+/* ---------- engine wiring ---------- */
+const engine = new Floor024WorldEngine($('world-canvas'), save, {
+  onInteractPrompt: (def) => {
+    const el = $('interact-prompt');
+    if (def) { el.textContent = `E — ${t('與', 'Talk to ')}${npcName(def.id)}${t('對話', '')}`; el.style.display = 'block'; }
+    else el.style.display = 'none';
+  },
+  onInteract: () => { if (engine.nearestNpc) openNpcDialogue(engine.nearestNpc.def); },
+  onLandmark: (lm) => {
+    toast(`${t('抵達', 'Arrived')}：${t(lm.nameZh, lm.nameEn)}${lm.id === 'anchor-graveyard' ? t('——系統警告：抗水晶區，轉移/回復結晶禁用。', ' — warning: anti-crystal zone.') : ''}`);
+    if (!save.unlocked_map_chunks.includes(lm.id)) save.unlocked_map_chunks.push(lm.id);
+    onQuestEvent('go', lm.id);
+    if (lm.id === 'boss-gate') {
+      if (save.world_flags.flag_f024_north_isle_route_open)
+        toast(t('北島航道已開啟——進入 Boss 房挑戰錨鏈巨蟹・卡爾加斯（上方按鈕）。', 'North channel open — enter the boss hall above.'), 6000);
+      else
+        toast(t('迷宮塔入口被錨鏈故障封住——先完成《換橋時刻》（蓓拉）。', 'The gate is sealed by the anchor fault — finish The Pontoon Schedule (Bella) first.'), 6000);
+    }
+    refreshHud();
+  },
+  onKill: (def, drops) => {
+    save.player.col += def.col;
+    for (const d of drops) save.inventory[d.id] = (save.inventory[d.id] || 0) + 1;
+    toast(`${t('擊破', 'Defeated')} ${t(def.nameZh, def.nameEn)} +${def.col} Col +${def.exp} EXP${drops.length ? ' · ' + drops.map(d => t(d.nameZh, d.nameEn)).join('、') : ''}`);
+    onQuestEvent('kill', def.id);
+    refreshHud();
+  },
+  onPlayerDamage: (dmg, def) => {
+    save.player.hp -= dmg;
+    toast(`${t(def.nameZh, def.nameEn)} ${t('命中', 'hits')} −${dmg} HP`);
+    if (save.player.hp <= 0) {
+      save.player.hp = save.player.hpMax;
+      engine.teleport(0, 6);
+      toast(t('在帕納雷澤轉移門廣場醒來（Demo：不損失進度）。', 'You wake at Panareze plaza (demo: no progress lost).'), 6000);
+    }
+    refreshHud();
+  },
+  onDamageNumber: (pos, dmg, color) => {
+    const s = engine.projectToScreen(pos);
+    if (s.behind) return;
+    const el = document.createElement('div');
+    el.className = 'dmg-pop'; el.textContent = dmg;
+    el.style.left = `${s.x}px`; el.style.top = `${s.y}px`; el.style.color = color || '#fff';
+    $('damage-layer').appendChild(el);
+    setTimeout(() => el.remove(), 980);
+  },
+  onSwing: () => audio.swing(),
+  onHit: () => audio.hit(),
+  onShatter: () => audio.shatter(),
+  onToast: (msg) => toast(msg),
+  onFps: (fps) => { $('hud-stats').dataset.fps = fps; },
+});
+engine.start();
+refreshHud();
+
+/* radar */
+const radar = $('radar').getContext('2d');
+setInterval(() => {
+  if (!$('radar').classList.contains('visible')) return;
+  radar.clearRect(0, 0, 132, 132);
+  radar.fillStyle = 'rgba(10,30,46,.82)';
+  radar.beginPath(); radar.arc(66, 66, 64, 0, Math.PI * 2); radar.fill();
+  radar.strokeStyle = 'rgba(214,168,90,.6)'; radar.stroke();
+  const px = engine.playerPos.x, pz = engine.playerPos.z;
+  const dot = (x, z, color, r = 3) => {
+    const dx = (x - px) * 0.55, dz = (z - pz) * 0.55;
+    if (Math.hypot(dx, dz) > 60) return;
+    radar.fillStyle = color;
+    radar.beginPath(); radar.arc(66 + dx, 66 + dz, r, 0, Math.PI * 2); radar.fill();
+  };
+  for (const lm of LANDMARKS) dot(lm.x, lm.z, '#4cc9f0', 2.5);
+  for (const n of NPC_DEFS) dot(n.x, n.z, '#ffd76a', 3);
+  dot(px, pz, '#ffffff', 4);
+}, 160);
+
+/* potion key */
+window.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() === 'r') {
+    if ((save.inventory.potion || 0) > 0 && save.player.hp < save.player.hpMax) {
+      save.inventory.potion--;
+      save.player.hp = Math.min(save.player.hpMax, save.player.hp + 1800);
+      toast(t('使用回復藥水 +1800 HP（緩慢回復的 Demo 結算）。', 'Potion +1800 HP.'));
+      refreshHud();
+    } else toast(t('沒有回復藥水（向蓓拉的橋守所商店購買）。', 'No potions (buy at Bella\'s shop).'));
+  }
+  if (e.key === 'Escape') closeDialogue();
+});
+
+/* top buttons */
+const qualities = [['balanced', t('平衡', 'Balanced')], ['cinema', t('電影', 'Cinema')], ['fast', t('極速', 'Fast')]];
+let qi = 0;
+$('btn-quality').addEventListener('click', () => {
+  qi = (qi + 1) % qualities.length;
+  engine.setQuality(qualities[qi][0]);
+  $('btn-quality').textContent = `${t('畫質', 'Quality')}：${qualities[qi][1]}`;
+});
+const times = [[9.5, t('上午', 'Morning'), 'morning'], [13, t('正午 5600K', 'Noon 5600K'), 'morning'], [17.6, t('黃昏 3000K', 'Dusk 3000K'), 'evening'], [7, t('晨霧', 'Lake mist'), 'morning']];
+let ti = 0;
+$('btn-time').addEventListener('click', () => {
+  ti = (ti + 1) % times.length;
+  engine.setHour(times[ti][0]);
+  save.pontoon_schedule_state = times[ti][2];
+  $('btn-time').textContent = `${t('時刻', 'Time')}：${times[ti][1]}`;
+  toast(save.pontoon_schedule_state === 'morning'
+    ? t('晨橋：通蘆葦島與驛島。', 'Morning bridges: Reed & Post Isles.')
+    : t('暮橋：通鍛島與霧島群。', 'Evening bridges: Forge & Mist Isles.'));
+  refreshHud();
+});
+$('btn-sound').textContent = t('聲音：開', 'Sound: on');
+$('btn-sound').addEventListener('click', () => {
+  muted = !muted; audio.setMuted(muted);
+  $('btn-sound').textContent = muted ? t('聲音：關', 'Sound: off') : t('聲音：開', 'Sound: on');
+});
+$('btn-quality').textContent = `${t('畫質', 'Quality')}：${t('平衡', 'Balanced')}`;
+$('btn-time').textContent = `${t('時刻', 'Time')}：${t('上午', 'Morning')}`;
+$('link-boss').textContent = t('⚔ Boss 決戰廳', '⚔ Boss Hall');
+$('hero-boss').textContent = t('⚔ 直赴 Boss 決戰廳', '⚔ Straight to Boss Hall');
+$('qt-title').textContent = t('任務（4 條鏈）', 'Quests (4 chains)');
+
+/* touch joystick */
+const joy = $('joy'), knob = $('joy-knob');
+let joyId = null;
+joy.addEventListener('pointerdown', (e) => { joyId = e.pointerId; joy.setPointerCapture(joyId); });
+joy.addEventListener('pointermove', (e) => {
+  if (e.pointerId !== joyId) return;
+  const r = joy.getBoundingClientRect();
+  let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+  let dz = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+  const len = Math.hypot(dx, dz);
+  if (len > 1) { dx /= len; dz /= len; }
+  knob.style.transform = `translate(calc(-50% + ${dx * 34}px), calc(-50% + ${dz * 34}px))`;
+  engine.setMoveVector(dx, dz);
+});
+const joyEnd = () => { joyId = null; knob.style.transform = 'translate(-50%,-50%)'; engine.setMoveVector(0, 0); };
+joy.addEventListener('pointerup', joyEnd);
+joy.addEventListener('pointercancel', joyEnd);
+$('touch-atk').addEventListener('click', () => engine.attack(0));
+$('touch-talk').addEventListener('click', () => { if (engine.nearestNpc) openNpcDialogue(engine.nearestNpc.def); });
+
+/* LINK START */
+$('btn-link-start').addEventListener('click', () => {
+  audio.ensure(); audio.teleport();
+  launchLinkStartLogin({
+    floorNumber: 24,
+    floorTitle: t('帕納雷澤與浮橋群島', 'Panareze and the Pontoon Archipelago'),
+    floorSubtitle: 'FLOOR 024 // PANAREZE & THE PONTOON ARCHIPELAGO',
+    allowCustomId: true,
+    muted,
+    onComplete: ({ playerId }) => {
+      if (playerId) $('hud-player-name').textContent = playerId;
+      $('hero').style.display = 'none';
+      for (const id of ['hud', 'quest-tracker', 'top-actions', 'controls-hint', 'hotbar', 'radar'])
+        $(id).classList.add('visible');
+      $('touch-controls').classList.add('on');
+      audio.setMode('town');
+      toast(t('歡迎來到帕納雷澤。先找橋守人蓓拉讀換橋牌（西岸橋守所）。', 'Welcome to Panareze. Find Bella at the west-shore Bridge Office and read the pontoon board.'), 6500);
+      refreshHud();
+    },
+  });
+});
+</script>
+</body>
+</html>
