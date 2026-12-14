@@ -15,6 +15,8 @@ human_curator: "@roblox01011"
 
 # Floor 48: Lindarth, Town of Waterwheels and Artisans (English Edition)
 
+> **🌐 Languages / Playable Demo**: **[繁體中文（`README.md`）](./README.md)** · English (this page) · **[Play the 3D World ↗](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-048/?lang=en)** · **[Boss Hall: Galat, the Sluice Knight [original] ↗](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-048/boss.html?lang=en)**
+
 > [繁體中文主頁](./README.md) | [Design Spec](./design-spec.yaml) | [Floor Boss](./boss.md) | [Sensory Environment](./environment.yaml) | [Audio Spec](./audio.md) | [Source Notes & Rumors](./rumors/rumor-lindarth-research-and-lore.md)
 
 > Stepping out of the Teleport Gate, the first thing you hear is not voices but water — the canal flowing slowly under the stone bridges, waterwheels along its banks creaking at their own rhythms, and hammering, looms, and grindstones carried on the sound of water, layer upon layer. Underfoot are cobblestones rounded by the years; in the air, river water, charcoal, and fresh-baked bread. This does not feel like the front line; it feels like a town where people actually live their lives — and that is what makes Lindarth most precious, and most fragile.

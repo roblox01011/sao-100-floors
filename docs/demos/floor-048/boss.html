@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 48 層 Boss：水閘騎士・加拉特| SAO 100 Floors</title>
+<meta name="description" content="水閘迷宮塔塔頂圓形閘門廳（直徑 40m）：水位三檔循環、閘板橫掃/絞盤重劈/水輪衝擊波/開閘突進（前搖 ≥0.8s）、Switch、LA 水輪紋大馬士革鋼錠。Boss 與迷宮塔為本計畫原創，原作未描寫 48 層 Boss。" />
+<link rel="canonical" href="https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-048/boss.html" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+<script type="importmap">
+{ "imports": {
+"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<style>
+:root{--glass:rgba(12,18,26,.88);--ivory:#f3efe6;--muted:#a9bcc9;--bronze:#d6a85a;--water:#4cc9f0;--crimson:#f43f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a1016;color:var(--ivory);font-family:'Noto Serif TC',serif;user-select:none}
+#boss-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#sao-vfx-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:95;pointer-events:none}
+.panel{position:fixed;background:var(--glass);border:1px solid rgba(214,168,90,.45);border-radius:12px;padding:12px 16px;backdrop-filter:blur(8px);z-index:20}
+#boss-bar{top:18px;left:50%;transform:translateX(-50%);width:min(760px,92vw);text-align:center}
+#boss-name{font-family:'Cormorant Garamond','Noto Serif TC',serif;font-size:24px;font-weight:700;letter-spacing:.05em}
+#boss-phase{color:var(--water);font-size:13px;margin:2px 0 8px}
+.bars{display:flex;gap:4px}
+.bar{flex:1;height:15px;background:rgba(255,255,255,.13);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f43f5e,#fb7185);transition:width.2s}
+#hud{left:14px;bottom:14px;min-width:240px}
+.hpbar{height:13px;background:rgba(255,255,255,.14);border-radius:7px;overflow:hidden;margin:5px 0}
+#hud-hp{height:100%;background:linear-gradient(90deg,#34e0a1,#8be04e)}
+#water{right:14px;top:18px;text-align:center}
+#water-level{font-size:20px;font-weight:700;color:var(--water)}
+#water-note{font-size:12px;color:var(--muted);max-width:230px;line-height:1.5}
+#telegraph{top:150px;left:50%;transform:translateX(-50%);display:none;color:#ffd7de;border-color:rgba(244,63,94,.7);font-size:17px}
+#controls{left:50%;transform:translateX(-50%);bottom:14px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+#controls b{color:var(--ivory)}
+#toast{left:50%;transform:translateX(-50%);top:210px;display:none;max-width:86vw;text-align:center;color:#ffe9b8}
+#toast.show{display:block}
+#result{left:50%;top:50%;transform:translate(-50%,-50%);display:none;width:min(560px,92vw);text-align:center;z-index:40;line-height:1.7}
+#result h2{color:var(--bronze);font-size:26px;margin-bottom:8px}
+button,a.btn{display:inline-block;background:rgba(214,168,90,.16);color:var(--ivory);border:1px solid rgba(214,168,90,.6);border-radius:8px;padding:8px 16px;font-family:inherit;font-size:14px;cursor:pointer;text-decoration:none;margin:6px 4px 0}
+button:hover,a.btn:hover{background:rgba(214,168,90,.34)}
+@media(max-width:760px){#controls{display:none}#water{display:none}}
+</style>
+</head>
+<body>
+<canvas id="boss-canvas"></canvas>
+<div class="panel" id="boss-bar">
+<div id="boss-name">水閘騎士・加拉特</div>
+<div id="boss-phase">Galat, the Sluice Knight· 6 條血 · 推薦 36 人</div>
+<div class="bars" id="bars"></div>
+</div>
+<div class="panel" id="water">
+<div id="water-level">水位：中</div>
+<div id="water-note">高水位：Boss 全速、移動減速；低水位：膝部弱點暴露、伏鰻入場。靠近四角控制輪按 F 鎖定水位（守輪分工）。</div>
+</div>
+<div class="panel" id="telegraph"></div>
+<div class="panel" id="toast"></div>
+<div class="panel" id="hud">
+<div id="hud-name">—</div>
+<div class="hpbar"><div id="hud-hp"></div></div>
+<div id="hud-text" style="font-size:12.5px;color:var(--muted)"></div>
+</div>
+<div class="panel" id="controls"><b>WASD</b> 移動 · <b>拖曳</b> 視角 · <b>Shift</b> 疾跑 · <b>1–4</b> 劍技 · <b>Q</b> Switch · <b>F</b> 鎖水位 · <b>H</b> 結晶 · <b>Space</b> 跳躍（躲衝擊波）</div>
+<div class="panel" id="result"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { launchLinkStartLogin} from '../../shared/link-start-login.js';
+import { initSaoVfx} from '../../sao-vfx.js';
+import { createAincradCinemaPipeline} from '../floor-001/aincrad-lighting.js';
+import { loadSharedGlb} from './shared-rig-loader.js';
+import * as A from './world-assets.js';
+import { WorldAudio} from './world-audio.js';
+import { BOSS, SKILLS, FLOOR, QUESTS, loadSave, persistSave, t, LANG} from './world-data.js';
+
+let vfx = null; try { vfx = initSaoVfx();} catch {}
+const $ = (id) => document.getElementById(id);
+const save = loadSave();
+const audio = new WorldAudio(); audio.setMode('boss');
+if (LANG === 'en') {
+document.documentElement.lang = 'en';
+$('boss-name').textContent = 'Galat, the Sluice Knight';
+$('boss-phase').textContent = 'Galat, the Sluice Knight [original] · 6 HP bars · raid 36';
+$('controls').innerHTML = '<b>WASD</b> move · <b>drag</b> camera · <b>Shift</b> sprint · <b>1–4</b> skills · <b>Q</b> Switch · <b>F</b> lock water · <b>H</b> crystal · <b>Space</b> jump';
+}
+
+const renderer = new THREE.WebGLRenderer({ canvas: $('boss-canvas'), antialias: true});
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101c26);
+scene.fog = new THREE.Fog(0x101c26, 55, 150);
+const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 400);
+const pipeline = createAincradCinemaPipeline(renderer, camera);
+pipeline?.setMood?.('warning');
+function resize() {
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+const M = A.materials();
+// circular gate hall: diameter 40m, ceiling 20m, central pool 16m (boss.md)
+const floor = new THREE.Mesh(new THREE.CircleGeometry(20, 48), M.cobble);
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const wall = new THREE.Mesh(new THREE.CylinderGeometry(20, 20, 20, 48, 1, true),
+new THREE.MeshStandardMaterial({ map: M.stone.map, roughness: 0.95, side: THREE.BackSide}));
+wall.position.y = 10; scene.add(wall);
+const poolWater = new THREE.Mesh(new THREE.CircleGeometry(8, 40), M.water.clone());
+poolWater.rotation.x = -Math.PI / 2; poolWater.position.y = 0.35; scene.add(poolWater);
+for (let i = 0; i < 4; i++) { // radial channels + corner control wheels
+const a = i * Math.PI / 2 + Math.PI / 4;
+const ch = new THREE.Mesh(new THREE.PlaneGeometry(12, 2.6), M.water);
+ch.rotation.x = -Math.PI / 2; ch.rotation.z = -a;
+ch.position.set(Math.cos(a) * 13.5, 0.06, Math.sin(a) * 13.5); scene.add(ch);
+}
+const controlWheels = [];
+for (let i = 0; i < 4; i++) {
+const a = i * Math.PI / 2;
+const { group, wheel} = A.makeWaterwheel(M, 1.9);
+group.position.set(Math.cos(a) * 17.2, 0, Math.sin(a) * 17.2);
+group.rotation.y = -a;
+scene.add(group); controlWheels.push({ group, wheel, broken: false});
+}
+const sun = new THREE.DirectionalLight(0xbfd9ea, 1.7);
+sun.position.set(18, 34, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.camera.left = -26; sun.shadow.camera.right = 26; sun.shadow.camera.top = 26; sun.shadow.camera.bottom = -26;
+scene.add(sun, new THREE.HemisphereLight(0x8fb6cc, 0x2c3436, 0.65));
+for (let i = 0; i < 8; i++) {
+const a = (i / 8) * Math.PI * 2;
+const lamp = A.makeLamp(M); lamp.position.set(Math.cos(a) * 18.6, 0, Math.sin(a) * 18.6); scene.add(lamp);
+const pl = new THREE.PointLight(0xffb45e, 12, 22); pl.position.set(Math.cos(a) * 18.6, 4.2, Math.sin(a) * 18.6); scene.add(pl);
+}
+
+// Galat: 3m knight, back waterwheel (2m), gate shield, winch greatsword
+const boss = new THREE.Group();
+{
+const armor = new THREE.MeshStandardMaterial({ color: 0x7d8894, roughness: 0.42, metalness: 0.88});
+const rust = new THREE.MeshStandardMaterial({ color: 0xa85f3d, roughness: 0.7, metalness: 0.4});
+const torso = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.7, 0.95), armor); torso.position.y = 2.05; torso.castShadow = true; boss.add(torso);
+const helm = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.8, 0.72), rust); helm.position.y = 3.35; helm.castShadow = true; boss.add(helm);
+for (let i = 0; i < 4; i++) { const slit = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.07, 0.05),
+new THREE.MeshStandardMaterial({ color: 0x1a0505, emissive: 0xff2a2a, emissiveIntensity: 2.4}));
+slit.position.set(0, 3.22 + i * 0.14, 0.38); boss.add(slit);}
+for (const sx of [-1, 1]) {
+const leg = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.35, 0.55), armor);
+leg.position.set(sx * 0.42, 0.68, 0); leg.castShadow = true; boss.add(leg);
+const knee = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 10),
+new THREE.MeshStandardMaterial({ color: 0xd6a85a, roughness: 0.35, metalness: 0.9, emissive: 0x6a4a12, emissiveIntensity: 0.6}));
+knee.position.set(sx * 0.42, 0.95, 0.34); boss.add(knee);
+}
+const shield = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 2.3, 18, 1, false, 0, Math.PI * 0.75), rust);
+shield.position.set(-1.35, 2.0, 0.25); shield.rotation.y = Math.PI * 0.62; shield.castShadow = true; boss.add(shield);
+boss.userData.shield = shield;
+const swordArm = new THREE.Group(); swordArm.position.set(0.95, 2.65, 0);
+const arm = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.25, 0.42), armor); arm.position.y = -0.55; swordArm.add(arm);
+const blade = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.9, 0.5),
+new THREE.MeshStandardMaterial({ color: 0xc7d2da, roughness: 0.25, metalness: 0.95}));
+blade.position.set(0, -2.4, 0); blade.castShadow = true; swordArm.add(blade);
+boss.add(swordArm); boss.userData.swordArm = swordArm;
+const { group, wheel} = A.makeWaterwheel(M, 1.0); // 2m back wheel
+group.position.set(0, 0.55, -0.85); boss.add(group); boss.userData.backWheel = wheel;
+const label = A.makeNameSprite(t(BOSS.zh + '', BOSS.en + ' [original]'), '#ffd7de');
+label.position.y = 4.6; boss.add(label);
+}
+boss.position.set(0, 0, -4); scene.add(boss);
+
+// player + Switch ally (shared GLB models, zero duplicate binaries)
+const player = { pos: new THREE.Vector3(0, 0, 15), yaw: Math.PI, vy: 0, y: 0, group: new THREE.Group(), rig: null, attackAnim: 0};
+scene.add(player.group);
+const ally = { pos: new THREE.Vector3(3.5, 0, 14), group: new THREE.Group(), rig: null, phase: 0};
+scene.add(ally.group);
+for (const [actor, file, role] of [[player, 'player_swordsman.glb', 'player'], [ally, 'ally_rapier_fencer.glb', 'ally']]) {
+const fb = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 1.0, 6, 12),
+new THREE.MeshStandardMaterial({ color: role === 'player'? 0x2b2f36: 0xe8e2d4, roughness: 0.6}));
+fb.position.y = 0.95; fb.castShadow = true; actor.group.add(fb);
+loadSharedGlb(file, { targetHeight: 1.76, role}).then((rig) => {
+if (!rig?.group) return;
+actor.group.remove(fb); actor.group.add(rig.group); actor.rig = rig;
+}).catch(() => {});
+}
+const eels = [];
+function spawnEel() {
+const a = Math.random() * Math.PI * 2;
+const mesh = A.makeMonsterMesh(M, 'waterway_eel', 0x3e6e8e);
+mesh.position.set(Math.cos(a) * 16, 0, Math.sin(a) * 16);
+scene.add(mesh);
+eels.push({ mesh, hp: 3400, atkT: 0});
+}
+
+const state = {
+bossHp: 1, phase: 1, water: 'mid', waterTimer: 26, warnT: 0, locked: false,
+move: null, moveT: 0, cooldown: 3.2, stuck: 0, started: false, over: false,
+postDelayUntil: 0, switchCd: 0, elapsed: 0,
+};
+const barsEl = $('bars');
+for (let i = 0; i < BOSS.hpBars; i++) { const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = '<i style="width:100%"></i>'; barsEl.appendChild(d);}
+function toast(msg) { vfx?.showSaoToast?.(msg); const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(state._tt); state._tt = setTimeout(() => el.classList.remove('show'), 3800);}
+function hud() {
+const p = save.player;
+$('hud-name').textContent = `${p.handle} · Lv${p.level}`;
+$('hud-hp').style.width = `${Math.max(0, p.hp / p.hp_max * 100)}%`;
+$('hud-text').textContent = `${Math.ceil(p.hp)} / ${p.hp_max} HP · ${p.col.toLocaleString()} Col · ◆ ${save.inventory.crystals.healing || 0}`;
+const total = state.bossHp * BOSS.hpBars;
+[...barsEl.children].forEach((bar, i) => {
+bar.firstChild.style.width = `${THREE.MathUtils.clamp((total - (BOSS.hpBars - 1 - i)) * 100, 0, 100)}%`;
+});
+const ph = BOSS.phases[state.phase - 1];
+$('boss-phase').textContent = `${t(ph.zh, ph.en)} · ${t(BOSS.zh, BOSS.en)}`;
+const wl = { high: t('水位：高（Boss 全速）', 'Water: HIGH (boss full speed)'), mid: t('水位：中', 'Water: MID'), low: t('水位：低（膝部弱點暴露）', 'Water: LOW (knee weak point exposed)')}[state.water];
+$('water-level').textContent = wl + (state.locked? t(' · 已鎖定', ' · LOCKED'): '');
+}
+function damagePlayer(pct, label) {
+if (state.over) return;
+const dmg = Math.round(FLOOR.hpMax * pct);
+save.player.hp = Math.max(1, save.player.hp - dmg);
+audio.hit(); toast(`${label} -${dmg} HP`);
+hud();
+}
+function damageBoss(amount) {
+if (state.over ||!state.started) return;
+const weak = state.water === 'low'? 1.45: 1.0; // low water: knee joint exposed
+state.bossHp -= (amount * weak) / 26000;
+if (state.phase === 1 && state.bossHp <= 0.60) { state.phase = 2; toast(t('Phase 2：閘門失衡——水位循環加速、順序打亂，讀水聲前兆！', 'Phase 2: gates unbalanced — faster, shuffled cycle. Read the water!')); audio.bell();}
+if (state.phase === 2 && state.bossHp <= 0.25) {
+state.phase = 3;
+const cw = controlWheels.find((w) =>!w.broken);
+if (cw) { cw.broken = true; cw.group.rotation.z = 0.5;}
+state.water = 'low'; state.locked = true;
+toast(t('Phase 3：乾涸狂暴——Boss 砸毀一座控制輪，水位鎖死低檔。前搖下限 0.8s，爆發後硬直 3s，不要貪刀！', 'Phase 3: Dry Frenzy — a control wheel is smashed, water locked low. Telegraphs floor at 0.8s; punish the 3s stagger, do not greed!'));
+audio.splash();
+}
+if (state.bossHp <= 0) { state.bossHp = 0; victory();}
+hud();
+}
+function victory() {
+state.over = true;
+audio.shatter(); audio.setMode('town');
+vfx?.spawnPolygonShatter?.(innerWidth / 2, innerHeight / 2, 'amber', 42);
+const colShare = Math.round((BOSS.colPool[0] + BOSS.colPool[1]) / 2 / BOSS.raidSize);
+save.player.col += colShare;
+save.progression.cleared_bosses = [...new Set([...(save.progression.cleared_bosses || []), 48])];
+save.progression.unlocked_floors = [...new Set([...(save.progression.unlocked_floors || []), 49])];
+save.progression.last_attack_bonuses = [...new Set([...(save.progression.last_attack_bonuses || []), BOSS.la.id])];
+save.inventory.items.push({ item_id: BOSS.la.id, name: t(BOSS.la.zh, BOSS.la.en)});
+save.world_flags.flag_f048_sluice_opened_for_raid = true;
+save.world_flags.flag_f048_boss_cleared = true;
+save.world_flags.flag_f048_town_water_restored = true;
+const main = QUESTS.find((q) => q.id === 'quest-f048-open-the-sluice');
+const st = save.quest_stage_branch[main.id];
+let questNote = '';
+if (st?.state === 'in_progress') {
+st.state = 'complete'; st.step = main.steps.length;
+save.player.col += main.rewardCol;
+questNote = t(`主線《開閘》完成 +${main.rewardCol} Col。`, `Main quest complete +${main.rewardCol} Col. `);
+}
+persistSave(save); hud();
+const r = $('result'); r.style.display = 'block';
+r.innerHTML = `<h2>${t('水還回來了', 'The Water Returns')}</h2>
+<p>${t('水輪停轉，閘門廳的水聲緩緩退去——工匠街的水重新流動。', 'The wheel slows; water recedes — the artisan street flows again.')}</p>
+<p>LA：<b>${t(BOSS.la.zh, BOSS.la.en)}</b>（${BOSS.la.weightKg} kg · ${t('耐久', 'durability')} ${BOSS.la.durability}）<br>
+${t('掉落', 'Drops')}：${BOSS.drops.join('、')} · Col ${t('分額', 'share')} +${colShare}</p>
+<p>${questNote}${t('49 層轉移門已解鎖（僅伏筆：長昏峽谷燈籍濾片）。', 'Floor 49 gate unlocked (seed only: lantern filters).')}</p>
+<a class="btn" href="index.html${LANG === 'en'? '?lang=en': ''}">${t('回到琳達斯', 'Back to Lindarth')}</a>`;
+}
+const keys = {};
+let camYaw = Math.PI, camPitch = 0.34, drag = null;
+addEventListener('keydown', (e) => {
+keys[e.code] = true;
+const skill = SKILLS.find((s) => 'Digit' + s.key === e.code);
+if (skill) useSkill(skill);
+if (e.code === 'KeyQ') doSwitch();
+if (e.code === 'KeyH') useCrystal();
+if (e.code === 'KeyF') toggleLock();
+if (e.code === 'Space' && player.y === 0) { player.vy = 6.4; e.preventDefault();}
+});
+addEventListener('keyup', (e) => { keys[e.code] = false;});
+const canvas = $('boss-canvas');
+canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY}; canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove', (e) => {
+if (!drag) return;
+camYaw -= (e.clientX - drag.x) * 0.005;
+camPitch = THREE.MathUtils.clamp(camPitch + (e.clientY - drag.y) * 0.004, 0.05, 1.2);
+drag = { x: e.clientX, y: e.clientY};
+});
+canvas.addEventListener('pointerup', () => { drag = null;});
+function useSkill(skill) {
+audio.ensure();
+const now = performance.now();
+if (now < state.postDelayUntil || state.over) return;
+state.postDelayUntil = now + skill.preMs + skill.postMs;
+player.attackAnim = 0.45;
+setTimeout(() => {
+const d = boss.position.distanceTo(player.pos);
+if (d > 7.5) { toast(t(`${skill.zh} 揮空——太遠了`, `${skill.en} misses — too far`)); return;}
+let total = 0;
+for (const mult of skill.hits) total += Math.round(1500 * mult * (0.9 + Math.random() * 0.2));
+audio.hit();
+damageBoss(total);
+}, skill.preMs);
+}
+function doSwitch() {
+if (state.switchCd > 0 || state.over) return;
+state.switchCd = 6;
+save.player.hp = Math.min(save.player.hp_max, save.player.hp + Math.round(FLOOR.hpMax * 0.05));
+state.cooldown = Math.max(state.cooldown, 2.4);
+toast(t('Switch！隊友接手仇恨', 'Switch! Ally takes aggro'));
+audio.chime(); hud(); persistSave(save);
+}
+function useCrystal() {
+const c = save.inventory.crystals;
+if (!c.healing) { toast(t('沒有回復結晶', 'No healing crystals')); return;}
+c.healing--;
+save.player.hp = Math.min(save.player.hp_max, save.player.hp + Math.round(FLOOR.hpMax * 0.35));
+audio.chime(); hud(); persistSave(save);
+}
+function toggleLock() {
+if (state.phase === 3) { toast(t('控制輪已被砸毀，水位鎖死低檔', 'Wheel smashed — water locked low')); return;}
+const near = controlWheels.some((w) =>!w.broken && w.group.position.distanceTo(player.pos) < 5.5);
+if (!near) { toast(t('靠近四角控制輪才能鎖定水位（守輪分工）', 'Stand at a corner control wheel to lock the water')); return;}
+state.locked =!state.locked;
+toast(state.locked? t(`守輪隊鎖定水位：${state.water}`, `Wheel team locks water: ${state.water}`): t('解除水位鎖定', 'Water lock released'));
+audio.bell(); hud();
+}
+function pickMove() {
+const pool = BOSS.moves.filter((m) =>!m.phase || state.phase >= m.phase);
+return pool[Math.floor(Math.random() * pool.length)];
+}
+function resolveMove(move) {
+const d = boss.position.distanceTo(player.pos);
+const [lo, hi] = move.pctNonTank;
+const pct = lo + Math.random() * (hi - lo);
+if (move.kind === 'fan' && d < 8) damagePlayer(pct, t(move.zh, move.en));
+else if (move.kind === 'line') {
+const toPlayer = player.pos.clone().sub(boss.position).setY(0).normalize();
+const facing = new THREE.Vector3(Math.sin(boss.rotation.y), 0, Math.cos(boss.rotation.y));
+if (d < 13 && toPlayer.dot(facing) > 0.86) damagePlayer(pct, t(move.zh, move.en));
+else { state.stuck = move.stuckS || 2; toast(t('絞盤重劈劈空，巨劍卡入池底 2 秒——Switch 輸出窗口！', 'Chop whiffs, blade stuck 2s — Switch window!'));}
+} else if (move.kind === 'ring') {
+if (player.y < 0.55 && d > 4) damagePlayer(pct, t(move.zh, move.en));
+else toast(t('跳過水輪衝擊波！', 'Jumped the shockwave!'));
+audio.splash();
+} else if (move.kind === 'rush') {
+const toPlayer = player.pos.clone().sub(boss.position).setY(0).normalize();
+const facing = new THREE.Vector3(Math.sin(boss.rotation.y), 0, Math.cos(boss.rotation.y));
+if (toPlayer.dot(facing) > 0.9) damagePlayer(0.72, t('開閘突進（減傷後）', 'Sluice Rush (mitigated)'));
+else { state.stuck = 2; toast(t('躲開突進——煞停硬直 2 秒，集火膝部/齒輪！', 'Dodged the rush — 2s stagger, focus knee/gear!'));}
+boss.position.addScaledVector(facing, 13);
+const r = Math.hypot(boss.position.x, boss.position.z);
+if (r > 15) boss.position.multiplyScalar(15 / r);
+audio.splash();
+}
+}
+let last = performance.now(), walkPhase = 0;
+function frame(now) {
+requestAnimationFrame(frame);
+const dt = Math.min(0.05, (now - last) / 1000); last = now;
+if (document.hidden) return;
+state.elapsed += dt;
+// player movement; high water slows movement in the pool
+let mx = (keys.KeyD? 1: 0) - (keys.KeyA? 1: 0);
+let mz = (keys.KeyS? 1: 0) - (keys.KeyW? 1: 0);
+const mag = Math.hypot(mx, mz);
+const inPool = Math.hypot(player.pos.x, player.pos.z) < 8;
+let speed = (keys.ShiftLeft || keys.ShiftRight)? 15: 8;
+if (inPool && state.water === 'high') speed *= 0.55;
+if (mag > 0.01 &&!state.over) {
+mx /= Math.max(1, mag); mz /= Math.max(1, mag);
+const sin = Math.sin(camYaw), cos = Math.cos(camYaw);
+const vx = (mx * cos - mz * sin) * speed, vz = (-mx * sin - mz * cos) * speed;
+player.pos.x += vx * dt; player.pos.z += vz * dt;
+const r = Math.hypot(player.pos.x, player.pos.z);
+if (r > 18.6) { player.pos.x *= 18.6 / r; player.pos.z *= 18.6 / r;}
+player.yaw = Math.atan2(vx, vz);
+walkPhase += dt * speed * 1.35;
+}
+if (player.vy!== 0 || player.y > 0) {
+player.y += player.vy * dt; player.vy -= 16 * dt;
+if (player.y <= 0) { player.y = 0; player.vy = 0;}
+}
+player.group.position.set(player.pos.x, player.y, player.pos.z);
+player.group.rotation.y = player.yaw;
+if (player.attackAnim > 0) player.attackAnim = Math.max(0, player.attackAnim - dt);
+player.rig?.updatePose?.({ speed: mag > 0.01? Math.min(1, speed / 15): 0, walkPhase, time: state.elapsed,
+combatReady: true, attackType: player.attackAnim > 0? 'skill': 'none',
+attackProg: player.attackAnim > 0? 1 - player.attackAnim / 0.45: 0, wading: inPool? 0.5: 0});
+// ally orbits boss, Switch partner
+ally.phase += dt * 0.55;
+ally.pos.set(boss.position.x + Math.sin(ally.phase) * 6.5, 0, boss.position.z + Math.cos(ally.phase) * 6.5);
+ally.group.position.copy(ally.pos);
+ally.group.rotation.y = Math.atan2(boss.position.x - ally.pos.x, boss.position.z - ally.pos.z);
+ally.rig?.updatePose?.({ speed: 0.55, walkPhase: state.elapsed * 7, time: state.elapsed, combatReady: true, attackType: 'none', attackProg: 0, wading: 0});
+if (state.switchCd > 0) state.switchCd -= dt;
+// water level cycle: 90s P1 / 60s P2 demo-accelerated, 5s bell warning
+if (state.started &&!state.over &&!state.locked && state.phase < 3) {
+state.waterTimer -= dt;
+if (state.waterTimer <= BOSS.waterWarnS && state.warnT === 0) {
+state.warnT = 1; audio.bell();
+toast(t('閘門鈴聲——5 秒後水位切換，讀水！', 'Gate bell — water shifts in 5s, read it!'));
+}
+if (state.waterTimer <= 0) {
+const order = ['high', 'mid', 'low'];
+state.water = state.phase === 2
+? order[Math.floor(Math.random() * 3)]
+: order[(order.indexOf(state.water) + 1) % 3];
+state.waterTimer = (state.phase === 1? 90: 60) / 3; // demo acceleration
+state.warnT = 0;
+audio.splash(); hud();
+if (state.water === 'low' && state.phase < 3 && eels.length < 3) { spawnEel(); spawnEel(); toast(t('低水位：水道伏鰻被沖入場地！', 'Low water: eels wash in!'));}
+}
+}
+poolWater.position.y += (((state.water === 'high'? 0.95: state.water === 'mid'? 0.5: 0.16)) - poolWater.position.y) * dt * 1.6;
+for (const w of controlWheels) if (!w.broken) w.wheel.rotation.z -= dt * (state.water === 'high'? 1.5: state.water === 'mid'? 0.9: 0.35);
+// boss AI
+const bossSpeed = state.water === 'high'? 3.6: state.water === 'mid'? 2.7: 1.7;
+boss.userData.backWheel.rotation.z -= dt * (state.water === 'high'? 3.2: state.water === 'mid'? 1.9: 0.7);
+if (state.started &&!state.over) {
+const toPlayer = player.pos.clone().sub(boss.position).setY(0);
+const dist = toPlayer.length();
+boss.rotation.y = Math.atan2(toPlayer.x, toPlayer.z);
+if (state.stuck > 0) {
+state.stuck -= dt;
+boss.userData.swordArm.rotation.x = -0.4;
+} else if (state.move) {
+state.moveT -= dt;
+const prog = 1 - state.moveT / state.move.telegraphS;
+boss.userData.swordArm.rotation.x = -2.4 * prog;
+boss.userData.shield.position.x = -1.35 - prog * 0.5;
+if (state.moveT <= 0) {
+resolveMove(state.move);
+state.move = null;
+state.cooldown = state.phase === 3? 2.2: 3.4;
+$('telegraph').style.display = 'none';
+boss.userData.swordArm.rotation.x = 0.9;
+setTimeout(() => { boss.userData.swordArm.rotation.x = 0; boss.userData.shield.position.x = -1.35;}, 260);
+if (state.phase === 3 && state.stuck <= 0) state.stuck = 0; // frenzy stagger handled via stuck on whiff
+}
+} else {
+if (dist > 6.2) boss.position.addScaledVector(toPlayer.normalize(), dt * bossSpeed);
+state.cooldown -= dt;
+if (state.cooldown <= 0 && dist < 17) {
+state.move = pickMove();
+// telegraph floor 0.8s guardrail, phase 3 shortens to the floor
+state.move = {...state.move, telegraphS: Math.max(BOSS.telegraphFloorS, state.phase === 3? BOSS.telegraphFloorS: state.move.telegraphS)};
+state.moveT = state.move.telegraphS;
+const tg = $('telegraph');
+tg.style.display = 'block';
+tg.textContent = `⚠ ${t(state.move.zh, state.move.en)}（${state.move.telegraphS.toFixed(1)}s）`;
+audio.bell();
+}
+}
+}
+// eels harass backline
+for (const eel of eels) {
+const d = eel.mesh.position.distanceTo(player.pos);
+if (d > 2.6) {
+const dir = player.pos.clone().sub(eel.mesh.position).setY(0).normalize();
+eel.mesh.position.addScaledVector(dir, dt * 4.2);
+eel.mesh.rotation.y = Math.atan2(dir.x, dir.z) - Math.PI / 2;
+} else {
+eel.atkT -= dt;
+if (eel.atkT <= 0) { eel.atkT = 1.8; damagePlayer(0.05, t('水道伏鰻', 'Waterway Eel'));}
+}
+}
+const dist = 15;
+camera.position.lerp(new THREE.Vector3(
+player.pos.x - Math.sin(camYaw) * Math.cos(camPitch) * dist,
+2.4 + Math.sin(camPitch) * dist,
+player.pos.z - Math.cos(camYaw) * Math.cos(camPitch) * dist), 0.14);
+camera.lookAt((player.pos.x + boss.position.x) / 2, 2.2, (player.pos.z + boss.position.z) / 2);
+if (pipeline) pipeline.render(scene); else renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+hud();
+window.__f048boss = { state, save, damageBoss};
+launchLinkStartLogin({
+floorNumber: 48,
+floorTitle: LANG === 'en'? 'Galat, the Sluice Knight': '水閘騎士・加拉特',
+floorSubtitle: 'FLOOR 048 // BOSS — SLUICE KNIGHT [ORIGINAL]',
+allowCustomId: false,
+onComplete: ({ playerId}) => {
+save.player.handle = playerId; persistSave(save); hud();
+audio.ensure(); state.started = true;
+toast(t('先聽見水聲與齒輪聲，才看見牠——水輪先轉，騎士才站起。', 'Water and gears first, then the knight rises. [original]'));
+},
+}).catch(() => { state.started = true;});
+</script>
+</body>
+</html>

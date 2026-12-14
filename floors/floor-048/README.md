@@ -15,6 +15,8 @@ human_curator: "@roblox01011"
 
 # 第 48 層：琳達斯——水車與工匠之街（Floor 48: Lindarth）
 
+> **🌐 Languages / Playable Demo**：繁體中文（本頁） · **[English Edition (`README.en.md`)](./README.en.md)** · **[3D 可玩世界線上試玩 ↗](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-048/)** · **[Play in English ↗](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-048/?lang=en)** · **[Boss 廳：水閘騎士・加拉特【本計畫原創】↗](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-048/boss.html)**
+
 > 踏出轉移門，先聽見的不是人聲，是水聲——運河在石橋下緩緩流動，沿岸一座座水車以各自的節奏吱呀轉動，錘聲、織機聲、磨石聲被水聲托著，一層一層疊上來。腳下是被歲月磨圓的石板路，鼻尖是河水、木炭與剛出爐麵包混在一起的味道。這裡不像前線，倒像一座真的有人在過日子的城鎮——而這正是琳達斯最珍貴、也最脆弱的地方。
 
 ## 0. 考據分層（Canon / Game / Original）

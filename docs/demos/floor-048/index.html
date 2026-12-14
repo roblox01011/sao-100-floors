@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 48 層：琳達斯水車與工匠之街（Lindarth）3D 可玩世界 | SAO 100 Floors</title>
+<meta name="description" content="SAO 100 Floors 第 48 層琳達斯（Lindarth）可玩 Demo：運河水車、工匠街、水量排程、莉茲貝特/Ashley/Hanna/托馬斯/米拉 5 位 NPC、5 條任務、怪物即時戰鬥，直通水閘騎士・加拉特 Boss 廳。水量排程與 Boss 為本計畫原創。" />
+<link rel="canonical" href="https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-048/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="第 48 層：琳達斯水車與工匠之街（Lindarth）— 3D 可玩世界" />
+<meta property="og:description" content="運河水車與工匠街、水量排程、5 NPC、5 任務、Boss 水閘騎士・加拉特。" />
+<meta property="og:image" content="https://waterdolphinkiller.github.io/sao-100-floors/og-image.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+<script type="importmap">
+{ "imports": {
+"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<style>
+:root{--glass:rgba(10,22,30,.86);--ivory:#f3efe6;--muted:#a9bcc9;--bronze:#d6a85a;--water:#4cc9f0;--crimson:#f43f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0b1620;color:var(--ivory);font-family:'Noto Serif TC',serif;user-select:none}
+#world-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#sao-vfx-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:95;pointer-events:none}
+.panel{position:fixed;background:var(--glass);border:1px solid rgba(214,168,90,.45);border-radius:12px;padding:12px 14px;backdrop-filter:blur(8px);z-index:20}
+#hud{top:14px;left:14px;min-width:250px}
+#hud-name{font-weight:700;font-size:17px}
+.hpbar{height:14px;background:rgba(255,255,255,.14);border-radius:7px;overflow:hidden;margin:6px 0 2px}
+#hud-hp{height:100%;background:linear-gradient(90deg,#34e0a1,#8be04e);transition:width.25s}
+#hud-hp-text{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+.hud-row{display:flex;gap:14px;font-size:13px;margin-top:5px;color:var(--ivory)}
+#hud-period{color:var(--water);font-size:12.5px;margin-top:6px}
+#quests{top:14px;right:14px;width:300px;max-height:52vh;overflow:auto}
+#quests h3{font-size:15px;color:var(--bronze);margin-bottom:8px}
+.quest{padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:13px}
+.quest b{display:block}.quest span{color:var(--muted);font-size:12.5px}
+.quest.complete{opacity:.55}
+#log{left:14px;bottom:86px;width:330px;font-size:12.5px;color:var(--muted);background:none;border:none;backdrop-filter:none}
+#log div{margin-top:3px;text-shadow:0 1px 4px #000}
+#controls{left:50%;transform:translateX(-50%);bottom:14px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+#controls b{color:var(--ivory)}
+#interact-prompt{left:50%;transform:translateX(-50%);bottom:64px;display:none;color:#ffe9b8;font-size:15px;padding:8px 18px}
+#toast{left:50%;transform:translateX(-50%);top:76px;display:none;max-width:82vw;text-align:center;color:#ffe9b8}
+#toast.show{display:block}
+#dialogue{left:50%;transform:translateX(-50%);bottom:110px;width:min(620px,92vw);display:none;z-index:30}
+#dlg-name{font-weight:700;color:var(--bronze);font-size:16px}
+#dlg-persona{font-size:11.5px;color:var(--muted);margin:4px 0}
+#dlg-text{font-size:15.5px;line-height:1.65;margin:8px 0}
+#dlg-actions{display:flex;flex-wrap:wrap;gap:8px}
+button{background:rgba(214,168,90,.16);color:var(--ivory);border:1px solid rgba(214,168,90,.6);border-radius:8px;padding:7px 13px;font-family:inherit;font-size:13.5px;cursor:pointer}
+button:hover{background:rgba(214,168,90,.34)}
+#shop{left:50%;transform:translateX(-50%);bottom:110px;width:min(520px,92vw);display:none;z-index:31}
+.shop-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:14px}
+.note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+#toolbar{right:14px;bottom:14px;display:flex;gap:8px;align-items:center;font-size:12.5px}
+select{background:#12242f;color:var(--ivory);border:1px solid rgba(214,168,90,.6);border-radius:8px;padding:6px}
+#title-card{top:14px;left:50%;transform:translateX(-50%);text-align:center;padding:8px 22px}
+#title-card h1{font-family:'Cormorant Garamond','Noto Serif TC',serif;font-size:21px;letter-spacing:.06em}
+#title-card p{font-size:11.5px;color:var(--muted)}
+#joy{display:none;position:fixed;left:18px;bottom:96px;width:116px;height:116px;border-radius:50%;background:rgba(10,22,30,.45);border:1.5px solid rgba(214,168,90,.55);z-index:25;touch-action:none}
+#joy-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgba(214,168,90,.5)}
+#btn-attack{display:none;position:fixed;right:22px;bottom:110px;width:74px;height:74px;border-radius:50%;z-index:25;font-size:15px}
+#btn-interact{display:none;position:fixed;right:110px;bottom:96px;width:60px;height:60px;border-radius:50%;z-index:25}
+@media (pointer:coarse){#joy,#btn-attack,#btn-interact{display:block}#controls{display:none}#quests{width:230px}#log{display:none}}
+@media (max-width:760px){#title-card{display:none}#quests{display:none}}
+</style>
+</head>
+<body>
+<canvas id="world-canvas"></canvas>
+
+<div class="panel" id="title-card">
+<h1 id="tc-title">第 48 層 · 琳達斯水車與工匠之街</h1>
+<p id="tc-sub">LINDARTH · FLOOR 048 · Lv62–66 · 水量排程／水閘騎士</p>
+</div>
+
+<div class="panel" id="hud">
+<div id="hud-name">—</div>
+<div class="hpbar"><div id="hud-hp"></div></div>
+<div id="hud-hp-text">—</div>
+<div class="hud-row"><span id="hud-col">—</span><span id="hud-crystal">◆ 0</span><span id="hud-flags"></span></div>
+<div id="hud-period"></div>
+</div>
+
+<div class="panel" id="quests"><h3 id="quest-title">任務（5）</h3><div id="quest-list"></div></div>
+<div class="panel" id="log"></div>
+<div class="panel" id="interact-prompt"></div>
+<div class="panel" id="toast"></div>
+
+<div class="panel" id="dialogue">
+<div id="dlg-name"></div><div id="dlg-persona"></div><div id="dlg-text"></div>
+<div id="dlg-actions"></div>
+</div>
+<div class="panel" id="shop"></div>
+
+<div class="panel" id="controls">
+<b>WASD</b> 移動 · <b>拖曳</b> 視角 · <b>Shift</b> 疾跑 · <b>E</b> 互動 · <b>1–4</b> 劍技 · <b>Q</b> Switch · <b>H</b> 回復結晶 · <b>V</b> 俯瞰
+</div>
+<div class="panel" id="toolbar">
+<span id="fps">— FPS</span>
+<select id="quality" aria-label="quality">
+<option value="cinema">電影（4×AO/Bloom）</option>
+<option value="balanced" selected>平衡 60fps</option>
+<option value="eco">極速省電</option>
+</select>
+<button id="btn-audio">♪ 聲景</button>
+<button id="btn-reset">重置存檔</button>
+</div>
+<div id="joy"><div id="joy-knob"></div></div>
+<button id="btn-attack">劍技</button>
+<button id="btn-interact">互動</button>
+
+<script type="module">
+import { launchLinkStartLogin} from '../../shared/link-start-login.js';
+import { initSaoVfx} from '../../sao-vfx.js';
+import { Game} from './game.js';
+import { LANG} from './world-data.js';
+
+let vfx = null;
+try { vfx = initSaoVfx();} catch {}
+if (LANG === 'en') {
+document.documentElement.lang = 'en';
+document.getElementById('tc-title').textContent = 'Floor 48 · Lindarth, Town of Waterwheels and Artisans';
+document.getElementById('quest-title').textContent = 'Quests (5)';
+document.getElementById('controls').innerHTML = '<b>WASD</b> move · <b>drag</b> camera · <b>Shift</b> sprint · <b>E</b> interact · <b>1–4</b> sword skills · <b>Q</b> Switch · <b>H</b> crystal · <b>V</b> overview';
+}
+const game = new Game(vfx);
+launchLinkStartLogin({
+floorNumber: 48,
+floorTitle: LANG === 'en'? 'Floor 48 · Lindarth': '第 48 層 · 琳達斯（Lindarth）',
+floorSubtitle: 'FLOOR 048 // LINDARTH — WATERWHEELS & ARTISANS',
+allowCustomId: true,
+onComplete: ({ playerId}) => {
+game.save.player.handle = playerId;
+game._persist(); game._hud(); game.audio.ensure();
+game.toast(LANG === 'en'
+? 'The canal carries hammerbeats — read the water chart first. (Schedule & boss are original to this project)'
+: '踏出轉移門，先聽見水聲——先看水位表，再談訂單。（水量排程與 Boss 為本計畫原創）');
+},
+}).catch(() => {});
+</script>
+</body>
+</html>
