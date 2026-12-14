@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Floor 61 湖心城堡賽爾姆堡與昆蟲之湖 — 可探索世界</title>
+<style>body{margin:0;overflow:hidden;background:#cfe0e2;font-family:system-ui;touch-action:none}
+#hud{position:fixed;top:10px;left:10px;right:10px;background:rgba(8,28,34,.74);color:#eafff8;padding:8px 12px;border-radius:10px;font-size:14px;z-index:3;pointer-events:none}
+#dialog{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:88vw;background:rgba(8,28,34,.85);color:#fff;padding:12px 18px;border-radius:14px;z-index:3;text-align:center}
+#credit{position:fixed;right:10px;bottom:10px;color:#234;font-size:12px;z-index:3}
+#stick{position:fixed;left:22px;bottom:84px;width:104px;height:104px;border:2px solid rgba(255,255,255,.55);
+border-radius:50%;background:rgba(8,28,34,.28);z-index:4;display:none}
+#knob{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.72)}
+.tbtn{position:fixed;right:22px;width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,255,255,.55);
+background:rgba(8,28,34,.45);color:#fff;font-size:15px;z-index:4;display:none}
+#btnE{bottom:158px}#btnAtk{bottom:88px}
+@media(pointer:coarse){#stick,.tbtn{display:block}}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<div id="hud">LINK START…</div>
+<div id="dialog">賽爾姆堡轉移門廣場（safe_zone spawn）— 找碼頭瑪拉·湖繩接《渡湖的規矩》（E 對話）。氣味與燈光紀律：野外烹飪/強光招引昆蟲。</div>
+<div id="credit">AI-assisted demo · @roblox01011 · PBR/模型引用 floor-001 CC0 · Bull Slug 正典已知，其餘原創標註</div>
+<div id="stick"><div id="knob"></div></div>
+<button class="tbtn" id="btnE">E</button><button class="tbtn" id="btnAtk">劍技</button>
+<script type="module" src="./game.js"></script>
+</body></html>

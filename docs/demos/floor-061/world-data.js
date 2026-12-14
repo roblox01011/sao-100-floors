@@ -1,0 +1,70 @@
+// Floor 61 world data — values follow floors/floor-061 documents; no new canon.
+// Canon anchors: giant lake / Insect Land / Selmburg castle-city / Bull Slug.
+// Everything else (NPCs, quests, boss, discipline) is per floor docs.
+export const FLOOR61 = {
+floor: 61,
+nameZh: '湖心城堡賽爾姆堡與昆蟲之湖',
+nameEn: 'Selmburg, the Castle-City on the Insect Lake',
+level: [78, 83], diameterKm: 4.0, steelVisibility: 0.65,
+lighting: { noonKelvin: 5700, sunsetKelvin: 2800, fogColor: 0xcfe0e2},
+discipline: { zh: '氣味與燈光紀律：野外烹飪/強光招引昆蟲，回城或湖風灶才安心吃飯',
+en: 'Scent & light discipline [original]: cooking/bright light draws insects; eat safely in town'},
+zones: [
+{ id: 'plaza', zh: '賽爾姆堡轉移門廣場', en: 'Selmburg Teleport Gate Plaza', pos: [0, 0], tag: 'safe_zone', spawn: true},
+{ id: 'selmburg', zh: '賽爾姆堡（粉白花崗岩城堡城市・中央尖塔）', en: 'Selmburg Castle-City', pos: [0, 6], tag: 'town'},
+{ id: 'pier', zh: '渡船碼頭', en: 'Ferry Pier', pos: [34, 12], tag: 'safe_zone'},
+{ id: 'stove', zh: '共用廚房「湖風灶」', en: 'Lake-Wind Stove Kitchen', pos: [-14, 14], tag: 'safe_zone'},
+{ id: 'net', zh: '晾網島', en: 'Net-Drying Islet [original]', pos: [78, -48], tag: 'field'},
+{ id: 'still', zh: '靜燈島', en: 'Still-Lamp Islet [original]', pos: [-72, -78], tag: 'field'},
+{ id: 'lake', zh: '昆蟲之湖 Insect Land（巨湖）', en: 'Insect Lake', pos: [0, -70], tag: 'field'},
+{ id: 'labyrinth', zh: '迷宮島（鋼肋山體・Boss 廳入口）', en: 'Labyrinth Island', pos: [108, -96], tag: 'labyrinth'},
+],
+npcs: [ // all four, per floors/floor-061/npcs/
+{ id: 'mara', zh: '瑪拉·湖繩', en: 'Mara Lakeline', role: '渡船船長', roleEn: 'Ferry captain',
+pos: [32, 10], color: 0x2e6f8e, lines: ['開航前三聲鈴，停航只敲一聲長音——聽鈴，別看天。',
+'船上不點明火、不開便當。氣味與燈光，是昆蟲的路標。'],
+linesEn: ['Three bells to sail, one long bell to stay. Listen, don’t guess.',
+'No open flame, no lunchboxes aboard. Scent and light are insect signposts.']},
+{ id: 'tobin', zh: '托賓·白牆', en: 'Tobin Whitewall', role: '住宅仲介／湖風灶', roleEn: 'Housing agent / Lake-Wind Stove',
+pos: [-12, 12], color: 0xc9a227, lines: ['賽爾姆堡的房子貴得像傳說，空屋名冊卻薄得像菜單。',
+'想吃熱的就來湖風灶。野外那鍋燉肉，香味先餵飽的是蟲。'],
+linesEn: ['Selmburg houses cost a legend; the vacancy list is one page thin.',
+'Eat hot at the Lake-Wind Stove. A field stew feeds the insects first.']},
+{ id: 'ivy', zh: '伊薇·翅紋', en: 'Ivy Wingmark', role: '昆蟲生態研究', roleEn: 'Insect ecologist',
+pos: [76, -44], color: 0x4a7c59, lines: ['Bull Slug 的黏液痕會留下氣味標記，掠翅蟲就循著來。',
+'別人叫這裡昆蟲之地，我叫它圖鑑。振翅音高陡升，就是俯衝前搖。'],
+linesEn: ['Bull Slug mucus leaves a scent mark; skimmers follow it in.',
+'Others call it Insect Land. I call it a field guide. Rising wing-pitch means a dive.']},
+{ id: 'glen', zh: '葛倫·濕靴', en: 'Glen Wetboot', role: '迷宮測繪師（與17層葛倫不同人）', roleEn: 'Labyrinth surveyor (not F17 Glen)',
+pos: [97, -85], color: 0x7f5539, lines: ['乾的路線人人走，濕的路線才是退路。虛線就是虛線，我不描實。',
+'雲帆商隊要經本層轉運到 F067 前線中繼城——節點就在這張濕地圖上。'],
+linesEn: ['Dry routes are for everyone; wet routes are the way back. A dashed line stays dashed.',
+'The Cloud-Sail caravan routes through here to the F067 relay city — this wet map is the node.']},
+],
+monsters: [ // Bull Slug = canon-known name; stats/ecology & others
+{ zh: '牛蛞蝓 Bull Slug（正典已知・生態原創）', en: 'Bull Slug (canon-known)', lv: 79, pos: [70, -58], color: 0x8a7f4d, kind: 'slug'},
+{ zh: '牛蛞蝓 Bull Slug（正典已知・生態原創）', en: 'Bull Slug (canon-known)', lv: 80, pos: [-66, -72], color: 0x8a7f4d, kind: 'slug'},
+{ zh: '湖面掠翅蟲群', en: 'Lakeglide Skimmer swarm [original]', lv: 78, pos: [48, -30], color: 0x3d8b8b, kind: 'swarm'},
+{ zh: '湖面掠翅蟲群', en: 'Lakeglide Skimmer swarm [original]', lv: 78, pos: [-40, -52], color: 0x3d8b8b, kind: 'swarm'},
+{ zh: '尖塔夜蛾', en: 'Spire Moth [original]', lv: 80, pos: [10, -34], color: 0xb8a888, kind: 'moth'},
+{ zh: '甲殼湖蟹', en: 'Granite Lake Crab [original elite]', lv: 81, pos: [116, -104], color: 0xa2675a, kind: 'crab', elite: true},
+],
+questChain: [ // order per task; flags per floors/floor-061/quests/
+{ id: 'ferry', zh: '《渡湖的規矩》', en: 'The Ferry Rules', npc: 'mara', flag: 'flag_f061_ferry_route_learned', col: 800},
+{ id: 'rent', zh: '《白花崗岩的房租》', en: 'White Granite Rent', npc: 'tobin', flag: 'flag_f061_housing_registry_helped', col: 1200},
+{ id: 'patrol', zh: '《昆蟲之地的夜巡》', en: 'Night Patrol in Insect Land', npc: 'ivy', flag: 'flag_f061_waterway_cleared', col: 2000},
+{ id: 'wetmap', zh: '《迷宮島的濕地圖》', en: 'The Wet Map of Labyrinth Island', npc: 'glen', flag: 'flag_f061_labyrinth_mapped', col: 6500},
+],
+crossFloor: {
+fromF060: 'flag_f061_arrived_from_f060', // arrival interface from Floor 60
+cloudsailF067: 'flag_f061_cloudsail_f067_node', // 雲帆商隊 F067 轉運節點
+toF062: 'flag_f061_lake_route_to_f062', // lake route onward to Floor 62
+bossDefeated: 'flag_f061_ripplewing_defeated',
+},
+skill: { id: 'skill-f061-ripple-thrust', zh: '漣漪突刺', en: 'Ripple Thrust', weapon: '單手細劍 rapier',
+hits: 3, preMs: 220, hitsMs: [260, 440, 620], postMs: 620, mult: [1.0, 1.05, 1.15], trail: '#7FD4C8'},
+boss: { zh: '漣漪蜻王', en: 'The Ripplewing (Ripplewing, the Lake Strider)', hpBars: 7,
+phases: [[100, 60, '掠水試探'], [60, 25, '黏液水面'], [25, 0, '斷翅狂掠']],
+telegraphs: { dive: 1.2, lowSkim: 1.3, tailStinger: 1.5}, telegraphMinS: 0.8,
+antiCrystal: false, la: '湖光 Lakelight（單手細劍）', skill: 'skill-f061-ripple-thrust'},
+};

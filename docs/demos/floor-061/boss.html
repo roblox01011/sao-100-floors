@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Floor 61 Boss — 漣漪蜻王 The Ripplewing</title>
+<style>body{margin:0;overflow:hidden;background:#16262b;font-family:system-ui;color:#eafff8;touch-action:none}
+#hud{position:fixed;top:12px;left:50%;transform:translateX(-50%);text-align:center;z-index:3;width:min(680px,92vw)}
+.bar{height:13px;background:#26343a;border:1px solid #7fd4c8;margin:3px auto;border-radius:7px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#2e8b8b,#7fd4c8);transition:width.25s}
+#warn{color:#ffd166;font-weight:700;min-height:1.3em;text-shadow:0 1px 4px #000}
+#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);max-width:90vw;text-align:center;
+background:rgba(0,0,0,.68);padding:12px 18px;border-radius:14px;z-index:3}
+#back{position:fixed;top:12px;left:12px;z-index:4;color:#cfeeea}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<a id="back" href="./index.html">← Selmburg</a>
+<div id="hud"><div id="title">漣漪蜻王 The Ripplewing（7 血條）</div>
+<div id="bars"></div><div id="phase">Phase 1 掠水試探（100–60%）</div><div id="warn"></div><div id="fps"></div></div>
+<div id="msg">WASD 走位 · Space《漣漪突刺》3 連擊 · Q Switch 隊友掩護 · 前搖 ≥0.8s：俯衝1.2／低掠1.3／尾刺1.5s，讀漣漪閃避 · anti_crystal: false（轉移結晶可用）· LA：湖光 Lakelight</div>
+<script type="module">
+import * as THREE from 'three';
+import { FLOOR61} from './world-data.js';
+const en = new URLSearchParams(location.search).get('lang') === 'en';
+const say = (zh, enText) => { document.getElementById('msg').textContent = en? enText: zh;};
+if (en) { document.getElementById('title').textContent =
+'The Ripplewing, the Lake Strider (7 HP bars) [original boss]';
+say('', 'WASD move · Space Ripple Thrust (3 hits) · Q Switch · Telegraphs ≥0.8s: dive 1.2 / low skim 1.3 / tail 1.5s · anti_crystal: false · LA: Lakelight');}
+let pipeline = null;
+import('../floor-001/aincrad-lighting.js')
+.then(m => { pipeline = m.createAincradCinemaPipeline?.(renderer, camera) || null;})
+.catch(() => console.info('[floor-061 boss] aincrad-lighting fallback'));
+import('../../shared/link-start-login.js')
+.then(m => m.launchLinkStartLogin?.({ floorNumber: 61,
+floorTitle: en? 'The Ripplewing': '漣漪蜻王', floorSubtitle: 'FLOOR 061 // BOSS ROOM'}))
+.catch(() => console.info('[floor-061 boss] link-start-login unavailable'));
+import('../../sao-vfx.js').then(m => m.initSaoVfx?.())
+.catch(() => console.info('[floor-061 boss] sao-vfx unavailable'));
+
+const renderer = new THREE.WebGLRenderer({ antialias: true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1d333a);
+scene.fog = new THREE.Fog(0x1d333a, 55, 190);
+const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 400);
+camera.position.set(0, 20, 46); camera.lookAt(0, 4, 0);
+const sun = new THREE.DirectionalLight(0xd8f2ee, 2.2);
+sun.position.set(28, 55, 18); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+scene.add(sun, new THREE.HemisphereLight(0xbfe3dd, 0x33413a, 0.8));
+const mat = (c, rough = 0.85, metal = 0) =>
+new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal});
+// half-flooded circular cavern: central pool + dry stone ring + 8 granite pillars + steel ribs
+const pool = new THREE.Mesh(new THREE.CircleGeometry(17, 44),
+new THREE.MeshStandardMaterial({ color: 0x2e7d8c, roughness: 0.08, transparent: true, opacity: 0.92}));
+pool.rotation.x = -Math.PI / 2; pool.position.y = 0.06; pool.receiveShadow = true; scene.add(pool);
+const ring = new THREE.Mesh(new THREE.RingGeometry(17, 27, 44), mat(0xd9cfc4, 0.8));
+ring.rotation.x = -Math.PI / 2; ring.receiveShadow = true; scene.add(ring);
+const ripples = [];
+for (let i = 0; i < 5; i++) { const r = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 36),
+new THREE.MeshBasicMaterial({ color: 0x9fe8dc, transparent: true, opacity: 0.5, side: THREE.DoubleSide}));
+r.rotation.x = -Math.PI / 2; r.position.y = 0.14; r.userData.phase = i / 5; scene.add(r); ripples.push(r);}
+for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2;
+const p = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.4, 15, 10), mat(0xe9dcd2, 0.85));
+p.position.set(Math.cos(a) * 23, 7.5, Math.sin(a) * 23); p.castShadow = p.receiveShadow = true; scene.add(p);}
+for (let i = 0; i < 5; i++) { const rib = new THREE.Mesh(new THREE.BoxGeometry(1, 22, 1), mat(0x565e66, 0.35, 1));
+const a = i / 5 * Math.PI * 2; rib.position.set(Math.cos(a) * 26, 11, Math.sin(a) * 26);
+rib.rotation.z = Math.cos(a) * 0.45; rib.rotation.x = -Math.sin(a) * 0.45; scene.add(rib);}
+
+// The Ripplewing: segmented dragonfly, 4 membrane wings, compound eyes, tail stinger
+const boss = new THREE.Group(), wings = [];
+const thorax = new THREE.Mesh(new THREE.SphereGeometry(2.5, 18, 14), mat(0x1f5f63, 0.4));
+thorax.scale.set(1, 0.9, 1.5); thorax.castShadow = true; boss.add(thorax);
+const head = new THREE.Mesh(new THREE.SphereGeometry(1.7, 16, 12), mat(0x275f5a, 0.45));
+head.position.set(0, 0.5, 3.6); head.castShadow = true; boss.add(head);
+for (const s of [-1, 1]) { const eye = new THREE.Mesh(new THREE.SphereGeometry(0.95, 14, 10),
+new THREE.MeshStandardMaterial({ color: 0x7fd4c8, emissive: 0x1d6b63, roughness: 0.2}));
+eye.position.set(s * 1.05, 0.95, 4.5); boss.add(eye);}
+for (let i = 0; i < 6; i++) { const seg = new THREE.Mesh(
+new THREE.CylinderGeometry(0.85 - i * 0.1, 0.75 - i * 0.1, 1.9, 10), mat(i % 2? 0x2e7d7a: 0x1f5f63, 0.45));
+seg.rotation.x = Math.PI / 2; seg.position.set(0, -i * 0.14, -3.2 - i * 1.75); seg.castShadow = true; boss.add(seg);}
+const stinger = new THREE.Mesh(new THREE.ConeGeometry(0.4, 2.6, 8), mat(0xd9cfc4, 0.4));
+stinger.rotation.x = -Math.PI / 2; stinger.position.set(0, -0.9, -14.6); boss.add(stinger);
+for (const [sx, zz, len] of [[-1, 1.6, 11], [1, 1.6, 11], [-1, -0.6, 9], [1, -0.6, 9]]) {
+const wing = new THREE.Mesh(new THREE.CircleGeometry(len / 2, 20),
+new THREE.MeshStandardMaterial({ color: 0xcfeeea, transparent: true, opacity: 0.42,
+side: THREE.DoubleSide, roughness: 0.15, emissive: 0x1d4b4b}));
+wing.scale.set(1, 0.32, 1); wing.position.set(sx * len / 2, 1.7, zz);
+wing.rotation.x = -Math.PI / 2; wing.userData.side = sx; boss.add(wing); wings.push(wing);}
+for (let i = 0; i < 6; i++) { const leg = new THREE.Mesh(
+new THREE.CylinderGeometry(0.11, 0.11, 5.4, 5), mat(0x274b4b, 0.5));
+leg.position.set((i % 2? 1: -1) * 2.4, -2.6, 2 - Math.floor(i / 2) * 2);
+leg.rotation.z = (i % 2? -1: 1) * 0.55; boss.add(leg);}
+boss.position.set(0, 6.5, -4); scene.add(boss);
+function figure(x, z, color) { const g = new THREE.Group();
+const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.45, 1.1, 4, 10), mat(color, 0.7));
+b.position.y = 1.1; b.castShadow = true; g.add(b);
+const h = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 10), mat(0xe8c39e, 0.6));
+h.position.y = 2.15; g.add(h); g.position.set(x, 0, z); scene.add(g); return g;}
+const player = figure(0, 21, 0x2b3a55), ally = figure(-6, 22, 0x8e3a5a);
+let playerRig = null;
+import('../floor-001/glb-rig-loader.js').then(async m => {
+try { const loaded = await m.loadSmartGlb('ally_rapier_fencer.glb', { targetHeight: 1.8, role: 'ally'});
+const obj = loaded && (loaded.group || loaded.scene);
+if (obj && obj.isObject3D) { player.add(obj); player.children[0].visible = false;
+player.children[1].visible = false; playerRig = loaded;}
+} catch { console.info('[floor-061 boss] GLB fallback kept');}
+}).catch(() => console.info('[floor-061 boss] glb-rig-loader unavailable'));
+
+// combat state: 7 bars, phases 100-60 / 60-25 / 25-0, telegraphs, Switch, LA
+let hp = 7000, playerHp = 100, allyCd = 0, skillLockUntil = 0, defeated = false;
+const barsEl = document.getElementById('bars'), phaseEl = document.getElementById('phase'),
+warnEl = document.getElementById('warn');
+for (let i = 0; i < FLOOR61.boss.hpBars; i++) { const b = document.createElement('div');
+b.className = 'bar'; b.innerHTML = '<div class="fill"></div>'; barsEl.appendChild(b);}
+const ATTACKS = [
+{ id: 'dive', zh: '掠水俯衝', en: 'Skimming Dive', tele: FLOOR61.boss.telegraphs.dive, phases: [1, 2, 3]},
+{ id: 'skim', zh: '黏液低掠', en: 'Mucus Low Skim', tele: FLOOR61.boss.telegraphs.lowSkim, phases: [2, 3]},
+{ id: 'tail', zh: '尾刺倒鉤', en: 'Tail Stinger Hook', tele: FLOOR61.boss.telegraphs.tailStinger, phases: [2, 3]},
+];
+let phase = 1, attackTimer = 3.2, telegraph = null, strikeAt = 0, windowUntil = 0, atkIdx = 0;
+function render() { const pct = hp / 70;
+[...barsEl.children].forEach((b, i) => {
+b.firstChild.style.width = Math.max(0, Math.min(100, (pct - i * (100 / 7)) * 7)) + '%';});
+phase = pct > 60? 1: pct > 25? 2: 3;
+const names = en? ['Skimming Probe', 'Mucus Surface', 'Broken-Wing Frenzy']
+: ['掠水試探', '黏液水面', '斷翅狂掠'];
+phaseEl.textContent = `Phase ${phase} ${names[phase - 1]} (${FLOOR61.boss.phases[phase - 1][0]}–${FLOOR61.boss.phases[phase - 1][1]}%) · HP ${Math.ceil(pct)}% · ${en? 'You': '你'} ${playerHp}% · anti_crystal: false`;
+thorax.material.color.setHex([0x1f5f63, 0x2e7d6b, 0x8b4a3a][phase - 1]);}
+render();
+const shards = [];
+function shatter() { // polygon shatter on defeat (plus sao-vfx click shards)
+boss.visible = false;
+for (let i = 0; i < 90; i++) { const s = new THREE.Mesh(new THREE.TetrahedronGeometry(0.35 + Math.random() * 0.7),
+new THREE.MeshStandardMaterial({ color: i % 3? 0x7fd4c8: 0xeafff8, transparent: true, opacity: 0.92}));
+s.position.copy(boss.position).add(new THREE.Vector3((Math.random() -.5) * 14,
+(Math.random() -.5) * 5, (Math.random() -.5) * 16));
+s.userData.v = new THREE.Vector3((Math.random() -.5) * 7, 3 + Math.random() * 6, (Math.random() -.5) * 7);
+scene.add(s); shards.push(s);}}
+function damage(amount, zh, enText) { if (defeated) return;
+const bonus = performance.now() < windowUntil? 1.6: 1; // Switch window: wing-root exposed
+hp = Math.max(0, hp - Math.round(amount * bonus)); render();
+if (hp > 0) { say(zh + (bonus > 1? '（Switch 窗口：翅根暴露 ×1.6）': ''),
+enText + (bonus > 1? ' (Switch window: wing-root ×1.6)': '')); return;}
+defeated = true; shatter();
+const save = JSON.parse(localStorage.getItem('sao_floor061_save') || '{"flags":{}}');
+save.flags = save.flags || {};
+save.flags[FLOOR61.crossFloor.bossDefeated] = true;
+save.flags[FLOOR61.crossFloor.toF062] = true;
+localStorage.setItem('sao_floor061_save', JSON.stringify(save));
+say('漣漪蜻王擊破！多邊形碎裂——LA 獎勵：湖光 Lakelight（單手細劍，skill-f061-ripple-thrust）。flag 已寫入，往 F062 湖路開通。',
+'The Ripplewing shattered! LA bonus: Lakelight rapier (skill-f061-ripple-thrust). Flags written; F062 lake route open.');}
+const keys = {};
+addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true;
+if (e.key === ' ') { e.preventDefault(); const now = performance.now();
+if (now < skillLockUntil || defeated) return;
+skillLockUntil = now + FLOOR61.skill.hitsMs[2] + FLOOR61.skill.postMs;
+FLOOR61.skill.hitsMs.forEach((ms, i) => setTimeout(() =>
+damage(300 * FLOOR61.skill.mult[i], `《漣漪突刺》第 ${i + 1} 擊命中翅根！`,
+`Ripple Thrust hit ${i + 1} on the wing-root!`), ms));}
+if (e.key.toLowerCase() === 'q' && allyCd <= 0 &&!defeated) { allyCd = 7;
+windowUntil = performance.now() + 3000;
+damage(420, 'Switch！隊友掩護，漣漪蜻王爬升露翅根——集火！',
+'Switch! Ally covers; the Ripplewing climbs and exposes its wing-root!');}});
+addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+// WebAudio wing hum: pitch rises through the telegraph
+let audio = null;
+addEventListener('pointerdown', () => { if (audio) return;
+try { const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const o = ctx.createOscillator(), g = ctx.createGain();
+o.type = 'sawtooth'; o.frequency.value = 130; g.gain.value = 0.018;
+const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 750;
+o.connect(f).connect(g).connect(ctx.destination); o.start(); audio = { o, g};
+} catch { /* optional */}});
+let last = performance.now(), t = 0, fps = 60, frames = 0;
+function loop(now) { requestAnimationFrame(loop);
+const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+frames++; if (frames % 30 === 0) fps = Math.round(1 / Math.max(dt, 0.001));
+allyCd -= dt;
+const sp = 13 * dt;
+if (keys.w) player.position.z -= sp; if (keys.s) player.position.z += sp;
+if (keys.a) player.position.x -= sp; if (keys.d) player.position.x += sp;
+const pd = Math.hypot(player.position.x, player.position.z);
+if (pd > 25) { player.position.x *= 25 / pd; player.position.z *= 25 / pd;}
+ally.position.x += ((player.position.x - 5) - ally.position.x) * dt * 2;
+ally.position.z += ((player.position.z + 2) - ally.position.z) * dt * 2;
+playerRig?.updatePose?.({ speed: (keys.w || keys.a || keys.s || keys.d)? 0.7: 0,
+walkPhase: t * 8, time: t, combatReady: true});
+if (!defeated) {
+boss.position.y = 6.5 + Math.sin(t * 1.7) * 0.9;
+boss.position.x = Math.sin(t * (phase === 3? 0.85: 0.5)) * 9;
+boss.rotation.y = Math.cos(t * 0.5) * 0.55;
+boss.rotation.z = phase === 3? 0.16: 0; // broken-wing tilt
+wings.forEach(w => w.rotation.z = w.userData.side * Math.sin(t * 26) * 0.38);
+// telegraph cycle: warn (≥0.8s) -> strike -> exposed window
+if (!telegraph) { attackTimer -= dt;
+if (attackTimer <= 0) { const poolAtk = ATTACKS.filter(a => a.phases.includes(phase));
+telegraph = poolAtk[atkIdx++ % poolAtk.length]; strikeAt = now + telegraph.tele * 1000;
+warnEl.textContent = en? `⚠ ${telegraph.en} — telegraph ${telegraph.tele}s, leave the ripple axis!`
+: `⚠ ${telegraph.zh} 前搖 ${telegraph.tele}s——離開漣漪軸線，站石柱後！`;}}
+else if (now >= strikeAt) { const hit = Math.hypot(player.position.x - boss.position.x,
+player.position.z - boss.position.z) < 13;
+if (hit) { playerHp = Math.max(5, playerHp - 18);
+say('被擊中！下水與站軸線都會被複眼鎖定——退到石環柱後。',
+'Hit! Standing on the axis feeds the compound eyes — use the pillars.');}
+else say('閃開了！俯衝落空，翅根暴露——Switch 窗口開啟（Q / Space 集火）。',
+'Dodged! Wing-root exposed — Switch window open (Q / Space).');
+windowUntil = now + 2600; telegraph = null; warnEl.textContent = '';
+attackTimer = phase === 3? 2.4: 3.4; render();}
+if (audio) audio.o.frequency.value = telegraph? 130 + (1 - (strikeAt - now) / (telegraph.tele * 1000)) * 150: 130;
+}
+for (const r of ripples) { const p = (t * 0.35 + r.userData.phase) % 1;
+r.scale.setScalar(2 + p * 15); r.material.opacity = 0.5 * (1 - p);
+r.position.x = boss.position.x; r.position.z = boss.position.z;}
+for (const s of shards) { s.position.addScaledVector(s.userData.v, dt);
+s.userData.v.y -= 4.5 * dt; s.rotation.x += dt * 3; s.rotation.y += dt * 2.2;
+s.material.opacity = Math.max(0, s.material.opacity - dt * 0.25);}
+camera.position.x = player.position.x * 0.35;
+camera.lookAt(boss.position.x * 0.5, 4.5, -2);
+if (frames % 30 === 0) document.getElementById('fps').textContent = 'FPS ' + fps;
+if (pipeline) pipeline.render(scene); else renderer.render(scene, camera);}
+requestAnimationFrame(loop);
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight;
+camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);});
+</script></body></html>
