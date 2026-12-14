@@ -111,6 +111,12 @@ human_curator: "@roblox01011"
 - `bible-compliance-and-self-score.md`：聖經逐項對照表＋NARRATIVE 六維自評 95/100
 - `environment.yaml`：修復縮排並補 7 個 sub_zones
 
+## 可玩 Demo（Playable Demo）
+
+- 主世界：[`../../docs/demos/floor-013/`](../../docs/demos/floor-013/)（灰窯鎮／篩灰村／冷卻站／漂移與遠荒原／焦岩洞窟／裂谷熱管／窯心夾層；地熱 90 分鐘循環 demo 加速 270 秒、靜默期 24 秒；4 NPC、主線〈等窯喘一口氣／冷卻水道守夜人〉＋支線〈灰裡的信〉〈窯火不熄〉〈銘文的下一行〉可跑通）
+- Boss 戰：[`../../docs/demos/floor-013/boss.html`](../../docs/demos/floor-013/boss.html)（阿拉茲 4 條血、三階段五招、冷卻水槽淬火／石柱掩體／Switch／Q 隊友；LA 投擲刃形態「熔渣投刃・窯火」為待維護者確認之暫定實作，不擅自改名定案）
+- 共用模組：`docs/shared/link-start-login.js`、第 001 層 `aincrad-lighting.js` 光影＋CC0 PBR／GLB 模型、`docs/sao-vfx.js`，零重複二進位；英文介面加 `?lang=en`。入口掛載（`docs/app.js`）由維護者合併後統一處理，本 PR 不改 `app.js`。
+
 ## AI 協作揭露
 
 本層由 AI 協助考據整理與結構化撰寫（`ai_assisted: true`），原創內容已就地標註，遊戲版來源已分層標明非正典；送交社群審核，歡迎校對與改寫。無官方拆包素材、無侵權音訊／圖片。

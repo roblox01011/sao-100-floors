@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!-- Floor 013 boss; Alaz name = Integral Factor NON-CANON anchor.
+LA form pending maintainer confirmation (see game.js). AI-assisted, curator @roblox01011. -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 13 層守層 Boss：熔渣射手・阿拉茲 | SAO 100 Floors</title>
+<meta name="description" content="SAO 100 Floors 第 13 層守層 Boss 戰：在直徑 60 公尺冷卻水道塔圓形石廳迎戰「熔渣射手・阿拉茲」（Integral Factor 非正典錨點，機制本計畫原創）——4 條血、三階段 100-60/60-25/25-0、熔渣彈/掃射噴吐/跺地震波/蓄壓連射/全場蓄壓噴吐，冷卻水槽淬火、石柱掩體、Switch 與 Q 隊友，LA「熔渣投刃・窯火」暫定形態待維護者確認。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<style>
+:root{--glass:rgba(26,16,10,.86);--ivory:#f6efe2;--muted:#c4ab8e;--ember:#ff8a4a;--gold:#e0aa5a;--emerald:#34e0a1;--crimson:#f43f5e;
+--font-display:'Cormorant Garamond','Noto Serif TC',Georgia,serif;--font-serif:'Noto Serif TC','Microsoft JhengHei',Georgia,serif;--font-mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#170d07;color:var(--ivory);font-family:var(--font-serif);user-select:none;-webkit-user-select:none}
+#world-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#sao-vfx-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:95;pointer-events:none}
+.scrim{position:fixed;inset:0;pointer-events:none;z-index:3;background:linear-gradient(180deg,rgba(23,10,4,.5),transparent 18%,transparent 80%,rgba(16,8,3,.65))}
+#title-overlay{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 40px;background:linear-gradient(180deg,rgba(23,10,4,.14),rgba(23,10,4,.26) 45%,rgba(14,7,3,.94));transition:opacity.45s}
+#title-overlay.hidden{opacity:0;pointer-events:none}
+.hero-box{max-width:850px;text-align:center}
+.hero-tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;color:var(--ember);margin-bottom:10px;text-shadow:0 2px 10px #000}
+.hero-title{font-family:var(--font-display);font-size:clamp(30px,5vw,54px);font-weight:700;letter-spacing:.05em;line-height:1.15;margin-bottom:12px;text-shadow:0 3px 18px rgba(0,0,0,.85)}
+.hero-sub{font-size:clamp(13px,1.8vw,16px);line-height:1.75;color:#f0e2cc;text-shadow:0 2px 10px rgba(0,0,0,.9);margin-bottom:8px}
+.hero-note{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{font-family:var(--font-serif);font-size:16px;font-weight:700;letter-spacing:.08em;padding:13px 30px;border-radius:999px;border:1.5px solid var(--ember);cursor:pointer;background:linear-gradient(180deg,rgba(255,138,74,.94),rgba(190,84,32,.94));color:#241006;box-shadow:0 6px 24px rgba(0,0,0,.5);text-decoration:none}
+.btn.ghost{background:rgba(26,16,10,.74);color:var(--ivory);border-color:rgba(246,239,226,.5)}
+#hud{position:fixed;inset:0;z-index:12;pointer-events:none;opacity:0;transition:opacity.4s}
+#hud.visible{opacity:1}
+.panel{background:var(--glass);border:1px solid rgba(255,138,74,.4);border-radius:14px;backdrop-filter:blur(8px);padding:12px 14px}
+#boss-panel{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(680px,92vw);text-align:center}
+#boss-name{font-weight:700;font-size:17px;letter-spacing:.08em;color:#ffb08a}
+#boss-meta{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin:3px 0 8px}
+#boss-bars{display:flex;gap:5px}
+.boss-bar{flex:1;height:13px;border-radius:6px;background:rgba(255,255,255,.13);overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.boss-fill{height:100%;background:linear-gradient(90deg,#c22e4a,#ff7a3c);transition:width.25s}
+#telegraph{margin-top:8px;font-size:13px;color:#ffd9a8;min-height:20px;line-height:1.55}
+#player-panel{position:absolute;bottom:86px;left:14px;min-width:240px}
+#player-name{font-weight:700;font-size:15px}
+#player-meta{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin:2px 0 8px}
+.hp-bar{height:12px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+#hp-fill{height:100%;width:100%;background:linear-gradient(90deg,#2fbf71,#7be495);transition:width.25s}
+#hp-text{font-family:var(--font-mono);font-size:11px;margin-top:4px;color:#cfe8d8}
+#interact-prompt{position:absolute;bottom:118px;left:50%;transform:translateX(-50%);background:var(--glass);border:1px solid var(--emerald);color:#d8f5e8;border-radius:999px;padding:8px 20px;font-size:14px;display:none;white-space:nowrap}
+#toast{position:absolute;bottom:168px;left:50%;transform:translateX(-50%);background:rgba(32,20,12,.92);border:1px solid rgba(255,138,74,.6);color:#ffe9d2;border-radius:12px;padding:9px 18px;font-size:13.5px;display:none;max-width:88vw;text-align:center;z-index:16}
+#controls-hint{position:absolute;bottom:14px;left:14px;font-size:12px;color:var(--muted);line-height:1.8;font-family:var(--font-mono)}
+#util-bar{position:absolute;bottom:14px;right:14px;display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+.util-btn{font-family:var(--font-mono);font-size:12px;padding:8px 14px;border-radius:999px;background:var(--glass);color:var(--ivory);border:1px solid rgba(255,138,74,.5);cursor:pointer}
+#hotbar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
+.hb-slot{background:var(--glass);border:1px solid rgba(255,180,120,.45);border-radius:12px;padding:7px 12px;font-size:12px;text-align:center;cursor:pointer;min-width:104px}
+.hb-slot b{color:var(--ember);font-family:var(--font-mono)}
+#fps{position:absolute;top:14px;right:14px;font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+#result{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(620px,92vw);display:none;text-align:center}
+#result h2{font-family:var(--font-display);font-size:34px;margin-bottom:12px;color:var(--gold)}
+#result p{line-height:1.85;font-size:15px;margin-bottom:18px}
+#damage-layer{position:fixed;inset:0;pointer-events:none;z-index:14;overflow:hidden}
+.dmg-pop{position:absolute;font-family:var(--font-mono);font-weight:700;font-size:19px;text-shadow:0 2px 8px rgba(0,0,0,.92);transform:translate(-50%,-50%);white-space:nowrap;animation:dmgFloat.95s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes dmgFloat{0%{opacity:0;transform:translate(-50%,-20%) scale(.85)}18%{opacity:1;transform:translate(-50%,-60%) scale(1.06)}100%{opacity:0;transform:translate(-50%,-160%) scale(.96)}}
+#touch-controls{display:none;position:fixed;inset:0;z-index:15;pointer-events:none}
+@media(pointer:coarse){#hud.visible~#touch-controls{display:block}#controls-hint{display:none}#hotbar{bottom:8px;max-width:calc(100vw - 250px);overflow-x:auto}.hb-slot{min-width:76px;padding:5px 7px;font-size:10.5px}#fps{display:none}#player-panel{bottom:150px;min-width:180px}}
+.joy-zone{position:absolute;left:16px;bottom:20px;width:116px;height:116px;border-radius:50%;background:rgba(26,16,10,.5);border:1.5px solid rgba(255,138,74,.55);pointer-events:auto;touch-action:none}
+.joy-knob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(246,239,226,.9),rgba(255,138,74,.6));border:1.5px solid #fff;pointer-events:none}
+.touch-pad{position:absolute;right:14px;bottom:20px;display:grid;grid-template-columns:repeat(2,56px);gap:8px;pointer-events:auto}
+.t-btn{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(255,255,255,.42);background:rgba(26,16,10,.74);color:var(--ivory);font-family:var(--font-mono);font-size:11px;font-weight:700;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<canvas id="world-canvas"></canvas>
+<div class="scrim"></div>
+<div id="damage-layer"></div>
+
+<div id="title-overlay">
+<div class="hero-box">
+<div class="hero-tag" data-en="FLOOR 013 BOSS // ANTI-CRYSTAL ZONE Ø60M">FLOOR 013 BOSS // ANTI-CRYSTAL ZONE Ø60M</div>
+<h1 class="hero-title" data-en="Alaz the Blaze Shooter">熔渣射手・阿拉茲</h1>
+<p class="hero-sub" data-en="First you hear the cooling channels and slag shell crackling. Its first shot hits the floor before the door — a line: cross it and you are in range.">先聽到冷卻水槽的水聲與甲殼熱脹冷縮的細碎爆裂聲。<br/>第一發熔渣打在門前地面——劃線：過線就進射程。</p>
+<p class="hero-note" data-en="4 HP bars · phases 100–60/60–25/25–0 · telegraphs ≥0.8 s · raid 24–36, Lv.24–28 (demo solo + Q ally). Alaz is an Integral Factor non-canon anchor; mechanics original. LA thrown-blade form pending maintainer confirmation.">4 條血・階段 100–60／60–25／25–0・前搖 ≥0.8 秒・攻略隊 24–36 人 Lv.24–28（demo 單人＋Q 隊友）<br/>阿拉茲為 Integral Factor 非正典錨點，機制本計畫原創；LA 投擲刃形態待維護者確認。</p>
+<div class="btn-row">
+<button class="btn" id="btn-start" data-en="LINK START ▸ Challenge Alaz">LINK START ▸ 挑戰阿拉茲</button>
+<a class="btn ghost" id="btn-world" href="index.html" data-en="Back to Ashkiln">回灰窯鎮主世界</a>
+</div>
+</div>
+</div>
+
+<div id="hud">
+<div class="panel" id="boss-panel">
+<div id="boss-name" data-en="Alaz the Blaze Shooter">熔渣射手・阿拉茲</div>
+<div id="boss-meta">PHASE 1 // 4 HP BARS</div>
+<div id="boss-bars"></div>
+<div id="telegraph"></div>
+</div>
+<div class="panel" id="player-panel">
+<div id="player-name">PLAYER</div>
+<div id="player-meta">Lv.26 // HP 4523 分母 // <span id="ally-text">Q 隊友就緒</span></div>
+<div class="hp-bar"><div id="hp-fill"></div></div>
+<div id="hp-text">4523 / 4523</div>
+</div>
+<div id="fps">FPS --</div>
+<div id="interact-prompt"></div>
+<div id="toast"></div>
+<div id="controls-hint">WASD 移動・拖曳視角・Shift 疾跑・V 俯瞰<br/>E 水槽閘門・J/點擊 攻擊・1/2/3 劍技・Q Switch 隊友</div>
+<div id="hotbar">
+<div class="hb-slot" data-skill="0"><b>1</b> Silent Blow 鈍擊</div>
+<div class="hb-slot" data-skill="1"><b>2</b> 投擲刃・淬火點射</div>
+<div class="hb-slot" data-skill="2"><b>3</b> Switch 頂盾</div>
+<div class="hb-slot" id="hb-ally"><b>Q</b> 隊友 Switch</div>
+</div>
+<div id="util-bar">
+<button class="util-btn" id="btn-quality">畫質：電影</button>
+<button class="util-btn" id="btn-sound">音效：開</button>
+<a class="util-btn" id="btn-world2" href="index.html" style="text-decoration:none">主世界 ▸</a>
+</div>
+</div>
+
+<div id="touch-controls">
+<div class="joy-zone" id="joy-zone"><div class="joy-knob" id="joy-knob"></div></div>
+<div class="touch-pad">
+<button class="t-btn" id="t-atk">攻擊</button><button class="t-btn" id="t-skill">劍技</button>
+<button class="t-btn" id="t-act">閘門</button><button class="t-btn" id="t-ally">Q隊友</button>
+</div>
+</div>
+
+<div class="panel" id="result">
+<h2 id="result-title">擊破</h2><p id="result-text"></p>
+<div class="btn-row">
+<button class="btn" onclick="location.reload()">再戰一次</button>
+<a class="btn ghost" id="result-world" href="index.html">回灰窯鎮</a>
+</div>
+</div>
+
+<script type="module">
+import { launchLinkStartLogin} from '../../shared/link-start-login.js';
+import { initSaoVfx} from '../../sao-vfx.js';
+import { Floor013BossGame} from './game.js';
+import * as THREE from 'three';
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const en = params.get('lang') === 'en';
+if (en) {
+document.documentElement.lang = 'en';
+document.title = 'Floor 13 Boss: Alaz the Blaze Shooter | SAO 100 Floors';
+document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.dataset.en;});
+['btn-world', 'btn-world2', 'result-world'].forEach(id => { $(id).href = 'index.html?lang=en';});
+}
+try { initSaoVfx();} catch {}
+// build 4 HP bars
+$('boss-bars').innerHTML = Array.from({ length: 4}, () =>
+'<div class="boss-bar"><div class="boss-fill" style="width:100%"></div></div>').join('');
+
+let toastTimer = null, game = null;
+const ui = {
+hud(h) {
+$('player-name').textContent = h.playerId;
+$('hp-fill').style.width = `${h.hp / h.hpMax * 100}%`;
+$('hp-fill').style.background = h.hp / h.hpMax < 0.3? 'linear-gradient(90deg,#c22e4a,#f43f5e)': 'linear-gradient(90deg,#2fbf71,#7be495)';
+$('hp-text').textContent = `${h.hp} / ${h.hpMax}`;
+$('ally-text').textContent = h.allyReady? 'Q 隊友就緒': 'Q 冷卻中';
+$('boss-meta').textContent = `PHASE ${h.phase} // ${Math.ceil(h.bossHp / h.bossHpMax * 100)}% // 4 HP BARS${h.quenched? ' // 甲殼脆化中': ''}`;
+const per = h.bossHpMax / h.bars;
+document.querySelectorAll('.boss-fill').forEach((el, i) => {
+const remain = h.bossHp - per * (h.bars - 1 - i);
+el.style.width = `${Math.max(0, Math.min(100, remain / per * 100))}%`;
+});
+$('telegraph').textContent = h.telegraph || '';
+$('fps').textContent = `FPS ${h.fps} // ${h.quality}`;
+},
+toast(text) {
+const t = $('toast'); t.textContent = text; t.style.display = 'block';
+clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.display = 'none';}, 4600);
+},
+prompt(text) {
+const p = $('interact-prompt');
+if (text) { p.style.display = 'block'; p.textContent = text;} else p.style.display = 'none';
+},
+damage(amount, worldPos, label, isPlayer = false) {
+if (!game) return;
+const v = worldPos.clone().project(game.camera);
+const el = document.createElement('div');
+el.className = 'dmg-pop';
+el.style.left = `${(v.x * 0.5 + 0.5) * innerWidth}px`;
+el.style.top = `${(-v.y * 0.5 + 0.5) * innerHeight}px`;
+el.style.color = isPlayer? '#f43f5e': '#ffe9b8';
+el.textContent = `${amount}${label? ' ' + label: ''}`;
+$('damage-layer').appendChild(el); setTimeout(() => el.remove(), 980);
+},
+result(r) {
+$('result-title').textContent = r.win? (en? 'Boss Cleared!': '守層 Boss 擊破！'): (en? 'You Died': '攻略失敗');
+$('result-text').textContent = r.text;
+$('result').style.display = 'block';
+}
+};
+
+game = new Floor013BossGame($('world-canvas'), ui);
+window.__f013boss = { game, THREE};
+
+const qualityCycle = ['cinema', 'balanced', 'eco'];
+const qualityLabel = en? { cinema: 'Cinema', balanced: 'Balanced', eco: 'Eco'}: { cinema: '電影', balanced: '平衡', eco: '極速省電'};
+const qLabel = q => `${en? 'Quality': '畫質'}：${qualityLabel[q]}`;
+$('btn-quality').textContent = qLabel(game.quality);
+$('btn-quality').addEventListener('click', () => {
+const next = qualityCycle[(qualityCycle.indexOf(game.quality) + 1) % 3];
+game.setQuality(next); $('btn-quality').textContent = qLabel(next);
+});
+let soundOn = true;
+const sLabel = () => `${en? 'Sound': '音效'}：${soundOn? (en? 'On': '開'): (en? 'Off': '關')}`;
+$('btn-sound').textContent = sLabel();
+$('btn-sound').addEventListener('click', () => { soundOn =!soundOn; game.setSound(soundOn); $('btn-sound').textContent = sLabel();});
+document.querySelectorAll('.hb-slot[data-skill]').forEach(el =>
+el.addEventListener('click', () => game.useSkill(Number(el.dataset.skill))));
+$('hb-ally').addEventListener('click', () => game.allySwitch());
+
+const joyZone = $('joy-zone'), joyKnob = $('joy-knob');
+let joyId = null;
+const joyMove = e => {
+const r = joyZone.getBoundingClientRect();
+let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len;}
+joyKnob.style.transform = `translate(${dx * 34}px, ${dy * 34}px)`;
+game.setJoystick(dx, dy);
+};
+joyZone.addEventListener('pointerdown', e => { joyId = e.pointerId; joyZone.setPointerCapture(joyId); joyMove(e);});
+joyZone.addEventListener('pointermove', e => { if (e.pointerId === joyId) joyMove(e);});
+const joyEnd = () => { joyId = null; joyKnob.style.transform = ''; game.setJoystick(0, 0);};
+joyZone.addEventListener('pointerup', joyEnd); joyZone.addEventListener('pointercancel', joyEnd);
+$('t-atk').addEventListener('click', () => game.attack());
+$('t-skill').addEventListener('click', () => game.useSkill(0));
+$('t-act').addEventListener('click', () => game.interact());
+$('t-ally').addEventListener('click', () => game.allySwitch());
+
+function enter(playerId) {
+$('title-overlay').classList.add('hidden');
+$('hud').classList.add('visible');
+game.start(playerId || 'PLAYER');
+}
+if (params.has('shot')) enter(localStorage.getItem('sao_player_id') || 'KIRITO');
+else $('btn-start').addEventListener('click', async () => {
+const { playerId} = await launchLinkStartLogin({
+floorNumber: 13,
+floorTitle: en? 'Alaz the Blaze Shooter': '熔渣射手・阿拉茲',
+floorSubtitle: 'FLOOR 013 BOSS // ALAZ THE BLAZE SHOOTER',
+allowCustomId: true
+});
+enter(playerId);
+});
+</script>
+</body>
+</html>

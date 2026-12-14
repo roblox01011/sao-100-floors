@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<!-- Floor 013 demo; Integral Factor 13F volcanic/Alaz = NON-CANON anchor.
+AI-assisted (ai_assisted: true), human curator @roblox01011. No official assets/audio. -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 13 層：熔火荒原與灰窯鎮（完整 3D 探索世界）| SAO 100 Floors</title>
+<meta name="description" content="SAO 100 Floors 第 13 層完整 3D 可探索世界：整層是一座會呼吸的窯——90 分鐘地熱循環（demo 加速 270 秒、靜默期 24 秒）、灰窯鎮與冷卻水道、4 位 NPC、主線〈等窯喘一口氣／冷卻水道守夜人〉與 3 條支線、怪物即時戰鬥，直通冷卻水道塔守層 Boss「熔渣射手・阿拉茲」（Integral Factor 非正典錨點，其餘本計畫原創）。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<style>
+:root{--glass:rgba(26,16,10,.84);--ivory:#f6efe2;--muted:#c4ab8e;--ember:#ff8a4a;--gold:#e0aa5a;--aqua:#4cc9f0;--emerald:#34e0a1;--crimson:#f43f5e;
+--font-display:'Cormorant Garamond','Noto Serif TC',Georgia,serif;--font-serif:'Noto Serif TC','Microsoft JhengHei',Georgia,serif;--font-mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#1c110a;color:var(--ivory);font-family:var(--font-serif);user-select:none;-webkit-user-select:none}
+#world-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#sao-vfx-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:95;pointer-events:none}
+.scrim{position:fixed;inset:0;pointer-events:none;z-index:3;background:linear-gradient(180deg,rgba(28,14,6,.42),transparent 18%,transparent 80%,rgba(20,10,4,.6))}
+#title-overlay{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 40px;background:linear-gradient(180deg,rgba(28,14,6,.12),rgba(28,14,6,.22) 45%,rgba(18,9,4,.92));transition:opacity.45s}
+#title-overlay.hidden{opacity:0;pointer-events:none}
+.hero-box{max-width:840px;text-align:center}
+.hero-tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;color:var(--ember);margin-bottom:10px;text-shadow:0 2px 10px #000}
+.hero-title{font-family:var(--font-display);font-size:clamp(30px,5vw,54px);font-weight:700;letter-spacing:.05em;line-height:1.15;margin-bottom:12px;text-shadow:0 3px 18px rgba(0,0,0,.85)}
+.hero-sub{font-size:clamp(13px,1.8vw,16px);line-height:1.75;color:#f0e2cc;text-shadow:0 2px 10px rgba(0,0,0,.9);margin-bottom:8px}
+.hero-note{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{font-family:var(--font-serif);font-size:16px;font-weight:700;letter-spacing:.08em;padding:13px 30px;border-radius:999px;border:1.5px solid var(--ember);cursor:pointer;background:linear-gradient(180deg,rgba(255,138,74,.94),rgba(190,84,32,.94));color:#241006;box-shadow:0 6px 24px rgba(0,0,0,.5);text-decoration:none}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(26,16,10,.74);color:var(--ivory);border-color:rgba(246,239,226,.5)}
+#hud{position:fixed;inset:0;z-index:12;pointer-events:none;opacity:0;transition:opacity.4s}
+#hud.visible{opacity:1}
+.panel{background:var(--glass);border:1px solid rgba(255,138,74,.4);border-radius:14px;backdrop-filter:blur(8px);padding:12px 14px}
+#player-panel{position:absolute;top:14px;left:14px;min-width:240px}
+#player-name{font-weight:700;font-size:15px;letter-spacing:.06em}
+#player-meta{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin:2px 0 8px}
+.hp-bar{height:12px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+#hp-fill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#2fbf71,#7be495);transition:width.25s}
+#hp-text{font-family:var(--font-mono);font-size:11px;margin-top:4px;color:#cfe8d8}
+#clock-panel{position:absolute;top:14px;right:14px;text-align:right;min-width:230px}
+#clock-phase{font-size:18px;font-weight:700;color:var(--ember);letter-spacing:.1em}
+#clock-note{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.6}
+#clock-bar{height:7px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:8px;overflow:hidden}
+#clock-fill{height:100%;background:linear-gradient(90deg,#c2501e,var(--ember));transition:width.3s linear}
+#quest-panel{position:absolute;top:150px;left:14px;max-width:335px;font-size:13px;line-height:1.65}
+#quest-panel.q-title{font-weight:700;color:var(--gold)}
+#quest-panel.q-done{color:var(--emerald)}
+#target-panel{position:absolute;top:14px;left:50%;transform:translateX(-50%);min-width:280px;text-align:center;display:none}
+#target-name{font-weight:700;color:#ffb08a;margin-bottom:6px;font-size:14px}
+#target-fill{height:100%;background:linear-gradient(90deg,#c22e4a,#f43f5e);transition:width.2s}
+#interact-prompt{position:absolute;bottom:118px;left:50%;transform:translateX(-50%);background:var(--glass);border:1px solid var(--emerald);color:#d8f5e8;border-radius:999px;padding:8px 20px;font-size:14px;display:none;white-space:nowrap}
+#toast{position:absolute;bottom:168px;left:50%;transform:translateX(-50%);background:rgba(32,20,12,.92);border:1px solid rgba(255,138,74,.6);color:#ffe9d2;border-radius:12px;padding:9px 18px;font-size:13.5px;display:none;max-width:88vw;text-align:center;z-index:16}
+#controls-hint{position:absolute;bottom:14px;left:14px;font-size:12px;color:var(--muted);line-height:1.8;font-family:var(--font-mono)}
+#util-bar{position:absolute;bottom:14px;right:14px;display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+.util-btn{font-family:var(--font-mono);font-size:12px;padding:8px 14px;border-radius:999px;background:var(--glass);color:var(--ivory);border:1px solid rgba(255,138,74,.5);cursor:pointer}
+#hotbar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
+.hb-slot{background:var(--glass);border:1px solid rgba(255,180,120,.45);border-radius:12px;padding:7px 12px;font-size:12px;text-align:center;cursor:pointer;min-width:104px}
+.hb-slot b{color:var(--ember);font-family:var(--font-mono)}
+#fps{position:absolute;top:14px;right:262px;font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+#footnote{position:absolute;bottom:64px;right:14px;font-size:10.5px;color:rgba(230,210,185,.75);max-width:360px;text-align:right;line-height:1.6}
+#dialogue{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:20;width:min(680px,92vw);display:none}
+#dlg-name{font-weight:700;color:var(--gold);font-size:15px;margin-bottom:6px;letter-spacing:.06em}
+#dlg-text{font-size:15.5px;line-height:1.85;min-height:56px}
+#dlg-choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#dlg-choices button{font-family:var(--font-serif);font-weight:700;padding:9px 18px;border-radius:999px;border:1px solid var(--ember);background:rgba(255,138,74,.2);color:var(--ivory);cursor:pointer}
+#dlg-next{margin-top:10px;text-align:right}
+#dlg-next button{font-family:var(--font-serif);font-weight:700;padding:8px 22px;border-radius:999px;border:1px solid var(--gold);background:rgba(224,170,90,.18);color:var(--ivory);cursor:pointer}
+#damage-layer{position:fixed;inset:0;pointer-events:none;z-index:14;overflow:hidden}
+.dmg-pop{position:absolute;font-family:var(--font-mono);font-weight:700;font-size:19px;text-shadow:0 2px 8px rgba(0,0,0,.92);transform:translate(-50%,-50%);white-space:nowrap;animation:dmgFloat.95s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes dmgFloat{0%{opacity:0;transform:translate(-50%,-20%) scale(.85)}18%{opacity:1;transform:translate(-50%,-60%) scale(1.06)}100%{opacity:0;transform:translate(-50%,-160%) scale(.96)}}
+#touch-controls{display:none;position:fixed;inset:0;z-index:15;pointer-events:none}
+@media(pointer:coarse){#hud.visible~#touch-controls{display:block}#controls-hint{display:none}#quest-panel{top:132px;max-width:250px;font-size:12px}#hotbar{bottom:8px;max-width:calc(100vw - 250px);overflow-x:auto}.hb-slot{min-width:76px;padding:5px 7px;font-size:10.5px}#interact-prompt{bottom:150px}#fps{display:none}#footnote{display:none}}
+.joy-zone{position:absolute;left:16px;bottom:20px;width:116px;height:116px;border-radius:50%;background:rgba(26,16,10,.5);border:1.5px solid rgba(255,138,74,.55);pointer-events:auto;touch-action:none}
+.joy-knob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(246,239,226,.9),rgba(255,138,74,.6));border:1.5px solid #fff;pointer-events:none}
+.touch-pad{position:absolute;right:14px;bottom:20px;display:grid;grid-template-columns:repeat(2,56px);gap:8px;pointer-events:auto}
+.t-btn{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(255,255,255,.42);background:rgba(26,16,10,.74);color:var(--ivory);font-family:var(--font-mono);font-size:11px;font-weight:700;display:grid;place-items:center}
+@media(max-width:640px){#player-panel{min-width:180px}#clock-panel{min-width:160px}#quest-panel{display:none}#util-bar{bottom:150px}}
+</style>
+</head>
+<body>
+<canvas id="world-canvas"></canvas>
+<div class="scrim"></div>
+<div id="damage-layer"></div>
+
+<div id="title-overlay">
+<div class="hero-box">
+<div class="hero-tag" data-en="AINCRAD FLOOR 013 // ACT II「Frontier &amp; Sky Wonders」">AINCRAD FLOOR 013 // ACT II「邊境開拓與高空奇觀」</div>
+<h1 class="hero-title" data-en="Cinder Wastes and Ashkiln">熔火荒原與灰窯鎮</h1>
+<p class="hero-sub" data-en="Step through the gate: sulfur and baked stone, soles warm through the slabs. The whole floor is a kiln that breathes — a 90-minute geothermal cycle decides which road is open.">踏出轉移門，先聞到硫磺與烤熱石頭，鞋底隔著石板微微發燙。<br/>整層是一座會呼吸的窯：90 分鐘地熱循環決定哪條路現在能走。</p>
+<p class="hero-note" data-en="Lv.24–28 · Boss 4 HP bars · Inn 240 Col/night · Diameter 8.8 km. The original work never depicts Floor 13; Integral Factor 13F volcanic/Alaz is a non-canon anchor — Ashkiln and all else are original. Demo cycle: 90 min → 270 s, silence 8 min → 24 s.">建議等級 Lv.24–28・守層 Boss 4 條血・旅店 240 Col/晚・直徑 8.8 km<br/>原作未描寫第 13 層；Integral Factor 13F 火山／阿拉茲為非正典錨點，灰窯鎮與其餘全為本計畫原創。<br/>地熱循環 demo 加速：90 分鐘 → 270 秒，靜默期 8 分鐘 → 24 秒（比例照文件）。</p>
+<div class="btn-row">
+<button class="btn" id="btn-start" data-en="LINK START ▸ Enter Ashkiln">LINK START ▸ 進入灰窯鎮</button>
+<a class="btn ghost" id="btn-boss" href="boss.html" data-en="Boss Room · Alaz the Blaze Shooter">直達 Boss 房・熔渣射手・阿拉茲</a>
+</div>
+</div>
+</div>
+
+<div id="hud">
+<div class="panel" id="player-panel">
+<div id="player-name">PLAYER</div>
+<div id="player-meta">Lv.26 // FLOOR 013 // <span id="col-text">0 Col</span></div>
+<div class="hp-bar"><div id="hp-fill"></div></div>
+<div id="hp-text">4523 / 4523</div>
+</div>
+<div id="fps">FPS --</div>
+<div class="panel" id="clock-panel">
+<div id="clock-phase">噴口輪轉期</div>
+<div id="clock-note">地熱循環 90 分鐘（demo 加速 270 秒）</div>
+<div id="clock-bar"><div id="clock-fill" style="width:11%"></div></div>
+</div>
+<div class="panel" id="quest-panel"></div>
+<div class="panel" id="target-panel"><div id="target-name">—</div><div class="hp-bar"><div id="target-fill" style="width:100%"></div></div></div>
+<div id="interact-prompt"></div>
+<div id="toast"></div>
+<div id="controls-hint" data-en="WASD move · drag camera · Shift sprint · V overhead&lt;br/&gt;E interact · J/click attack · 1/2/3 sword skills · wheel zoom">WASD 移動・拖曳視角・Shift 疾跑・V 俯瞰<br/>E 互動/對話・J/點擊 攻擊・1/2/3 劍技・滾輪 縮放</div>
+<div id="hotbar">
+<div class="hb-slot" data-skill="0"><b>1</b> <span data-en="Silent Blow">Silent Blow 鈍擊</span></div>
+<div class="hb-slot" data-skill="1"><b>2</b> <span data-en="Quench Throw">投擲刃・淬火點射</span></div>
+<div class="hb-slot" data-skill="2"><b>3</b> <span data-en="Switch Brace">Switch 頂盾</span></div>
+</div>
+<div id="util-bar">
+<button class="util-btn" id="btn-cycle" data-en="⏩ Silent period">⏩ 靜默期</button>
+<button class="util-btn" id="btn-quality">畫質：電影</button>
+<button class="util-btn" id="btn-sound">音效：開</button>
+<a class="util-btn" id="btn-boss2" href="boss.html" style="text-decoration:none" data-en="Boss Room ▸">Boss 房 ▸</a>
+</div>
+<div id="footnote" data-en="Original floor design; IF Alaz non-canon. AI-assisted, curator @roblox01011. Shared CC0 PBR/models from Floor 001, zero duplicated binaries.">本層為計畫原創；IF 阿拉茲非正典。AI 協助製作，策展 @roblox01011。共用第 001 層 CC0 PBR／模型，零重複二進位。</div>
+</div>
+
+<div id="touch-controls">
+<div class="joy-zone" id="joy-zone"><div class="joy-knob" id="joy-knob"></div></div>
+<div class="touch-pad">
+<button class="t-btn" id="t-atk">攻擊</button><button class="t-btn" id="t-skill">劍技</button>
+<button class="t-btn" id="t-act">互動</button><button class="t-btn" id="t-view">俯瞰</button>
+</div>
+</div>
+
+<div class="panel" id="dialogue">
+<div id="dlg-name"></div><div id="dlg-text"></div>
+<div id="dlg-choices"></div>
+<div id="dlg-next"><button id="dlg-btn">繼續 ▸</button></div>
+</div>
+
+<script type="module">
+import { launchLinkStartLogin} from '../../shared/link-start-login.js';
+import { initSaoVfx} from '../../sao-vfx.js';
+import { Floor013World} from './world-engine.js';
+import * as THREE from 'three';
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const en = params.get('lang') === 'en';
+if (en) {
+document.documentElement.lang = 'en';
+document.title = 'Floor 13: Cinder Wastes and Ashkiln (3D Explorable World) | SAO 100 Floors';
+document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.dataset.en;});
+$('btn-boss').href = 'boss.html?lang=en'; $('btn-boss2').href = 'boss.html?lang=en';
+}
+const shotMode = params.has('shot');
+try { initSaoVfx();} catch {}
+
+let toastTimer = null, engine = null;
+const ui = {
+hud(h) {
+$('player-name').textContent = h.playerId;
+$('hp-fill').style.width = `${h.hp / h.hpMax * 100}%`;
+$('hp-fill').style.background = h.hp / h.hpMax < 0.3? 'linear-gradient(90deg,#c22e4a,#f43f5e)': 'linear-gradient(90deg,#2fbf71,#7be495)';
+$('hp-text').textContent = `${h.hp} / ${h.hpMax}`;
+$('col-text').textContent = `${h.col.toLocaleString()} Col`;
+$('clock-phase').textContent = en? (h.phase.id === 'silent'? 'Silent Period': 'Vent Rotation'): `地熱・${h.phase.nameZh}`;
+$('clock-note').textContent = en? '90-min cycle (demo 270 s, silence 24 s)': `${h.phase.note}（demo 270 秒）`;
+$('clock-fill').style.width = `${Math.round(h.cycleT / h.cycleTotal * 100)}%`;
+$('fps').textContent = `FPS ${h.fps} // ${h.quality}`;
+$('quest-panel').innerHTML = h.quests.map(q =>
+`<div><span class="q-title ${q.done? 'q-done': ''}">${q.title}</span><br/>${q.step}</div>`
+).join('<hr style="border:none;border-top:1px solid rgba(255,255,255,.14);margin:7px 0"/>');
+const tp = $('target-panel');
+if (h.target) { tp.style.display = 'block'; $('target-name').textContent = h.target.name;
+$('target-fill').style.width = `${h.target.hp / h.target.hpMax * 100}%`;}
+else tp.style.display = 'none';
+},
+dialogue(d) {
+const box = $('dialogue');
+if (!d) { box.style.display = 'none'; return;}
+box.style.display = 'block';
+$('dlg-name').textContent = d.name; $('dlg-text').textContent = d.text;
+const ch = $('dlg-choices'); ch.innerHTML = '';
+if (d.choices) d.choices.forEach((c, i) => {
+const b = document.createElement('button'); b.textContent = c.label;
+b.onclick = () => engine.nextDialogue(i); ch.appendChild(b);
+});
+$('dlg-btn').textContent = d.last &&!d.choices? (en? 'Close': '關閉'): (en? 'Next ▸': '繼續 ▸');
+$('dlg-next').style.display = d.choices? 'none': 'block';
+},
+toast(text) {
+const t = $('toast'); t.textContent = text; t.style.display = 'block';
+clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.display = 'none';}, 4600);
+},
+prompt(text) {
+const p = $('interact-prompt');
+if (text) { p.style.display = 'block'; p.textContent = text;} else p.style.display = 'none';
+},
+damage(amount, worldPos, label, isPlayer = false) {
+if (!engine) return;
+const v = worldPos.clone().project(engine.camera);
+const el = document.createElement('div');
+el.className = 'dmg-pop';
+el.style.left = `${(v.x * 0.5 + 0.5) * innerWidth}px`;
+el.style.top = `${(-v.y * 0.5 + 0.5) * innerHeight}px`;
+el.style.color = isPlayer? '#f43f5e': '#ffe9b8';
+el.textContent = `${amount}${label? ' ' + label: ''}`;
+$('damage-layer').appendChild(el); setTimeout(() => el.remove(), 980);
+}
+};
+
+engine = new Floor013World($('world-canvas'), ui);
+window.__f013 = { engine, THREE};
+
+const qualityCycle = ['cinema', 'balanced', 'eco'];
+const qualityLabel = en? { cinema: 'Cinema', balanced: 'Balanced', eco: 'Eco'}: { cinema: '電影', balanced: '平衡', eco: '極速省電'};
+const qLabel = q => `${en? 'Quality': '畫質'}：${qualityLabel[q]}`;
+$('btn-quality').textContent = qLabel(engine.quality);
+$('btn-quality').addEventListener('click', () => {
+const next = qualityCycle[(qualityCycle.indexOf(engine.quality) + 1) % 3];
+engine.setQuality(next); $('btn-quality').textContent = qLabel(next);
+});
+let soundOn = true;
+const sLabel = () => `${en? 'Sound': '音效'}：${soundOn? (en? 'On': '開'): (en? 'Off': '關')}`;
+$('btn-sound').textContent = sLabel();
+$('btn-sound').addEventListener('click', () => { soundOn =!soundOn; engine.setSound(soundOn); $('btn-sound').textContent = sLabel();});
+$('btn-cycle').addEventListener('click', () => engine.jumpToSilent());
+document.querySelectorAll('.hb-slot').forEach(el =>
+el.addEventListener('click', () => engine.useSkill(Number(el.dataset.skill))));
+$('dlg-btn').addEventListener('click', () => engine.nextDialogue());
+
+const joyZone = $('joy-zone'), joyKnob = $('joy-knob');
+let joyId = null;
+const joyMove = e => {
+const r = joyZone.getBoundingClientRect();
+let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len;}
+joyKnob.style.transform = `translate(${dx * 34}px, ${dy * 34}px)`;
+engine.setJoystick(dx, dy);
+};
+joyZone.addEventListener('pointerdown', e => { joyId = e.pointerId; joyZone.setPointerCapture(joyId); joyMove(e);});
+joyZone.addEventListener('pointermove', e => { if (e.pointerId === joyId) joyMove(e);});
+const joyEnd = () => { joyId = null; joyKnob.style.transform = ''; engine.setJoystick(0, 0);};
+joyZone.addEventListener('pointerup', joyEnd); joyZone.addEventListener('pointercancel', joyEnd);
+$('t-atk').addEventListener('click', () => engine.attack());
+$('t-skill').addEventListener('click', () => engine.useSkill(0));
+$('t-act').addEventListener('click', () => engine.interact());
+$('t-view').addEventListener('click', () => { engine.topView =!engine.topView;});
+
+function enterWorld(playerId) {
+$('title-overlay').classList.add('hidden');
+$('hud').classList.add('visible');
+engine.start(playerId || 'PLAYER');
+}
+if (shotMode) enterWorld(localStorage.getItem('sao_player_id') || 'KIRITO');
+else $('btn-start').addEventListener('click', async () => {
+const { playerId} = await launchLinkStartLogin({
+floorNumber: 13,
+floorTitle: en? 'Cinder Wastes and Ashkiln': '熔火荒原與灰窯鎮',
+floorSubtitle: 'FLOOR 013 // CINDER WASTES AND ASHKILN',
+allowCustomId: true
+});
+enterWorld(playerId);
+});
+</script>
+</body>
+</html>

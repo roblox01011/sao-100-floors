@@ -119,6 +119,12 @@ Floor boss: **Alaz the Blaze Shooter（熔渣射手・阿拉茲）** — the nam
 - `bible-compliance-and-self-score.md`: design-bible item-by-item comparison table + NARRATIVE six-dimension self-score 95/100
 - `environment.yaml`: indentation repaired, 7 sub_zones added
 
+## Playable Demo
+
+- Main world: [`../../docs/demos/floor-013/`](../../docs/demos/floor-013/) (Ashkiln / sieve village / cooling station / drifting & distant wastes / scorched grotto / rift heat pipes / Kiln-Heart Layer; 90-min geothermal cycle accelerated to 270 s, silence 24 s; 4 NPCs, main quest + 3 side quests completable)
+- Boss fight: [`../../docs/demos/floor-013/boss.html`](../../docs/demos/floor-013/boss.html) (Alaz, 4 HP bars, 3 phases, 5 moves, cooling-channel quench / pillar cover / Switch / Q ally; LA thrown-blade form is a provisional implementation pending maintainer confirmation)
+- Shared modules: `docs/shared/link-start-login.js`, Floor 001 `aincrad-lighting.js` + CC0 PBR/GLB models, `docs/sao-vfx.js`, zero duplicated binaries; add `?lang=en` for English UI. The `docs/app.js` entry mount is left to the maintainer after merge; this PR does not modify `app.js`.
+
 ## AI Collaboration Disclosure
 
 This floor was researched and structured with AI assistance (`ai_assisted: true`), including this English translation; original content is annotated in place and game-version sources are tiered and marked non-canon. Submitted for community review — proofreading and rewrites welcome. No official ripped assets, no infringing audio/images.
