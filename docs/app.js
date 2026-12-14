@@ -35,7 +35,6 @@ const COPY = {
     btnWhitecat: '進入白貓小鎮 3D 漫遊',
     btnPlay3DF076: '⚡ Link Start · 進入第 76 層弧光之層 3D 世界',
     btnPlay3DF080: '☁️ Link Start · 進入第 80 層雲層穿破點 3D 世界',
-    btnPlay3DF021: '💧 Link Start · 進入第 21 層引水台地與歸水鎮 3D 世界',
     btnPlayCopied: '✓ 已複製！貼給 AI 即可潛行試玩',
     claimTitle: (pad, name) => `[Floor Claim] 認領第 ${pad} 層：${name}`,
     statusText: (s, raw) => raw,
@@ -84,7 +83,6 @@ const COPY = {
     btnWhitecat: 'Explore Whitecat Coast in 3D',
     btnPlay3DF076: '⚡ Link Start · Explore Floor 076 Arcturia 3D',
     btnPlay3DF080: '☁️ Link Start · Explore Floor 080 Cloudbreak 3D',
-    btnPlay3DF021: '💧 Link Start · Explore Floor 021 Aqueduct Terrace & Homewater 3D',
     btnPlayCopied: '✓ Copied! Paste into any AI to play',
     claimTitle: (pad, name) => `[Floor Claim] Claim Floor ${pad}: ${name}`,
     statusText: (s) => ({ complete: 'Complete', review: 'In Review', draft: 'In Progress', open: 'Open' }[s] || 'Open'),
@@ -282,8 +280,6 @@ function selectFloor(f, scrollToAtlas = false) {
     actions.push(`<a class="btn-ivory" href="${BASE}/demos/floor-016/${suffix}">${T.btnPlay3DBoss(16)}</a>`);
   } else if (f.floor === 20) {
     actions.push(`<a class="btn-ivory" href="${BASE}/demos/floor-020/">${T.btnPlay3DF020}</a>`);
-  } else if (f.floor === 21) {
-    actions.push(`<a class="btn-ivory" href="${BASE}/demos/floor-021/">${T.btnPlay3DF021}</a>`);
   } else if (f.floor === 27) {
     actions.push(`<a class="btn-ivory" href="${BASE}/demos/floor-027/">${T.btnPlay3DF027}</a>`);
   } else if (f.floor === 41) {

@@ -99,7 +99,7 @@ human_curator: "@roblox01011"
 - **主世界**：[`docs/demos/floor-021/index.html`](../../docs/demos/floor-021/index.html) — 歸水鎮與引水拱橋、水鐘 100 分鐘水位循環（demo 加速 240 秒、比例照文件）、4 位 NPC 全登場可對話、主線〈水鐘停擺的那一格〉完整可跑通＋3 條支線、怪物即時戰鬥（劍技幀照 `data/frame-data.json`）、跨層 flag 接口（承 20 層讀影→讀水；`flag_f021_pine_seedlings_to_f022`／`flag_f021_caravan_lake_order` 產出端在本層）
 - **Boss 房**：[`docs/demos/floor-021/boss.html`](../../docs/demos/floor-021/boss.html) — 閘守巨獺・巴倫 5 條血、三階段、前搖 ≥0.8 秒、開閘放水沖壩、Switch/Q 隊友、LA 水鐘短劍「歸潮」
 - 共用模組：`docs/shared/link-start-login.js`、`docs/demos/floor-001/aincrad-lighting.js`（4×MSAA／Contact AO／Bloom）、glb-rig-loader 模式（`shared-rig-loader.js`）、`docs/sao-vfx.js`；零重複二進位（引用 floor-001 模型與 CC0 PBR 貼圖）。WASD／拖曳／Shift／V 俯瞰／觸控搖桿、三段畫質、FPS 顯示。
-- 線上入口：https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-021/ （合併後生效）
+- 線上入口：https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-021/ （合併後生效；入口走本 README 連結，`docs/app.js` 保持上游版不另改）
 - 本 demo 全部原創標註同上表；ALO New Aincrad 21 層 stone golem 不可挪用，demo 未採用。
 
 ## 深化規格索引（合規修正）
