@@ -8,17 +8,17 @@ export function initAudio(){ if(ctx) return ctx;
  const filt=ctx.createBiquadFilter(); filt.type='bandpass'; filt.frequency.value=480; filt.Q.value=0.6;
  windGain=ctx.createGain(); windGain.gain.value=0.05;
  src.connect(filt).connect(windGain).connect(master); src.start();
- setInterval(()=>{ if(windGain) windGain.gain.linearRampToValueAtTime(0.03+Math.random()*0.09, ctx.currentTime+2.5); },2600);
+ setInterval(()=>{ if(windGain&&ctx.state==='running') windGain.gain.linearRampToValueAtTime(0.03+Math.random()*0.09, ctx.currentTime+2.5); },2600);
  return ctx; }
-export function bell(freq=523.25, vol=0.22){ if(!ctx) return; const t=ctx.currentTime;
+export function bell(freq=523.25, vol=0.22){ if(!ctx||ctx.state!=='running') return; const t=ctx.currentTime;
  [1,2.02,2.94].forEach((m,i)=>{ const o=ctx.createOscillator(), g=ctx.createGain();
   o.frequency.value=freq*m; g.gain.setValueAtTime(vol/(i+1),t); g.gain.exponentialRampToValueAtTime(0.0001,t+2.8);
   o.connect(g).connect(master); o.start(t); o.stop(t+3); }); }
-export function swing(){ if(!ctx) return; const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain();
+export function swing(){ if(!ctx||ctx.state!=='running') return; const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain();
  o.type='sawtooth'; o.frequency.setValueAtTime(900,t); o.frequency.exponentialRampToValueAtTime(240,t+0.16);
  g.gain.setValueAtTime(0.06,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.18);
  o.connect(g).connect(master); o.start(t); o.stop(t+0.2); }
-export function hit(){ if(!ctx) return; const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain();
+export function hit(){ if(!ctx||ctx.state!=='running') return; const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain();
  o.type='square'; o.frequency.setValueAtTime(160,t); o.frequency.exponentialRampToValueAtTime(60,t+0.12);
  g.gain.setValueAtTime(0.12,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.14);
  o.connect(g).connect(master); o.start(t); o.stop(t+0.15); }

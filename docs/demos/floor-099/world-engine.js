@@ -15,7 +15,9 @@ export function createEngine(canvas){
  scene.add(sun);
  scene.add(new THREE.HemisphereLight(0xdcebf8,0x8a7a66,0.85));
  const rubyGlow=new THREE.PointLight(0xff5a4a,1.4,260); rubyGlow.position.set(0,70,-110); scene.add(rubyGlow); // 2400K ruby afterglow
- let pipeline=null; try{ pipeline=createAincradCinemaPipeline(renderer,camera); if(pipeline) pipeline.setMood('dawn'); }catch(e){ pipeline=null; }
+ const pipeline=createAincradCinemaPipeline(renderer,camera); // signature (renderer,camera) per floor-001 source; render(scene)
+ if(!pipeline) throw new Error('Aincrad cinema pipeline unavailable: WebGL2 required');
+ pipeline.setMood('dawn');
  const quality={tier:'balanced'};
  function resize(){ const w=innerWidth,h=innerHeight;
    renderer.setPixelRatio(Math.min(devicePixelRatio,quality.tier==='cinema'?2:quality.tier==='balanced'?1.5:1));
@@ -23,10 +25,10 @@ export function createEngine(canvas){
  addEventListener('resize',resize); resize();
  function setQuality(t){ quality.tier=t; sun.castShadow=t!=='eco'; resize(); }
  function render(){ if(pipeline&&quality.tier!=='eco') pipeline.render(scene); else renderer.render(scene,camera); }
- return {renderer,scene,camera,sun,render,setQuality,quality};
+ return {renderer,scene,camera,sun,render,setQuality,quality,pipelineActive:true};
 }
 export function createControls(getPos){
- const keys={}, joy={x:0,y:0,active:false}; let yaw=Math.PI, pitch=0.32, bird=false, dragging=false, lx=0, ly=0;
+ const keys={}, joy={x:0,y:0,active:false}; let yaw=Math.PI, pitch=0.16, bird=false, dragging=false, lx=0, ly=0;
  addEventListener('keydown',e=>{ keys[e.code]=true; if(e.code==='KeyV') bird=!bird; });
  addEventListener('keyup',e=>keys[e.code]=false);
  addEventListener('pointerdown',e=>{ if(e.target.closest('button,.panel,#joystick')) return; dragging=true; lx=e.clientX; ly=e.clientY; });
@@ -53,7 +55,7 @@ export function createControls(getPos){
      const sin=Math.sin(yaw), cos=Math.cos(yaw);
      pos.x+=(fx*cos-fz*sin)*speed*dt; pos.z+=(fz*cos+fx*sin)*speed*dt; moving=true;
      const rr=Math.hypot(pos.x,pos.z); if(rr>112){ pos.x*=112/rr; pos.z*=112/rr; } }
-   const dist=bird?150:15, height=bird?120:6.5+pitch*9;
+   const dist=bird?150:17, height=bird?120:5.2+pitch*8;
    camera.position.set(pos.x+Math.sin(yaw)*dist*Math.cos(pitch*0.6),height,pos.z+Math.cos(yaw)*dist*Math.cos(pitch*0.6));
    camera.lookAt(pos.x,2.2,pos.z);
    return moving;

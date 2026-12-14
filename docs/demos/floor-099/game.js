@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { launchLinkStartLogin } from '../../shared/link-start-login.js';
 import { initSaoVfx } from '../../sao-vfx.js';
-import { loadSharedGlb } from '../floor-015/shared-rig-loader.js';
+import { loadSmartGlb } from '../floor-001/glb-rig-loader.js';
 import { FLOOR, LANDMARKS, NPCS, QUEST_CHAIN, SKILLS, loadSave, storeSave } from './world-data.js';
 import { buildWorld } from './world-assets.js';
 import { createEngine, createControls } from './world-engine.js';
@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id);
 const save=loadSave(); const flags=save.world_flags;
 let questIdx=QUEST_CHAIN.findIndex(q=>!flags[q.flag]); if(questIdx<0) questIdx=QUEST_CHAIN.length;
 const eng=createEngine($('scene')); const world=buildWorld(THREE,eng.scene);
-try{ initSaoVfx(); }catch(e){}
+initSaoVfx();
 const playerPos=new THREE.Vector3(0,0,80);
 function figure(color,h=1.74){ const g=new THREE.Group();
  const body=new THREE.Mesh(new THREE.CapsuleGeometry(0.34,h-0.68,6,12),
@@ -22,11 +22,17 @@ function figure(color,h=1.74){ const g=new THREE.Group();
    new THREE.MeshStandardMaterial({color:0xe8c39a,roughness:0.65}));
  head.position.y=h+0.12; g.add(head); return g; }
 const player=figure(0x2c3e57); player.position.copy(playerPos); eng.scene.add(player);
-loadSharedGlb('player_swordsman.glb',{targetHeight:1.74,role:'player'}).then(r=>{
+loadSmartGlb('player_swordsman.glb',{targetHeight:1.74,role:'player'}).then(r=>{
  if(r&&r.group){ player.clear(); player.add(r.group); player.userData.rig=r; } }).catch(()=>{});
+function nameSprite(text){ const c=document.createElement('canvas'); c.width=512; c.height=96;
+ const x=c.getContext('2d'); x.font='bold 44px sans-serif'; x.textAlign='center';
+ x.fillStyle='rgba(8,16,28,0.72)'; x.fillRect(56,14,400,66); x.fillStyle='#ffe9b0'; x.fillText(text,256,62);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));
+ s.scale.set(5.4,1.0,1); s.position.y=3.1; return s; }
 const npcObjs=NPCS.map(n=>{ const o=figure(n.color); o.position.set(n.pos[0],0,n.pos[1]);
+ o.add(nameSprite(n.zh)); o.userData={home:new THREE.Vector3(n.pos[0],0,n.pos[1]),phase:Math.random()*6.28};
  eng.scene.add(o);
- loadSharedGlb(n.model,{targetHeight:1.7,role:'npc'}).then(r=>{ if(r&&r.group){ o.clear(); o.add(r.group); } }).catch(()=>{});
+ loadSmartGlb(n.model,{targetHeight:1.7,role:'npc'}).then(r=>{ if(r&&r.group){ o.clear(); o.add(r.group); } }).catch(()=>{});
  return {...n,obj:o,line:0}; });
 // enemies: quest-event gargoyle + broken-bridge knight (@chichen1211)
 function enemy(zh,pos,color,hp,scale=1){ const o=figure(color,2.1*scale); o.position.set(pos[0],0,pos[1]);
@@ -62,6 +68,10 @@ let skillCd=0, allyCd=0;
 function attack(skill){ if(skillCd>0) return; initAudio(); swing();
  skillCd=(skill.startup+skill.active+skill.recovery)/60;
  player.rotation.y+=0.6;
+ const arc=new THREE.Mesh(new THREE.TorusGeometry(2.6,0.16,8,24,2.2),
+   new THREE.MeshBasicMaterial({color:0x9fd8ff,transparent:true,opacity:0.9}));
+ arc.position.copy(playerPos).y=1.5; arc.rotation.x=Math.PI/2; arc.rotation.z=Math.random()*3;
+ eng.scene.add(arc); setTimeout(()=>eng.scene.remove(arc),skill.active*1000/60+120);
  [gargoyle,knight].forEach(e=>{ if(!e.alive) return;
    if(playerPos.distanceTo(e.obj.position)<5.2){ e.hp-=Math.round(2600*skill.dmg); hit();
      toast(e.zh+' HP '+Math.max(0,e.hp).toLocaleString());
@@ -100,6 +110,9 @@ function loop(now){ requestAnimationFrame(loop); const dt=Math.min(0.05,(now-las
    b.position.set(Math.cos(b.userData.a)*b.userData.r,b.userData.h+Math.sin(now*0.001+b.userData.r)*2,Math.sin(b.userData.a)*b.userData.r);
    b.rotation.y=-b.userData.a; });
  world.gate.rotation.z+=dt*0.4;
+ npcObjs.forEach(n=>{ const u=n.obj.userData; u.phase+=dt*0.35;
+   n.obj.position.x=u.home.x+Math.sin(u.phase)*3.2; n.obj.position.z=u.home.z+Math.cos(u.phase*0.8)*2.4;
+   n.obj.rotation.y=Math.atan2(Math.cos(u.phase),-Math.sin(u.phase*0.8)); });
  [gargoyle,knight].forEach(e=>{ if(!e.alive) return; e.atkCd-=dt;
    const d=playerPos.distanceTo(e.obj.position);
    if(d<16&&d>3.4){ const dir=playerPos.clone().sub(e.obj.position).setY(0).normalize();
