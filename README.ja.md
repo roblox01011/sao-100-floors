@@ -4,11 +4,26 @@
 
 > **「本当に空へ浮かぶ、鋼鉄の城でなければならない。」**
 > —— 真のフルダイブ五感没入ハードウェアと物理環境シミュレーターが誕生するその日までに、世界中のプレイヤーと AI の力を結集し、浮遊城《アインクラッド》全 100 層の魂と設計図をすべて創り上げる非営利オープンソース企画です。
+>
+> 🌱 **Powered by [`The Seed`](https://github.com/waterdolphinkiller/the-seed)** — 本リポジトリは、純粋なオープンソース仮想世界コアエンジン [`waterdolphinkiller/the-seed`](https://github.com/waterdolphinkiller/the-seed)（自律カーネル・クロスワールド移行プロトコル Seed Nexus・Web3D ランタイム）上で稼働する **コミュニティ世界パック #001** です。
 
 [繁體中文](./README.md) | [English](./README.en.md) | **🇯🇵 日本語** | [🏰 100層インタラクティブ観測塔](https://waterdolphinkiller.github.io/sao-100-floors/) | [🎮 第1層《はじまりの街》3D実機デモ](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-001/) | [⚔️ イルファング 3Dボス戦](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-001/boss.html) | [🌬️ 第80層 3Dグレーボックス](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-080/)
 
 > 💡 **日本語での参加・Issue 作成・Pull Request 投稿を大歓迎します！**
 > ストーリー、ボス設計、NPC、マップ、BGM、3D モデル、コード——どんな得意分野でも OK。日本語単体でも、AI 翻訳併記でもそのまま受け付けています。
+
+---
+
+## 🎮 設定資料だけじゃない！今すぐ遊べる3つの実機ビルド＆開発者ハブ
+
+本企画は **データ駆動型（Data-Driven）ゲーム設計** を採用しており、各層の YAML/JSON データと連動する **3つの実行可能なゲーム＆エンジン** がすでに稼働しています：
+
+| 実機ビルド | 内容 | 今すぐプレイ / ソース |
+| :--- | :--- | :--- |
+| **🏰 第1層 3D実機ワールド＆ボス戦** | インストール不要のブラウザ Three.js + PBR + HDRI 実機デモ（街探索・パリィ・スイッチ交代でイルファング戦） | **[▶️ 今すぐプレイ](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-001/)** · [`docs/demos/floor-001/`](./docs/demos/floor-001/) |
+| **☁️ 第80層 3Dグレーボックス実機** | コミュニティ層主 `@jeffery0103` 制作の立体3D探索デモ | **[▶️ 今すぐプレイ](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-080/)** · [`docs/demos/floor-080/`](./docs/demos/floor-080/) |
+| **⚡ Link Start テキスト潜行エンジン** | 30層以上の天候・NPC行動・フラグをエンジンが決定論的に計算し AI が描写する Python ゲーム原型 | **[📂 エンジン＆起動ガイド](./prototypes/link-start/README.md)** |
+| **🛠️ 自分の階層を創る＆共用3D資産** | 空き階層の立候補・共用3Dモデル/CC0 PBR素材・開発者全体アナウンス | **[⚔️ 階層に立候補](https://github.com/waterdolphinkiller/sao-100-floors/issues/new?template=floor-claim.yml)** · **[🎨 共用3D資産](./assets/README.md)** · **[📢 開発者案内 #150](https://github.com/waterdolphinkiller/sao-100-floors/discussions/150)** |
 
 ---
 
