@@ -47,3 +47,22 @@ persona:
       price_col: 900
       note: "每日租金區間 600-1200，依裝備等級"
 ```
+
+## daily_routine package_stack 與知識三級【本計畫原創，作息時刻正典查無】
+```yaml
+evaluation: package_stack
+variants: {priority: [world_flag_event, festival, rain, quest_stage, weekday, default]}
+packages:
+  - {id: quest_override, priority: 100, activity: quest_dialogue, interruptible_by: [combat, world_flag_event], must_complete: true}
+  - {id: sleep, priority: 80, activity: sleep, schedule: {start: "23:00", duration_min: 420}}
+  - {id: work, priority: 60, activity: work, schedule: {start: "08:00", duration_min: 600}, service_window: {open: "08:00", close: "18:00"}}
+  - {id: evening_social, priority: 40, activity: sandbox, schedule: {start: "18:30", duration_min: 150}, gossip_window: true}
+  - {id: fallback_home, priority: 0, activity: sandbox, conditions: []}
+knowledge_boundary:
+  knows_well: [{scope: own_floor_town, topics: [granzam_layout, local_prices, kob_public_info]}]
+  heard_of: [{scope: adjacent_floors, topics: [pani_rumor, floor_cleared], confidence_cap: 0.7}, {scope: distant_floors, topics: [boss_names], confidence_cap: 0.4}]
+  unaware: [real_world, game_mechanics, future_events, heathcliff_identity]
+rumor_propagation: {exchange_when: [same_location, gossip_window], confidence_decay_per_hop: 0.9, cross_floor_delay_days: {same_floor: 0, adjacent: 1, distant_3plus: 3}, stop_below_confidence: 0.2}
+```
+
+> 譯名統一註明【原創 NPC】：Tomas 統一中譯「托瑪斯」；與其他樓層同名角色無關，本層 character 以北麓村長身分區分。
