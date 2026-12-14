@@ -15,7 +15,7 @@ export class WorldEngine{
     this.scene.add(sun); this.scene.add(new THREE.HemisphereLight(F.sky,0x3a332a,.85));
     const built=buildWorld(this.scene,F); this.colliders=built.colliders;
     this.player=makeFigure(0x2b4c7e); this.player.position.set(0,0,16); this.scene.add(this.player);
-    loadSmartGlb('player_swordsman.glb',{targetHeight:1.72,role:'player'}).then(m=>{ if(m){const o=m.scene||m; o.position.copy(this.player.position); this.scene.add(o); this.player.visible=false; this.glb=o;} }).catch(()=>{});
+    loadSmartGlb('player_swordsman.glb',{targetHeight:1.72,role:'player'}).then(m=>{ const o=m&&(m.group||m.scene); if(o&&o.isObject3D){ o.position.copy(this.player.position); this.scene.add(o); this.player.visible=false; this.glb=o; } }).catch(()=>{});
     try{ this.pipeline=createAincradCinemaPipeline(this.renderer,this.camera); this.pipeline?.setMood(F.mood||'afternoon'); }catch{ this.pipeline=null; }
     this.quality=1; this.frames=0; this.fpsT=performance.now(); this.fps=60;
     this.bind(canvas); this.resize();
