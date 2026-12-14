@@ -138,6 +138,7 @@ class TestFloor080Consistency(unittest.TestCase):
             ("gearwork-wind-tunnel-core", 0.0, 680.0, 160.0),
             ("central-load-pillars", 0.0, 0.0, 85.0),
             ("f079-service-shaft", -650.5, -650.5, 20.0),
+            ("f079-arrival-stairwell", -760.0, -520.0, 14.0),
         ]
         cis = next(z for z in self.mp["zones"] if z["id"] == "froststeel-cistern")
         cx0, cx1, cy0, cy1 = box_bounds(cis)
@@ -158,6 +159,68 @@ class TestFloor080Consistency(unittest.TestCase):
                 ox = abs(float(a["center"]["x"]) - float(b["center"]["x"])) < (float(a["size_m"]["x"]) + float(b["size_m"]["x"])) / 2.0
                 oy = abs(float(a["center"]["y"]) - float(b["center"]["y"])) < (float(a["size_m"]["y"]) + float(b["size_m"]["y"])) / 2.0
                 self.assertFalse(ox and oy, f"Field zones overlap: {a['id']} vs {b['id']}")
+
+        # T-28（S-5）：L-01..L-10 微地標與每個 zone 淨距均 ≥ 20 m；新路網點在圓盤內且不穿過迷宮圓筒
+        lms = self.mp.get("landmarks", [])
+        self.assertEqual(len(lms), 10)
+        rect_zones = [cis] + fzones
+        ow = next(z for z in self.mp["zones"] if z["id"] == "outer-truss-walkway")
+        ow_r = float(ow["arc_radius_m"])
+        ow_hw = float(ow["width_m"]) / 2.0
+        ow_half_ang = (float(ow["arc_length_m"]) / 2.0) / ow_r
+        for lm in lms:
+            lx, ly = float(lm["pos"]["x"]), float(lm["pos"]["y"])
+            lsx, lsy = float(lm["size_m"]["x"]) / 2.0, float(lm["size_m"]["y"]) / 2.0
+            lx0, lx1, ly0, ly1 = lx - lsx, lx + lsx, ly - lsy, ly + lsy
+            for px, py in ((lx0, ly0), (lx0, ly1), (lx1, ly0), (lx1, ly1)):
+                self.assertLessEqual(math.hypot(px, py), R, f"Landmark {lm['id']} corner exceeds rim")
+            for rz in rect_zones:
+                rx0, rx1, ry0, ry1 = box_bounds(rz)
+                dx = max(0.0, max(rx0 - lx1, lx0 - rx1))
+                dy = max(0.0, max(ry0 - ly1, ly0 - ry1))
+                self.assertGreaterEqual(math.hypot(dx, dy), 20.0, f"Landmark {lm['id']} < 20 m from {rz['id']}")
+            for ename, ex, ey, er in existing_circles:
+                nx = max(lx0, min(ex, lx1))
+                ny = max(ly0, min(ey, ly1))
+                self.assertGreaterEqual(math.hypot(ex - nx, ey - ny) - er, 20.0, f"Landmark {lm['id']} < 20 m from {ename}")
+            lr = math.hypot(lx, ly)
+            lang = math.atan2(ly, lx)
+            if abs(lang) <= ow_half_ang:
+                self.assertGreaterEqual(abs(lr - ow_r) - ow_hw - max(lsx, lsy), 20.0, f"Landmark {lm['id']} < 20 m from walkway")
+
+        gx, gy, gr = 0.0, 680.0, 160.0
+        for r in self.mp["routes"]:
+            if r["id"] == "route-town-to-catwalk":
+                continue
+            wps = r["waypoints"]
+            for wx, wy, _wz in wps:
+                self.assertLessEqual(math.hypot(float(wx), float(wy)), R, f"Route {r['id']} waypoint outside rim")
+            for k in range(len(wps) - 1):
+                ax, ay = float(wps[k][0]), float(wps[k][1])
+                bx, by = float(wps[k + 1][0]), float(wps[k + 1][1])
+                vx, vy = bx - ax, by - ay
+                v2 = vx * vx + vy * vy
+                t = max(0.0, min(1.0, ((gx - ax) * vx + (gy - ay) * vy) / v2)) if v2 > 1e-9 else 0.0
+                px, py = ax + t * vx, ay + t * vy
+                self.assertGreaterEqual(math.hypot(px - gx, py - gy), gr - 0.5, f"Route {r['id']} passes through gearwork core")
+
+        # T-37（S-9）：確認 route-sw-stair-to-f4 接上 route-sw-f4-to-f079，且首登進城路線全長 = 743 ± 5 m
+        routes_by_id = {r["id"]: r for r in self.mp["routes"]}
+        st_r = routes_by_id["route-sw-stair-to-f4"]
+        f079_r = routes_by_id["route-sw-f4-to-f079"]
+        town_r = routes_by_id["route-sw-town-to-f4"]
+        self.assertEqual(st_r["waypoints"][-1][:2], f079_r["waypoints"][0][:2], "Stair route must connect to route-sw-f4-to-f079")
+        l06 = next(lm for lm in lms if lm["id"] == "L-06")
+        march_pts = st_r["waypoints"] + [
+            [float(l06["pos"]["x"]), float(l06["pos"]["y"]), 0.0],
+            town_r["waypoints"][1],
+            town_r["waypoints"][0],
+        ]
+        march_len = sum(
+            math.hypot(b[0] - a[0], b[1] - a[1])
+            for a, b in zip(march_pts, march_pts[1:])
+        )
+        self.assertLessEqual(abs(march_len - 743.0), 5.0, f"First-arrival march length {march_len:.2f} m != 743 ± 5 m")
 
         for z in self.mp["zones"]:
             self.assertIn(z["sub_zone_id"], valid_subs, f"Unknown sub_zone_id: {z['sub_zone_id']}")
@@ -340,6 +403,62 @@ class TestFloor080Consistency(unittest.TestCase):
         imports = json.loads(m.group(1))["imports"]
         for key in ("three", "three/addons/", "js-yaml"):
             self.assertIn(key, imports)
+
+        # D-21 / T-21：確保步行分支將 camera.rotation.z 歸零，避免軌道視角殘留翻滾角
+        walk_m = re.search(
+            r'if\s*\(\s*mode\s*===\s*"walk"\s*\)\s*\{\s*camera\.position\.copy.*?(?=\n\s*const\s+mx\b)',
+            html,
+            re.S,
+        )
+        self.assertIsNotNone(walk_m, "Missing walk mode camera branch in index.html")
+        self.assertRegex(
+            walk_m.group(0),
+            r"camera\.rotation\.z\s*=\s*0(?:\.0)?\s*;",
+            "Walk mode must reset camera.rotation.z = 0 to prevent horizon roll",
+        )
+
+        # D-29 / T-26：確認 index.html 引用的共用 CC0 PBR 材質、HDRI 與 GLB 路徑皆存在於磁碟上
+        for rel in re.findall(r"\.\./floor-001/textures/pbr/[A-Za-z0-9_.\-]+", html):
+            self.assertTrue((DEMO_DIR / rel).is_file(), f"Missing referenced PBR asset: {rel}")
+        for key in ("dark_iron", "castle_stone", "oak_wood"):
+            self.assertIn(key, html, f"Missing PBR suite reference: {key}")
+            for suf in ("diff", "nor", "rough"):
+                p = DEMO_DIR / f"../floor-001/textures/pbr/{key}_{suf}.webp"
+                self.assertTrue(p.is_file(), f"Missing PBR texture map: {p}")
+
+    def test_s7_boss_arena_bounds_and_telegraphs(self) -> None:
+        gw = next(z for z in self.mp["zones"] if z["id"] == "gearwork-wind-tunnel-core")
+        gw_r = float(gw["radius_m"])
+        b1 = gw["boss_arena_phase1"]
+        b2 = gw["boss_arena_phase2_3"]
+        st = gw["floor_81_stairwell"]
+        self.assertAlmostEqual(float(b1["diameter_m"]), 96.0, places=3)
+        self.assertAlmostEqual(float(b2["diameter_m"]), 84.0, places=3)
+        self.assertLessEqual(float(b1["diameter_m"]) / 2.0, gw_r)
+        self.assertLessEqual(float(b2["diameter_m"]) / 2.0, gw_r)
+
+        # 樓梯井 (0, 740, R=8 m) 不與 Ø96 m 外甲板 (y <= 728 m) 或北側 5 m 鋼網缺口端點重疊
+        dy_st = float(st["center"]["y"]) - float(b1["center"]["y"])
+        self.assertGreater(
+            dy_st - float(st["radius_m"]),
+            float(b1["diameter_m"]) / 2.0,
+            "floor_81_stairwell overlaps Phase 1 deck",
+        )
+        mesh_outer_r = float(b1["diameter_m"]) / 2.0 + 5.0
+        for sgn in (-1.0, 1.0):
+            mx = float(b1["center"]["x"]) + sgn * mesh_outer_r * math.sin(0.14)
+            my = float(b1["center"]["y"]) + mesh_outer_r * math.cos(0.14)
+            self.assertGreater(
+                math.hypot(mx - float(st["center"]["x"]), my - float(st["center"]["y"])),
+                float(st["radius_m"]),
+                "floor_81_stairwell overlaps north safety-mesh gap edge",
+            )
+
+        # boss.md 與 monsters.md 所有技能前搖皆須 >= 0.8 秒
+        for doc in ("boss.md", "monsters.md"):
+            txt = (F80 / doc).read_text(encoding="utf-8")
+            for val in re.findall(r"前搖\s*`?(\d+(?:\.\d+)?)\s*(?:秒|s)`?", txt):
+                self.assertGreaterEqual(float(val), 0.8, f"Telegraph < 0.8s in {doc}: {val}")
 
 
 if __name__ == "__main__":
