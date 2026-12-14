@@ -142,3 +142,5 @@ human_curator: "@roblox01011"
 | `flag_f029_caravan_escorted` | 《商隊靜默行》商隊抵達採集營 | 雲帆商隊長線 |
 | `flag_f029_silent_letter_resolved` | 《無聲洞的信》三結局擇一完成 | 奧姆傳聞冊 |
 - 地名接口：上層主城為**聽雨驛**（30 層，同步製作）；回聲驛（Echovar）傳聞中「上層的雨聲」即指聽雨驛方向，商隊靜默路線經 `flag_f029_unfinished_route_to_f030` 延伸至其入口，不定義 30 層內容。
+
+> 🎮 可玩 Demo：[灰燼峽與回聲驛 3D 探索世界](../../docs/demos/floor-029/) · [回聲巨像・坎農 Boss 廳](../../docs/demos/floor-029/boss.html)（全原創；禮讓條款保留）

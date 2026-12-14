@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>第 29 層：灰燼峽與回聲驛 | SAO 100 Floors</title>
+<meta name="description" content="灰燼峽黑岩峽谷、回聲驛 Echovar、無聲洞與回聲巨像坎農（全原創，禮讓條款保留）"/>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+body{margin:0;overflow:hidden;background:#0b121c;color:#f3efe6;font-family:Georgia,'Noto Serif TC',serif}
+#world-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;background:rgba(12,20,31,.86);border:1px solid rgba(214,168,90,.45);border-radius:12px;padding:12px 16px;backdrop-filter:blur(6px)}
+#hud{top:14px;left:14px;max-width:340px} #hud h1{font-size:19px;margin:0 0 6px} #hud p{margin:3px 0;font-size:13px;color:#c9d4e2}
+#quest{color:#ffd98a!important} #prompt{bottom:96px;left:50%;transform:translateX(-50%);font-size:15px;display:none}
+#toasts{bottom:14px;left:14px;font-size:13px;max-width:360px} #toasts div{margin:2px 0}
+#controls{top:14px;right:14px;font-size:12px;text-align:right} button{background:#1d2c42;color:#f3efe6;border:1px solid #d6a85a;border-radius:8px;padding:6px 10px;cursor:pointer;margin:2px}
+dialog{background:rgba(12,20,31,.96);color:#f3efe6;border:1px solid #d6a85a;border-radius:14px;max-width:520px;width:90vw}
+dialog p{white-space:pre-wrap;line-height:1.7}
+#joystick{display:none;position:fixed;bottom:26px;left:26px;width:110px;height:110px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);touch-action:none}
+#touch-btns{display:none;position:fixed;bottom:36px;right:26px}
+@media(pointer:coarse){#joystick{display:block}#touch-btns{display:block}#controls .keys{display:none}}
+</style></head><body>
+<canvas id="world-canvas"></canvas>
+<div class="panel" id="hud"><h1>第 29 層：灰燼峽與回聲驛</h1><p id="player-line"></p><p id="stat-line"></p><p id="quest"></p><p>全原創層；如其他人需要這一層，優先給他們，本份供取用整合註明出處。</p></div>
+<div class="panel" id="controls"><div class="keys">WASD 移動・拖曳視角・Shift 疾跑<br>V 俯瞰・E 互動・J/Space 劍技</div>
+<div><button data-q="0">電影</button><button data-q="1">平衡</button><button data-q="2">極速</button></div>
+<div id="fps">-- FPS</div><div><a href="boss.html" style="color:#ffd98a">前往 Boss 廳 →</a></div></div>
+<div class="panel" id="prompt"></div><div class="panel" id="toasts"></div>
+<div id="joystick"></div><div id="touch-btns"><button id="btn-interact">互動</button><button id="btn-attack">攻擊</button></div>
+<dialog id="dlg"><h3 id="dlg-title"></h3><p id="dlg-body"></p><button onclick="document.getElementById('dlg').close()">關閉</button></dialog>
+<script type="module">
+import { launchLinkStartLogin } from '../../shared/link-start-login.js';
+import { initSaoVfx } from '../../sao-vfx.js';
+import { FLOOR } from './world-data.js';
+import { WorldEngine } from './world-engine.js';
+import { WorldAudio } from './world-audio.js';
+import { Game } from './game.js';
+try{initSaoVfx();}catch{}
+const $=id=>document.getElementById(id);
+const engine=new WorldEngine($('world-canvas'),FLOOR);
+const audio=new WorldAudio(FLOOR);
+const ui={
+  hud(save,step){ $('stat-line').textContent=`HP ${Math.ceil(save.hp)} / ${FLOOR.playerHp}　Col ${save.col}　Lv.${FLOOR.level}`;
+    $('quest').textContent=step?('任務：'+step.title+' — '+step.hint):''; },
+  prompt(t){ $('prompt').style.display=t?'block':'none'; $('prompt').textContent=t; },
+  toast(m){ const d=document.createElement('div'); d.textContent=m; $('toasts').appendChild(d);
+    while($('toasts').children.length>5)$('toasts').firstChild.remove(); setTimeout(()=>d.remove(),5200); },
+  dialog(t,b){ $('dlg-title').textContent=t; $('dlg-body').textContent=b; $('dlg').showModal(); }
+};
+const game=new Game(engine,FLOOR,audio,ui);
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>engine.setQuality(+b.dataset.q)));
+launchLinkStartLogin({floorNumber:FLOOR.floor,floorTitle:FLOOR.title,floorSubtitle:FLOOR.subtitle}).then(r=>{
+  $('player-line').textContent='玩家：'+(r?.playerId||localStorage.getItem('sao_player_id')||'KIRITO'); audio.start();
+}).catch(()=>audio.start());
+let last=performance.now();
+function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.05,(now-last)/1000); last=now;
+  if(!document.hidden){ engine.step(dt); game.step(dt); engine.render(); } }
+requestAnimationFrame(loop);
+</script></body></html>
