@@ -1,8 +1,7 @@
 // Procedural assets + shared CC0 PBR textures / GLB models from ../floor-001 (zero duplicate binaries).
 // Scene dressing is [Original to this project]; texture/model credits stay with floor-001 CREDITS_CC0.json.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { loadSmartGlb } from '../floor-001/glb-rig-loader.js';
 
 export const PBR_BASE = new URL('../floor-001/textures/pbr/', import.meta.url).href;
 export const MODELS_BASE = new URL('../floor-001/models/', import.meta.url).href;
@@ -136,20 +135,13 @@ export function makeMonster(def) {
   [-0.1, 0.1].forEach(x => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeMat); e.position.set(x, 1.9, 0.24); g.add(e); });
   return g;
 }
-let _loader = null, _manifest = null;
 export async function loadSharedModel(filename, targetHeight = 1.78) {
   try {
-    if (!_manifest) _manifest = fetch(`${MODELS_BASE}manifest.json`).then(r => r.ok ? r.json() : { enabled: [] }).catch(() => ({ enabled: [] }));
-    const man = await _manifest;
-    if (Array.isArray(man.enabled) && man.enabled.length && !man.enabled.includes(filename)) return null;
-    if (!_loader) { _loader = new GLTFLoader(); _loader.setMeshoptDecoder(MeshoptDecoder); }
-    const gltf = await _loader.loadAsync(`${MODELS_BASE}${filename}`);
-    const model = gltf.scene;
-    const box3 = new THREE.Box3().setFromObject(model);
-    const size = new THREE.Vector3(); box3.getSize(size);
-    if (size.y > 0.01) { const s = targetHeight / size.y; model.scale.setScalar(s); model.position.y = -box3.min.y * s; }
-    model.traverse(n => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
-    const wrap = new THREE.Group(); wrap.add(model); return wrap;
+    const m = await loadSmartGlb(filename, { targetHeight, role: 'npc' });
+    const root = m && (m.group || m.scene || m);
+    if (!root || !root.isObject3D) return null;
+    root.traverse(n => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+    const wrap = new THREE.Group(); wrap.add(root); return wrap;
   } catch { return null; }
 }
 export function buildBossArena(scene, data) {
