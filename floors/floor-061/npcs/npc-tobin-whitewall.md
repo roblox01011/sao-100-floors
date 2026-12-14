@@ -37,3 +37,9 @@ persona:
     afternoon: "接待看房與代管申請，維護帳簿"
     evening: "湖風灶開伙，迎接回城的隊伍"
 ```
+
+## 5. 五類歸屬與作息／知識邊界摘要（深化 v1.1）【本計畫原創】
+
+- **五類歸屬**：1 商人系＋3 任務日常（住宅仲介／共用廚房）。本層不設 4 城鎮衛兵／5 AI 攻略夥伴（專案擴充類，非正典，引用須標明）。
+- **package_stack 作息**（作息時刻正典查無，一律【本計畫原創】）：優先序 quest_override > sleep > work > lunch > evening_social > fallback；variant_priority [world_flag_event, festival, rain, quest_stage, weekday, default]。名冊更新為 service_window 替代告示：名冊公告欄即時反映待售／長租／代管狀態。
+- **knowledge_boundary 三級**：knows_well＝賽爾姆堡空屋名冊與房價、湖風灶料理分級；heard_of＝鄰層傳聞 confidence cap 0.7、遠層 cap 0.4（傳聞延遲：鄰層 1 日、≥3 層 3–7 日、decay 0.9／跳）；unaware＝現實世界、遊戲機制、未來事件、他層 Boss 機制。

@@ -37,3 +37,9 @@ persona:
     afternoon: "島嶼沼澤與水道口的生態觀測"
     evening: "在湖風灶校對食材氣味強度表"
 ```
+
+## 5. 五類歸屬與作息／知識邊界摘要（深化 v1.1）【本計畫原創】
+
+- **五類歸屬**：2 情報系＋3 任務日常（生態情報）。本層不設 4 城鎮衛兵／5 AI 攻略夥伴（專案擴充類，非正典，引用須標明）。
+- **package_stack 作息**（作息時刻正典查無，一律【本計畫原創】）：優先序 quest_override > sleep > work > lunch > evening_social > fallback；variant_priority [world_flag_event, festival, rain, quest_stage, weekday, default]。夜間記錄為 work package：夜間觀測結果次晨更新音高對照表，情報以記錄檔呈現。
+- **knowledge_boundary 三級**：knows_well＝昆蟲型怪物索敵習性、Bull Slug 生態、氣味強度表；heard_of＝鄰層傳聞 confidence cap 0.7、遠層 cap 0.4（傳聞延遲：鄰層 1 日、≥3 層 3–7 日、decay 0.9／跳）；unaware＝現實世界、遊戲機制、未來事件、他層 Boss 機制。

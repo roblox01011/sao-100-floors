@@ -37,3 +37,9 @@ persona:
     afternoon: "往返迷宮島與中繼島，記錄湖況"
     evening: "在湖風灶吃晚餐，更新停航告示"
 ```
+
+## 5. 五類歸屬與作息／知識邊界摘要（深化 v1.1）【本計畫原創】
+
+- **五類歸屬**：3 任務日常（渡船）。本層不設 4 城鎮衛兵／5 AI 攻略夥伴（專案擴充類，非正典，引用須標明）。
+- **package_stack 作息**（作息時刻正典查無，一律【本計畫原創】）：優先序 quest_override > sleep > work > lunch > evening_social > fallback；variant_priority [world_flag_event, festival, rain, quest_stage, weekday, default]。停航告示（碼頭木牌）為 service_window 替代告示：霧天／昆蟲活躍時段停航時，告示即服務狀態，不需對話確認。
+- **knowledge_boundary 三級**：knows_well＝渡湖航線與班次、氣味／燈光紀律執行、湖況與停航判斷；heard_of＝鄰層傳聞 confidence cap 0.7、遠層 cap 0.4（傳聞延遲：鄰層 1 日、≥3 層 3–7 日、decay 0.9／跳）；unaware＝現實世界、遊戲機制、未來事件、他層 Boss 機制。
