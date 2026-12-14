@@ -1,0 +1,43 @@
+# Floor 55 deepening design spec (Tier 2, original values annotated)
+floor: 55
+canon_status: mixed
+ai_assisted: true
+human_curator: "@roblox01011"
+design_reference:
+  canon_status: original_design_reference
+  frame_rate_basis: 60
+  modules: [story_quests, npc_persona, boss, sword_skills, map_space, sensory_environment, music_soundscape]
+tech:
+  renderer: "Three.js WebGPU + TSL"
+  physics: "Rapier3D"
+  asset_generation: "Tripo3D"
+level_band: {field: [68, 76], labyrinth: [72, 78], boss_raid_safe: [72, 76], center: 74}
+player_hp_formula: "HP_Max(Lv)=round(250+(Lv-1)*140+(Lv-1)^1.52*5.8)"
+player_hp_range: [13969, 14857]
+economy:
+  income_basis: "expected income = inn median x50 (original design assumption)"
+  inn_median_col: 2700
+  expected_income_col: 135000
+  faucet_sink_ratio: [1.05, 1.15]
+boss_damage_percent_hp:
+  denominator: "qualified max HP, pre-mitigation"
+  normal_tank: [5, 12]
+  normal_non_tank: [15, 30]
+  raidwide: [25, 40]
+  tankbuster_unmitigated: [70, 95]
+  telegraph_min_sec: 0.8
+zones:
+  - id: granzam
+    tag: safe_zone
+    spawn: true
+  - id: canyon_labyrinth
+    tag: labyrinth
+  - id: west_mountain
+    tag: field
+cross_floor:
+  below: "floor 54 unbuilt, interface only"
+  above: "floor 56 Pani caravan seed"
+world_flags:
+  - flag_f055_white_wyrm_ingot_obtained
+  - flag_f055_caravan_to_f056
+six_dimension_self_eval: {strata: 19, sensory: 19, narrative: 19, interaction: 14, cross_floor: 14, no_filler: 10, total: 95}

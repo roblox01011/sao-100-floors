@@ -1,0 +1,13 @@
+{
+  "floor": 55,
+  "canon_status": "original_design_reference",
+  "frame_rate_basis": 60,
+  "boss_attacks": [
+    {"id": "garm_sweep_55", "name_zh": "裂谷橫掃【原創】", "startup_frames": 45, "active_frames": 8, "recovery_frames": 60, "telegraph": "地面扇形預警+金屬摩擦聲", "damage_percent_hp": [15, 30]},
+    {"id": "heat_pressure_wave", "name_zh": "熱壓波【原創】", "startup_frames": 72, "active_frames": 12, "recovery_frames": 84, "telegraph": "蒸汽柱先行噴發", "damage_percent_hp": [25, 40]},
+    {"id": "cooling_slot_failure", "name_zh": "西側冷卻槽失效【原創情報差機制】", "startup_frames": 90, "active_frames": 18, "recovery_frames": 120, "telegraph": "警報鐘+冷卻槽紅光", "damage_percent_hp": [70, 95]}
+  ],
+  "sword_skills": [
+    {"id": "switch_window", "post_motion_delay_ms": [400, 1800], "note": "Switch 為玩家戰術，非系統技能"}
+  ]
+}

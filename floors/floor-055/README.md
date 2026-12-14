@@ -140,3 +140,12 @@ Act VI 旅店基準為每晚 1,800–3,600 Col；以下價格只作本計畫經�
 | [`quests/`](./quests/) | 4 個完整任務（分支＋World Flags＋狀態機） |
 | [`npcs/`](./npcs/) | 4 張原創 NPC 人物卡（含 AI 人格卡） |
 | [`rumors/canon-and-rumors.md`](./rumors/canon-and-rumors.md) | 考據分層、版本差異與異聞辨偽 |
+
+> 可玩 Demo：[../../docs/demos/floor-055/index.html](../../docs/demos/floor-055/index.html)・Boss 廳：[../../docs/demos/floor-055/boss.html](../../docs/demos/floor-055/boss.html)（英譯：[README.en.md](./README.en.md)）
+
+## 深化規格（v2 本地備稿，Tier 2）【原創數值標註】
+- 引擎可載入規格：[`design-spec.yaml`](./design-spec.yaml)（七大模組索引、tech 段 Three.js WebGPU+TSL／Rapier3D／Tripo3D、EXP/HP 對照、收入≈旅館中位×50、Boss %HP）與 [`frame-data.json`](./frame-data.json)（Boss 招式幀數據 60fps）。
+- 玩家 HP：Lv.72–76 依 CORE 公式 HP_Max(Lv)=round(250+(Lv-1)×140+(Lv-1)^1.52×5.8)，約 13,969–14,857。
+- NPC：daily_routine package_stack＋知識三級已補入四張人物卡（作息時刻正典查無，標原創）。
+- 上下層：54 層未建僅接口連接；56 層 Pani 商隊伏筆（flag_f055_caravan_to_f056）。
+- 六維自評：十幕19／五感19／張力19／互動14／跨層14／零水文10，總分 95。
