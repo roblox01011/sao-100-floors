@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 21 層 Boss：閘守巨獺・巴倫（守層決戰）| SAO 100 Floors</title>
+<meta name="description" content="SAO 100 Floors 第 21 層守層 Boss 戰：在直徑 55 公尺的閘門塔圓形石廳迎戰「閘守巨獺・巴倫」——5 條血、三階段、尾拍浪/抱木橫掃/潛水突襲/決堤/全場蓄壓拍水，開閘放水沖壩、Switch 輪替，LA 水鐘短劍「歸潮」。本 Boss 全為計畫原創；ALO stone golem 不可挪用。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+<script type="importmap">
+{
+"imports": {
+"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}
+}
+</script>
+<style>
+:root {
+--glass: rgba(12, 18, 28, 0.84); --ivory: #f3efe6; --muted: #a6b5c7;
+--bronze: #d6a85a; --aqua: #4cc9f0; --emerald: #34e0a1; --crimson: #f43f5e;
+--font-display: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+--font-serif: 'Noto Serif TC', 'Microsoft JhengHei', Georgia, serif;
+--font-mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0;}
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0a121c; color: var(--ivory);
+font-family: var(--font-serif); user-select: none; -webkit-user-select: none;}
+#boss-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none;}
+#sao-vfx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 95; pointer-events: none;}
+.scrim { position: fixed; inset: 0; pointer-events: none; z-index: 3;
+background: linear-gradient(180deg, rgba(8,14,22,.45), transparent 20%, transparent 80%, rgba(8,14,22,.6));}
+
+#title-overlay { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column;
+align-items: center; justify-content: flex-end; padding: 0 20px 46px;
+background: linear-gradient(180deg, rgba(8,14,22,.16), rgba(8,14,22,.22) 45%, rgba(7,12,20,.92));
+transition: opacity.45s ease;}
+#title-overlay.hidden { opacity: 0; pointer-events: none;}
+.hero-box { max-width: 840px; text-align: center;}
+.hero-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing:.22em; color: #f0a88a;
+margin-bottom: 10px; text-shadow: 0 2px 10px #000;}
+.hero-title { font-family: var(--font-display); font-size: clamp(30px, 5vw, 54px); font-weight: 700;
+letter-spacing:.05em; line-height: 1.15; margin-bottom: 12px; text-shadow: 0 3px 18px rgba(0,0,0,.85);}
+.hero-sub { font-size: clamp(13px, 1.8vw, 16px); line-height: 1.8; color: #eadfd2;
+text-shadow: 0 2px 10px rgba(0,0,0,.9); margin-bottom: 8px;}
+.hero-note { font-size: 12px; color: var(--muted); line-height: 1.75; margin-bottom: 20px;}
+.btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;}
+.btn { font-family: var(--font-serif); font-size: 16px; font-weight: 700; letter-spacing:.08em;
+padding: 13px 30px; border-radius: 999px; border: 1.5px solid #e07a4d; cursor: pointer;
+background: linear-gradient(180deg, rgba(224,122,77,.94), rgba(168,74,38,.94)); color: #fff4ea;
+box-shadow: 0 6px 24px rgba(0,0,0,.5); transition: transform.15s ease; text-decoration: none;}
+.btn:hover { transform: translateY(-2px);}
+.btn.ghost { background: rgba(10,18,28,.74); color: var(--ivory); border-color: rgba(243,239,230,.5);}
+
+#hud { position: fixed; inset: 0; z-index: 12; pointer-events: none; opacity: 0; transition: opacity.4s ease;}
+#hud.visible { opacity: 1;}
+.panel { background: var(--glass); border: 1px solid rgba(224,122,77,.4); border-radius: 14px;
+backdrop-filter: blur(8px); padding: 12px 14px;}
+#boss-panel { position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+width: min(680px, 92vw); text-align: center;}
+#boss-name { font-size: 19px; font-weight: 700; letter-spacing:.12em; color: #ffc9a8;}
+#boss-phase { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin: 3px 0 8px; letter-spacing:.14em;}
+#boss-bars { display: flex; gap: 4px;}
+.boss-bar { flex: 1; height: 13px; border-radius: 4px; background: rgba(255,255,255,.13);
+border: 1px solid rgba(255,255,255,.28); overflow: hidden;}
+.boss-bar-fill { height: 100%; width: 100%;
+background: linear-gradient(90deg, #a81e3c, #f43f5e, #ff7a5c); transition: width.25s ease;}
+#player-panel { position: absolute; bottom: 74px; left: 14px; min-width: 240px;}
+#player-name { font-weight: 700; font-size: 15px; letter-spacing:.06em;}
+#player-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin: 2px 0 8px;}
+.hp-bar { height: 12px; border-radius: 6px; background: rgba(255,255,255,.14); overflow: hidden;
+border: 1px solid rgba(255,255,255,.25);}
+#hp-fill { height: 100%; width: 100%; background: linear-gradient(90deg,#2fbf71,#7be495); transition: width.25s ease;}
+#hp-text { font-family: var(--font-mono); font-size: 11px; margin-top: 4px; color: #cfe8d8;}
+#switch-text { font-family: var(--font-mono); font-size: 11.5px; margin-top: 6px; color: #b8e8c8;}
+#banner { position: absolute; top: 24%; left: 50%; transform: translateX(-50%); text-align: center;
+opacity: 0; transition: opacity.3s ease; pointer-events: none; width: 94vw;}
+#banner.show { opacity: 1;}
+#banner-title { font-family: var(--font-display); font-size: clamp(28px, 4.6vw, 46px); font-weight: 700;
+letter-spacing:.1em; color: #ffe9d2; text-shadow: 0 3px 20px rgba(0,0,0,.9);}
+#banner-sub { font-size: 14px; color: #e8dcc8; text-shadow: 0 2px 10px rgba(0,0,0,.9); margin-top: 6px;}
+#toast { position: absolute; bottom: 168px; left: 50%; transform: translateX(-50%);
+background: rgba(24,20,16,.92); border: 1px solid rgba(224,122,77,.55); color: #ffe9d2;
+border-radius: 12px; padding: 9px 18px; font-size: 13.5px; display: none; max-width: 88vw; text-align: center;}
+#controls-hint { position: absolute; bottom: 14px; left: 14px; font-size: 12px; color: var(--muted);
+line-height: 1.8; font-family: var(--font-mono);}
+#util-bar { position: absolute; bottom: 14px; right: 14px; display: flex; gap: 8px; pointer-events: auto;}
+.util-btn { font-family: var(--font-mono); font-size: 12px; padding: 8px 14px; border-radius: 999px;
+background: var(--glass); color: var(--ivory); border: 1px solid rgba(224,122,77,.45); cursor: pointer;}
+#hotbar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+display: flex; gap: 8px; pointer-events: auto;}
+.hb-slot { background: var(--glass); border: 1px solid rgba(168,230,240,.4); border-radius: 12px;
+padding: 7px 12px; font-size: 12px; text-align: center; cursor: pointer; min-width: 92px;}
+.hb-slot b { color: var(--aqua); font-family: var(--font-mono);}
+#fps { position: absolute; top: 14px; right: 14px; font-family: var(--font-mono); font-size: 11px; color: var(--muted);}
+
+#result-overlay { position: fixed; inset: 0; z-index: 40; display: none; align-items: center;
+justify-content: center; background: rgba(6,10,16,.72); backdrop-filter: blur(4px);}
+#result-box { text-align: center; max-width: 620px; padding: 36px 40px;}
+#result-title { font-family: var(--font-display); font-size: clamp(30px, 5vw, 48px); font-weight: 700;
+letter-spacing:.1em; margin-bottom: 14px;}
+#result-body { font-size: 15px; line-height: 1.95; color: #e6dfcd; margin-bottom: 24px;}
+#result-body.la { color: var(--aqua); font-weight: 700; font-size: 18px;}
+
+#damage-layer { position: fixed; inset: 0; pointer-events: none; z-index: 14; overflow: hidden;}
+.dmg-pop { position: absolute; font-family: var(--font-mono); font-weight: 700; font-size: 19px;
+text-shadow: 0 2px 8px rgba(0,0,0,.92); transform: translate(-50%,-50%); white-space: nowrap;
+animation: dmgFloat.95s cubic-bezier(.16,1,.3,1) forwards;}
+.dmg-pop.crit { font-size: 25px; color: #ffd24d!important;}
+@keyframes dmgFloat { 0%{opacity:0;transform:translate(-50%,-20%) scale(.85)}
+18%{opacity:1;transform:translate(-50%,-60%) scale(1.06)} 100%{opacity:0;transform:translate(-50%,-160%) scale(.96)}}
+
+#touch-controls { display: none; position: fixed; inset: 0; z-index: 15; pointer-events: none;}
+@media (pointer: coarse) {
+#hud.visible ~ #touch-controls { display: block;}
+#controls-hint { display: none;}
+#hotbar { bottom: 8px; max-width: calc(100vw - 250px); overflow-x: auto;}
+.hb-slot { min-width: 70px; padding: 5px 7px; font-size: 10.5px;}
+#player-panel { bottom: 150px;}
+#fps { display: none;}
+}
+.joy-zone { position: absolute; left: 16px; bottom: 20px; width: 116px; height: 116px; border-radius: 50%;
+background: rgba(10,18,28,.48); border: 1.5px solid rgba(224,122,77,.55); pointer-events: auto; touch-action: none;}
+.joy-knob { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(243,239,230,.88), rgba(224,122,77,.55));
+border: 1.5px solid #fff; pointer-events: none;}
+.touch-pad { position: absolute; right: 14px; bottom: 20px; display: grid;
+grid-template-columns: repeat(2, 56px); gap: 8px; pointer-events: auto;}
+.t-btn { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.42);
+background: rgba(12,20,31,.72); color: var(--ivory); font-family: var(--font-mono); font-size: 11px;
+font-weight: 700; display: grid; place-items: center; touch-action: manipulation;}
+.t-btn:active { transform: scale(.92); border-color: #e07a4d;}
+@media (max-width: 640px) { #player-panel { min-width: 180px;} #util-bar { bottom: 150px;}}
+</style>
+</head>
+<body>
+<canvas id="boss-canvas"></canvas>
+<div class="scrim"></div>
+<div id="damage-layer"></div>
+
+<div id="title-overlay">
+<div class="hero-box">
+<div class="hero-tag">FLOOR 021 BOSS ROOM // 閘門塔頂層・直徑 55 公尺圓形石廳</div>
+<h1 class="hero-title">閘守巨獺・巴倫</h1>
+<p class="hero-sub">推開 Boss 房石門，先聽到環形水槽的水聲與木頭被啃咬的咯吱聲。<br/>
+體長約 8 公尺的巨獺從壩後探出頭，把一根原木橫推到門前——劃線：水道是牠的。</p>
+<p class="hero-note">5 條血・三階段（守壩／壩破與召喚／棄壩狂暴）・高傷招式前搖 ≥ 0.8 秒・LA 水鐘短劍「歸潮」<br/>
+原作與 Integral Factor 皆無第 21 層 Boss；ALO 新艾恩葛朗特 stone golem 不可挪用，未採用。<br/>
+開閘放水沖壩（E）、石柱後躲尾拍浪、後搖窗口 Switch（Q）。</p>
+<div class="btn-row">
+<button class="btn" id="btn-start">推開石門 ▸ 迎戰巴倫</button>
+<a class="btn ghost" href="index.html">返回歸水鎮</a>
+</div>
+</div>
+</div>
+
+<div id="hud">
+<div class="panel" id="boss-panel">
+<div id="boss-name">閘守巨獺・巴倫</div>
+<div id="boss-phase">PHASE 1 // 守壩</div>
+<div id="boss-bars"></div>
+</div>
+<div id="fps">FPS --</div>
+<div class="panel" id="player-panel">
+<div id="player-name">PLAYER</div>
+<div id="player-meta">Lv.35 // FLOOR 021 BOSS</div>
+<div class="hp-bar"><div id="hp-fill"></div></div>
+<div id="hp-text">6244 / 6244</div>
+<div id="switch-text">Switch（Q）：就緒</div>
+</div>
+<div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+<div id="toast"></div>
+<div id="controls-hint">WASD 移動・拖曳視角・Shift 疾跑・V 俯瞰<br/>J/點擊 攻擊・1/2/3 劍技・Q Switch・E 開閘放水</div>
+<div id="hotbar">
+<div class="hb-slot" data-skill="0"><b>1</b> 歸潮突刺</div>
+<div class="hb-slot" data-skill="1"><b>2</b> 閘栓點射</div>
+<div class="hb-slot" data-skill="2"><b>3</b> Switch 頂盾</div>
+<div class="hb-slot" id="hb-switch"><b>Q</b> Switch!</div>
+</div>
+<div id="util-bar">
+<button class="util-btn" id="btn-quality">畫質：電影</button>
+<button class="util-btn" id="btn-sound">音效：開</button>
+<a class="util-btn" href="index.html" style="text-decoration:none">歸水鎮 ▸</a>
+</div>
+</div>
+
+<div id="touch-controls">
+<div class="joy-zone" id="joy-zone"><div class="joy-knob" id="joy-knob"></div></div>
+<div class="touch-pad">
+<button class="t-btn" id="t-atk">攻擊</button>
+<button class="t-btn" id="t-skill">劍技</button>
+<button class="t-btn" id="t-switch">Switch</button>
+<button class="t-btn" id="t-gate">開閘</button>
+</div>
+</div>
+
+<div id="result-overlay">
+<div class="panel" id="result-box">
+<div id="result-title"></div>
+<div id="result-body"></div>
+<div class="btn-row">
+<a class="btn" href="index.html">返回歸水鎮</a>
+<button class="btn ghost" id="btn-retry">再戰一次</button>
+</div>
+</div>
+</div>
+
+<script type="module">
+import { launchLinkStartLogin} from '../../shared/link-start-login.js';
+import { initSaoVfx} from '../../sao-vfx.js';
+import { Floor021BossGame} from './game.js';
+import * as THREE from 'three';
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const shotMode = params.has('shot');
+initSaoVfx();
+
+// build 5 HP bars
+const barsEl = $('boss-bars');
+const barFills = [];
+for (let i = 0; i < 5; i++) {
+const bar = document.createElement('div');
+bar.className = 'boss-bar';
+const fill = document.createElement('div');
+fill.className = 'boss-bar-fill';
+bar.appendChild(fill);
+barsEl.appendChild(bar);
+barFills.push(fill);
+}
+const phaseNames = { 1: 'PHASE 1 // 守壩', 2: 'PHASE 2 // 壩破與召喚', 3: 'PHASE 3 // 棄壩狂暴'};
+
+let toastTimer = null, bannerTimer = null;
+const ui = {
+onHud(h) {
+$('hp-fill').style.width = `${(h.hp / h.hpMax) * 100}%`;
+$('hp-fill').style.background = h.hp / h.hpMax < 0.3
+? 'linear-gradient(90deg,#c22e4a,#f43f5e)': 'linear-gradient(90deg,#2fbf71,#7be495)';
+$('hp-text').textContent = `${h.hp} / ${h.hpMax}`;
+$('boss-phase').textContent = phaseNames[h.phase] + (h.bossState === 'stranded'? ' // 擱淺・弱點暴露': '');
+const frac = h.bossHp / h.bossHpMax;
+barFills.forEach((fill, i) => {
+const barFrac = Math.max(0, Math.min(1, frac * h.bossBars - (h.bossBars - 1 - i)));
+fill.style.width = `${barFrac * 100}%`;
+});
+$('fps').textContent = `FPS ${h.fps} // ${h.quality}`;
+$('switch-text').textContent = h.allyActive
+? 'Switch：隊友輸出中！'
+: h.switchCd > 0? `Switch（Q）：冷卻 ${h.switchCd.toFixed(1)}s`: 'Switch（Q）：就緒';
+},
+onBanner(title, sub) {
+$('banner-title').textContent = title;
+$('banner-sub').textContent = sub || '';
+$('banner').classList.add('show');
+clearTimeout(bannerTimer);
+bannerTimer = setTimeout(() => $('banner').classList.remove('show'), 3200);
+},
+onToast(text) {
+const t = $('toast');
+t.textContent = text;
+t.style.display = 'block';
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => { t.style.display = 'none';}, 4200);
+},
+onDamage(worldPos, dmg, label, isPlayer = false, crit = false) {
+const v = worldPos.clone().project(game.camera);
+const el = document.createElement('div');
+el.className = 'dmg-pop' + (crit? ' crit': '');
+el.style.left = `${(v.x * 0.5 + 0.5) * innerWidth}px`;
+el.style.top = `${(-v.y * 0.5 + 0.5) * innerHeight}px`;
+el.style.color = isPlayer? '#f43f5e': '#ffe9b8';
+el.textContent = `-${dmg}`;
+$('damage-layer').appendChild(el);
+setTimeout(() => el.remove(), 980);
+},
+onVictory({ la, drops, lastLabel}) {
+$('result-title').textContent = 'CONGRATULATIONS';
+$('result-title').style.color = '#7be495';
+$('result-body').innerHTML =
+`閘守巨獺・巴倫擊破——主水道重新流動，水鐘恢復計時。<br/>` +
+`Last Attack（${lastLabel}）Bonus：<span class="la">${la}</span><br/>` +
+`劍身有水位刻度紋，揮劍帶水聲（Act III 下限、不越階）。<br/>` +
+`常規掉落：${drops.join('、')}<br/>` +
+`第 22 層的門開了——松苗與魚苗的去向，留給湖畔決定。`;
+$('result-overlay').style.display = 'flex';
+},
+onDefeat() {
+$('result-title').textContent = 'YOU DIED';
+$('result-title').style.color = '#f43f5e';
+$('result-body').innerHTML =
+`水聲漸遠……（demo：可再戰一次）<br/>` +
+`提示：尾拍浪躲石柱後；決堤上沉砂灘高處；開閘放水沖壩逼出腹部弱點；<br/>` +
+`全場蓄壓拍水集火尾根打斷，進入 6 秒 LA 窗口。`;
+$('result-overlay').style.display = 'flex';
+}
+};
+
+const game = new Floor021BossGame($('boss-canvas'), ui);
+window.__f021boss = { game, THREE};
+
+const qualityCycle = ['cinema', 'balanced', 'turbo'];
+const qualityLabel = { cinema: '電影', balanced: '平衡', turbo: '極速'};
+$('btn-quality').textContent = `畫質：${qualityLabel[game.qualityMode]}`;
+$('btn-quality').addEventListener('click', () => {
+const next = qualityCycle[(qualityCycle.indexOf(game.qualityMode) + 1) % 3];
+game.setQuality(next);
+$('btn-quality').textContent = `畫質：${qualityLabel[next]}`;
+});
+let soundOn = true;
+$('btn-sound').addEventListener('click', () => {
+soundOn =!soundOn;
+game.audio.setMuted(!soundOn);
+$('btn-sound').textContent = `音效：${soundOn? '開': '關'}`;
+});
+document.querySelectorAll('.hb-slot[data-skill]').forEach(el => {
+el.addEventListener('click', () => game.triggerAttack(Number(el.dataset.skill)));
+});
+$('hb-switch').addEventListener('click', () => game.triggerSwitch());
+$('btn-retry').addEventListener('click', () => location.reload());
+
+const joyZone = $('joy-zone'), joyKnob = $('joy-knob');
+let joyId = null;
+const joyMove = (e) => {
+const r = joyZone.getBoundingClientRect();
+let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+const len = Math.hypot(dx, dy);
+if (len > 1) { dx /= len; dy /= len;}
+joyKnob.style.transform = `translate(${dx * 34}px, ${dy * 34}px)`;
+game.setJoystick(dx, dy);
+};
+joyZone.addEventListener('pointerdown', (e) => { joyId = e.pointerId; joyZone.setPointerCapture(joyId); joyMove(e);});
+joyZone.addEventListener('pointermove', (e) => { if (e.pointerId === joyId) joyMove(e);});
+const joyEnd = () => { joyId = null; joyKnob.style.transform = ''; game.setJoystick(0, 0);};
+joyZone.addEventListener('pointerup', joyEnd);
+joyZone.addEventListener('pointercancel', joyEnd);
+$('t-atk').addEventListener('click', () => game.triggerAttack('normal'));
+$('t-skill').addEventListener('click', () => game.triggerAttack(0));
+$('t-switch').addEventListener('click', () => game.triggerSwitch());
+$('t-gate').addEventListener('click', () => game.triggerInteract());
+
+function enterBoss(playerId) {
+$('player-name').textContent = playerId || 'PLAYER';
+$('title-overlay').classList.add('hidden');
+$('hud').classList.add('visible');
+game.start();
+}
+
+if (shotMode) {
+enterBoss(localStorage.getItem('sao_player_id') || 'KIRITO');
+} else {
+$('btn-start').addEventListener('click', async () => {
+// shared LINK START login; sao_player_id syncs with the main world page
+const { playerId} = await launchLinkStartLogin({
+floorNumber: 21,
+floorTitle: '閘守巨獺・巴倫',
+floorSubtitle: 'FLOOR 021 BOSS // BAREN THE SLUICE WARDEN',
+allowCustomId: false
+});
+enterBoss(playerId);
+});
+}
+</script>
+</body>
+</html>
