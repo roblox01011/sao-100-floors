@@ -15,6 +15,8 @@ human_curator: "@roblox01011"
 
 # Floor 35: Mishe & the Forest of Wandering (English Edition)
 
+> 🎮 Playable demo: [docs/demos/floor-035/](../../docs/demos/floor-035/) (Mishe exploration + Baruga boss hall; original-content labels as on this page)
+
 > [中文主頁](./README.md) | [Floor Boss](./boss.md) | [Sensory Environment](./environment.yaml) | [Audio Spec](./audio.md)
 
 > Step out of Mishe's Teleport Gate and the cobblestone street is wide under your boots, white walls and red roofs packed tight on both sides, the cheesecake scent from the Weathercock Pavilion drifting over leather and hot soup — a town that makes you want to stay. But walk north into that forest and the system reshuffles your sense of direction within one minute: exits warp, Teleport Crystals only drop you into another patch of tree shadow, and the only things that can save you are a ruinously expensive map and a party willing to share it. **This floor does not teach you how to fight monsters. It teaches you who gets left behind when there is only one map.**
