@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<title>第 23 層：鍛冶橫丁與山茶花原 — 可玩 Demo</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#c9b8a6;font-family:sans-serif}
+#ui{position:absolute;top:12px;left:12px;background:rgba(20,16,12,.87);color:#f0e6da;padding:12px;border-radius:8px;font-size:13px;line-height:1.7;max-width:390px}
+#ui b{color:#ffb347}button{margin:2px;padding:4px 8px;cursor:pointer}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script></head>
+<body><div id="ui"><b>第 23 層 鍛冶橫丁與山茶花原</b>（Lv.37-40 · 7.8km）<br>
+WASD 移動 · 拖曳轉視角 · Shift 疾跑 · V 俯瞰<br>
+<button id="btnAudio">錘聲開/關</button><button id="btnQuest">主線：錘聲停下來的那天</button>
+<a href="boss.html"><button>Boss 廳 The Bloody Eyes</button></a>
+<div id="log">百座工坊錘聲錯落成潮，山茶花原在街尾鋪開。</div></div>
+<script type="module">
+import * as THREE from 'three';
+import {WORLD} from './world-data.js';
+import {startAudio} from './world-audio.js';
+let pipeline=null;
+for (const p of ['../../shared/link-start-login.js','../floor-001/aincrad-lighting.js','../../sao-vfx.js','../floor-001/glb-rig-loader.js']) {
+  try { const mod=await import(p);
+    if (mod.launchLinkStartLogin) mod.launchLinkStartLogin({floorNumber:23,floorTitle:'鍛冶橫丁與山茶花原'});
+    if (mod.createAincradCinemaPipeline) window.__f023PipelineFactory=mod.createAincradCinemaPipeline;
+  } catch(e) { console.warn('shared module fallback',p,e); }
+}
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.shadowMap.enabled=true;
+renderer.setSize(innerWidth,innerHeight);document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xd8c6ae);scene.fog=new THREE.Fog(0xd8c6ae,45,170);
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,500);camera.position.set(0,8,28);
+const sun=new THREE.DirectionalLight(0xfff0d8,2.7);sun.position.set(30,52,18);sun.castShadow=true;scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xf2e4ce,0x5a4a38,.9));
+const ground=new THREE.Mesh(new THREE.CircleGeometry(72,48),new THREE.MeshStandardMaterial({color:0x9a8a6a,roughness:.8}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+// 山茶花原：花叢 InstancedMesh
+const flowers=new THREE.InstancedMesh(new THREE.SphereGeometry(.32,8,6),new THREE.MeshStandardMaterial({color:0xc94f6d,roughness:.6}),300);
+const m=new THREE.Matrix4();for(let i=0;i<300;i++){m.setPosition(-55+Math.random()*110,.35,18+Math.random()*42);flowers.setMatrixAt(i,m);}
+scene.add(flowers);
+// 鍛冶橫丁工坊街 + 煙囪
+for(let i=0;i<10;i++){const s=i%2?1:-1;const h=new THREE.Group();
+ const base=new THREE.Mesh(new THREE.BoxGeometry(5,3,4),new THREE.MeshStandardMaterial({color:0xb59a78,roughness:.75}));
+ base.position.y=1.5;base.castShadow=true;h.add(base);
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(3.8,1.8,4),new THREE.MeshStandardMaterial({color:0x5c4433,roughness:.85}));
+ roof.position.y=3.9;roof.rotation.y=Math.PI/4;h.add(roof);
+ const chim=new THREE.Mesh(new THREE.CylinderGeometry(.35,.45,3),new THREE.MeshStandardMaterial({color:0x777777,roughness:.4,metalness:.8}));
+ chim.position.set(1.4,4.6,0);h.add(chim);
+ const forge=new THREE.PointLight(0xff8c3a,12,14);forge.position.set(0,1.6,s*-2.6);h.add(forge);
+ h.position.set(s*9,0,-24+Math.floor(i/2)*9);scene.add(h);}
+// 黑岩丘陵
+for(let i=0;i<14;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(1.6+Math.random()*2.4),
+ new THREE.MeshStandardMaterial({color:0x3c3a38,roughness:.9}));
+ rock.position.set(-60+Math.random()*120,1.2,-52-Math.random()*14);rock.castShadow=true;scene.add(rock);}
+const log=document.getElementById('log');const npcMeshes=[];
+WORLD.npcs.forEach((n,i)=>{const c=new THREE.Mesh(new THREE.CapsuleGeometry(.35,1),
+ new THREE.MeshStandardMaterial({color:[0x8a4a2a,0x4a4a4a,0x3e7cb1,0xc94f6d][i]}));
+ c.position.set(-6+i*4,1.1,-6);c.castShadow=true;c.userData=n;scene.add(c);npcMeshes.push(c);});
+addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();
+ const mouse=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+ const ray=new THREE.Raycaster();ray.setFromCamera(mouse,camera);
+ const hit=ray.intersectObjects(npcMeshes)[0];
+ if(hit){const n=hit.object.userData;log.textContent=`${n.name}（${n.role}）：「${n.line}」`;}});
+let step=0;document.getElementById('btnQuest').onclick=()=>{const q=WORLD.quests[0];
+ if(step<q.chain.length)log.textContent=`主線《${q.title}》：${q.chain[step++]}`;
+ else log.textContent=`主線完成，寫入 ${q.flag}（鍛冶訂單上送 24 層 Panareze）`;};
+let audio=null;document.getElementById('btnAudio').onclick=()=>{if(!audio)audio=startAudio();};
+const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let yaw=0,drag=false,px=0;addEventListener('pointerdown',e=>{drag=true;px=e.clientX});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{if(drag){yaw+=(e.clientX-px)*.005;px=e.clientX;}});
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();
+ const sp=(keys['shift']?16:7)*dt;
+ if(keys['w'])camera.position.z-=sp;if(keys['s'])camera.position.z+=sp;
+ if(keys['a'])camera.position.x-=sp;if(keys['d'])camera.position.x+=sp;
+ camera.position.y=keys['v']?55:8;
+ camera.lookAt(camera.position.x+Math.sin(yaw)*10,2,camera.position.z-Math.cos(yaw)*10);
+ if(window.__f023PipelineFactory&&!pipeline){try{pipeline=window.__f023PipelineFactory(renderer,camera)}catch(e){}}
+ if(pipeline&&pipeline.render)pipeline.render(scene,camera);else renderer.render(scene,camera);})();
+</script></body></html>

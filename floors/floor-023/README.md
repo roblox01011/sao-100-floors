@@ -94,3 +94,6 @@ boss_damage_pct_hp:
 ## 深化 v2 大包（合併後深耕）
 - 新增主線戰役《錘聲停下來的那天》（雙解法有代價、狀態機）、LA 道具登記 `items/la-camellia-edge.md`、英文版 `README.en.md`，與既有 design-spec.yaml／frame-data.json／NPC 作息知識三級合併為整層深化大包一次送審。
 - 六維自評（深化後）：十幕 19/20、五感 18/20、張力 18/20、互動 14/15、跨層 14/15、零水文 9/10，合計 **92/100**（95+ 待概念圖與配樂 demo 補齊後再評，不灌水）。
+
+## 可玩 Demo
+- [3D 鍛冶橫丁探索](../../docs/demos/floor-023/index.html) · [Boss 廳 The Bloody Eyes](../../docs/demos/floor-023/boss.html)（共用 link-start-login／aincrad-lighting／glb-rig-loader／sao-vfx，零重複二進位）【本計畫原創；IF 錨點非正典】
