@@ -14,7 +14,7 @@ frame_rate_basis: 60
 units: {length: "m", time: "s", frame: "1/60s", currency: "Col"}
 sword_skills_file: "sword-skills.json"
 source_tiers:
-  canon: "第61層湖泊主題、暱稱 Insect Land、巨湖如海、山地小島、主城島與迷宮島為兩座最大島；賽爾姆堡為湖中央島白花崗岩城堡城市、房屋極貴、亞絲娜複式住宅約4,000,000 Cor、拉格兔燉肉晚餐與求婚事件；已知怪物 Bull Slug"
+  canon: "第61層湖泊主題、暱稱 Insect Land、巨湖如海、山地小島、主城島與迷宮島為兩座最大島；賽爾姆堡為湖中央島粉白花崗岩城堡城市、商店豐富、傳送門在舊城堡前廣場、舊城堡脆弱尖塔俯瞰市中心、房價至少 Algade 三倍、亞絲娜複式住宅約4,000,000 Cor、拉格兔燉肉晚餐與求婚事件；已知怪物 Bull Slug"
   integral_factor_non_canon: "61F 湖畔城鎮/岩岸海灘/開放洞窟、Nasya the Nine-Life Snake、Margaret the Naughty Mermaid、Rosso 系列武器，僅異聞錄對照，不載入本規格"
   original: "Boss漣漪蜻王、渡湖航線與島嶼據點、氣味與燈光紀律、4支線、4名NPC、環境與音樂規格及本檔全部數值"
 progression:
@@ -48,8 +48,8 @@ map_space:
     - {id: selmburg-castle-city, name_zh: "賽爾姆堡城堡城市", pos: [0, 48, 120], zone_tag: town, radius_m: 420}
     - {id: selmburg-ferry-pier, name_zh: "賽爾姆堡渡船碼頭", pos: [380, 6, 260], zone_tag: safe_zone, radius_m: 48}
     - {id: lake-wind-stove, name_zh: "共用廚房「湖風灶」", pos: [-90, 44, 180], zone_tag: safe_zone, radius_m: 24}
-    - {id: net-drying-islet, name_zh: "晾網島", pos: [980, 18, -620], zone_tag: field, radius_m: 180}
-    - {id: still-lamp-islet, name_zh: "靜燈島", pos: [-860, 14, -980], zone_tag: field, radius_m: 130}
+    - {id: net-drying-islet, name_zh: "晾網島", name_en: "Net-Drying Isle", pos: [980, 18, -620], zone_tag: field, radius_m: 180}
+    - {id: still-lamp-islet, name_zh: "靜燈島", name_en: "Still-Light Isle", pos: [-860, 14, -980], zone_tag: field, radius_m: 130}
     - {id: insect-lake-surface, name_zh: "昆蟲之湖湖面", pos: [0, 0, -700], zone_tag: field, radius_m: 1500}
     - {id: labyrinth-island, name_zh: "迷宮島整隊平台", pos: [1240, 36, -1420], zone_tag: field, radius_m: 220}
     - {id: floor-061-labyrinth, name_zh: "迷宮區地下水道", pos: [1320, -12, -1500], zone_tag: labyrinth, radius_m: 520}
@@ -82,7 +82,7 @@ sensory_environment:
 boss:
   boss_id: "boss-floor-061"
   name_zh: "漣漪蜻王"
-  name_en: "Ripplewing, the Lake Strider"
+  name_en: "The Ripplewing"
   hp_bars: 7
   recommended_raid_size: [42, 48]
   anti_crystal: false
@@ -98,9 +98,10 @@ boss:
     - {id: wingbeat_water_curtain, name_zh: "振翅水幕", phase: 1, telegraph_s: 1.4, damage_pct_hp: {tank: [0.15, 0.25], non_tank: [0.20, 0.35]}, switch_window_s: 2.0, counter: "退至石柱後方，水幕後打口器基部"}
     - {id: mucus_low_skim, name_zh: "黏液低掠", phase: 2, telegraph_s: 1.3, damage_pct_hp: {raidwide: [0.25, 0.40]}, switch_window_s: 3.0, counter: "貼石柱站位，低掠後翅根沾黏窗口"}
     - {id: egg_sac_drop, name_zh: "卵囊投放", phase: 2, telegraph_s: 1.1, damage_pct_hp: {mechanic_fail: [0.50, 1.00]}, switch_window_s: 0, counter: "外圍組優先打碎卵囊"}
-    - {id: tail_stinger_hook, name_zh: "尾刺倒鉤", phase: 2, telegraph_s: 1.0, damage_pct_hp: {tank_unmitigated: [0.70, 0.95], non_tank: ">=1.0"}, switch_window_s: 2.5, counter: "後排聽嗡鳴轉向換位，Switch 繞側打腹側氣門"}
+    - {id: tail_stinger_hook, name_zh: "尾刺倒鉤", phase: 2, telegraph_s: 1.5, damage_pct_hp: {tank_unmitigated: [0.70, 0.95], non_tank: ">=1.0"}, switch_window_s: 2.5, counter: "後排聽嗡鳴轉向換位（前搖 1.5s，深化由 1.0s 拉長），Switch 繞側打腹側氣門"}
     - {id: arc_triple_skim, name_zh: "弧線三連掠", phase: 3, telegraph_s: 0.9, hits: 3, damage_pct_hp: {per_hit: [0.20, 0.35]}, switch_window_s: 4.0, counter: "小步換位，位移劍技留給第三段"}
     - {id: final_skim_shadow, name_zh: "最終掠影", phase: 3, telegraph_s: 2.0, damage_pct_hp: {mechanic_fail: [0.50, 1.00]}, switch_window_s: 5.0, counter: "躲八根石柱正後方，撞擊停轉總輸出"}
+  soft_enrage: {per_hp_bar_lost_attack_speed_damage_bonus: [0.10, 0.15], note: "【本計畫原創】正典查無，不設硬狂暴計時"}
   damage_pct_hp_note: "分母=同層合格裝備最大 HP，減傷前【本計畫原創規格】"
 sword_skills:
   - skill_id: "skill-f061-ripple-thrust"
@@ -117,7 +118,7 @@ sword_skills:
     hitstop_ms: 45
     trail_color: "#7FD4C8"
     source_tier: "original"
-    note: "【本計畫原創】湖光專屬劍技；命中弱點下一段硬直減半；無投射劍氣、無元素傷害"
+    note: "【本計畫原創】湖光專屬劍技；命中弱點下一段硬直減半；無投射劍氣、無元素傷害；無 UI 冷卻條（repo CORE_MECHANICS 口徑），技後回復期 16s"
 quests:
   - quest_id: "quest-f061-ferry-rules"
     title_zh: "渡湖的規矩"
@@ -195,3 +196,8 @@ tech:
     albedo_range: ["#14161A", "#EBE7DF"]
     tone_mapping: "ACES Filmic"
   save_flags: ["flag_f061_ferry_route_learned", "flag_f061_housing_registry_helped", "flag_f061_waterway_cleared", "flag_f061_labyrinth_mapped"]
+cross_floor:
+  from_floor_060: "入層接口：經賽爾姆堡舊城堡前廣場傳送門入層；第60層為他人認領 draft，其出口 flag 以該層文件為準，本層不代定義【本計畫原創接口】"
+  to_floor_062_flags: ["flag_f061_boss_cleared", "flag_f061_labyrinth_mapped", "flag_f061_ferry_route_learned"]
+  to_floor_062_note: "第62層未建檔，只留 flags 接口、不猜主題"
+  cloud_sail_f067: "雲帆商隊經本層轉運至第67層前線中繼城之源頭節點（quest-f061-wet-map 分支決定價格與退路公開程度）【本計畫原創】"

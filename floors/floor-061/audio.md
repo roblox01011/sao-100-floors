@@ -53,10 +53,41 @@ human_curator: "@roblox01011"
 - **結構與循環點（Loop）**：1:12 無縫循環，事件音效為獨立觸發層
 - **AI / 編曲參考 Prompt**：`Dark flooded labyrinth ambience, slow dripping water as rhythm, deep cello tremolo, underground waterway and resonant steel pipes, directionless insect hum amplified by wet stone walls, a three-note motif stretched across bars and completed only in safe zones, no melody, seamless loop, 56 BPM, G minor`
 
-## 4. 守層 Boss 戰《漣漪蜻王》（Ripplewing）
+## 4. 守層 Boss 戰《漣漪蜻王》（The Ripplewing）
 
 - **Phase 1（掠水試探）**：132 BPM · G 小調。弦樂切分如振翅頻率，湖光動機改由銅管短促齊奏；每次俯衝前嗡鳴音高陡升，動機完整響一次作為聽覺前搖——玩家可以背對 Boss，靠耳朵與漣漪判斷俯衝軸線。
 - **Phase 2（黏液水面）**：升至 142 BPM，加入黏滯的低音滑奏對應黏液水面；卵囊脈動聲成為背景節拍，掠翅蟲群的振翅聲在聲場外圍繞行，補給組使用藥水時蟲群聲會明顯向該方位收攏——氣味紀律的聽覺回饋。
 - **Phase 3（斷翅狂掠）**：148 BPM 並轉 A 小調，嗡鳴變得斷續，湖光動機的音序倒置（低、高、中）對應弧線俯衝；最終掠影的懸停期間全曲抽空，只剩膜翅展開的風聲與水滴聲；撞擊停轉的 5 秒，以完整動機的銅管齊奏宣告總輸出窗口開啟。
 - **結尾**：Boss 倒下後不接勝利號角，只回到主城主題的鋼琴單音與一聲渡船鈴——船還在等，晚餐還熱著。
 - **AI / 編曲參考 Prompt**：`Epic boss battle against a colossal dragonfly over a flooded stone cavern, driving string ostinato like wingbeats, brass stabbing a three-note ripple motif as warning before diving attacks, rising insect hum as audio telegraph, sticky low glissandi for mucus-covered water, sudden silence before the final dive, no choir, no magic sparkle, 132 BPM, G minor`
+
+## 5. 音訊 ID 核對（深化 v1.1）
+
+已核對 repo `audio/README.md`、`audio/bgm/README.md`、`audio/sfx/README.md` 實際登記 ID（查證日期 2026-12-14）：
+
+### 引用既有 ID（全塔通用，已登記）
+
+| ID | 出處 | 本層用途 |
+|:--- |:--- |:--- |
+| `bgm-teleport-plaza` | audio/bgm | 傳送門廣場（舊城堡前廣場）啟程過門 |
+| `bgm-boss-cleared` | audio/bgm | 漣漪蜻王擊破／LA 結算 |
+| `sys-teleport-gate` | audio/sfx | 傳送門啟動與穿越 |
+| `combat-thrust-rapier` | audio/sfx | 《漣漪突刺 Ripple Thrust》突刺破空 |
+| `combat-switch-dash` | audio/sfx | Switch 換位 |
+| `item-crystal-shatter` | audio/sfx | 結晶使用（本層 Boss 房結晶有效） |
+| `craft-cooking-sizzle` | audio/sfx | 共用廚房「湖風灶」 |
+| `ui-hp-warning` | audio/sfx | HP 紅區警示 |
+| `sys-polygon-shatter` | audio/sfx | 怪物／角色多邊形碎裂 |
+
+### 本層專屬曲目：待註冊（建議 ID）【本計畫原創】
+
+repo 尚無本層專屬 bgm／sfx 登記 ID，以下為**建議 ID、待註冊**，不冒充既有 ID；註冊前以本檔編曲規格與 Prompt 為準：
+
+| 建議 ID | 曲目／音效 |
+|:--- |:--- |
+| `bgm-f061-selmburg-theme` | 主城《湖心的晚餐》 |
+| `bgm-f061-insect-lake-field` | 野外《振翅的湖面》 |
+| `bgm-f061-labyrinth-waterway` | 迷宮《濕石窟的嗡鳴》 |
+| `bgm-f061-boss-ripplewing` | Boss 戰《漣漪蜻王 The Ripplewing》（三階段） |
+| `sfx-f061-ferry-bell` | 渡船鈴／停航長音 |
+| `sfx-f061-wingbeat-hum` | 振翅嗡鳴音高（索敵與俯衝前搖） |
