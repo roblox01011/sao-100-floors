@@ -113,3 +113,5 @@ Canon characters (Kirito, Asuna, Heathcliff, Klein, Agil, etc.) appear only as h
 - **NPCs:** five-type mapping (CORE_MECHANICS_SPEC) on each card; three-level knowledge boundary `knows_well`/`heard_of`/`unaware`; `daily_routine` package_stack with quest_override priority. Schedules are unknown in canon — original.
 - **Unknown, stated plainly:** sword-skill millisecond frame data, official EXP/HP formulas, crystal NPC prices, city floor plans — unpublished in canon; all such numbers here are project specs, labeled.
 - **Six-dimension self-score:** 91/100 (worldview 18/20, senses 18/20, story 19/20, interactivity 14/15, cross-floor 13/15, density 9/10), iterating toward 95+ without inflating.
+
+> 🎮 Playable demo: [Collinia 3D world](../../docs/demos/floor-075/) · [Skull Reaper boss arena](../../docs/demos/floor-075/boss.html) (original specs; 5 HP bars is the canon value)

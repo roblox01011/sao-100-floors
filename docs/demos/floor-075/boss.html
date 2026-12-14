@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>骸骨獵殺者 Boss 廳 | SAO 100 Floors</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+body{margin:0;overflow:hidden;background:#070a10;color:#f3efe6;font-family:Georgia,'Noto Serif TC',serif}
+#world-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;background:rgba(12,20,31,.88);border:1px solid rgba(214,168,90,.5);border-radius:12px;padding:12px 16px}
+#bossbar{top:16px;left:50%;transform:translateX(-50%);width:min(680px,92vw);text-align:center}
+.bar{height:14px;background:#2a1418;border:1px solid #d6a85a;border-radius:7px;margin:4px 0;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#e11d48,#f59e0b);transition:width .25s}
+#hud{bottom:16px;left:16px} #log{bottom:16px;right:16px;max-width:340px;font-size:13px}
+button{background:#1d2c42;color:#f3efe6;border:1px solid #d6a85a;border-radius:8px;padding:7px 12px;cursor:pointer;margin:2px}
+#telegraph{top:32%;left:50%;transform:translate(-50%,-50%);font-size:26px;color:#ff5a5a;display:none;background:none;border:none;text-shadow:0 2px 12px #000}
+</style></head><body>
+<canvas id="world-canvas"></canvas>
+<div class="panel" id="bossbar"><div id="boss-name"></div><div id="bars"></div><div id="phase"></div></div>
+<div class="panel" id="telegraph">⚠ 前搖！</div>
+<div class="panel" id="hud"><div id="stat"></div><div>WASD 移動・J 劍技・Q Switch（隊友補位）・Shift 疾跑</div>
+<div><button id="btn-attack">劍技</button><button id="btn-switch">Switch!</button><a href="./" style="color:#ffd98a">← 回主世界</a></div><div id="fps"></div></div>
+<div class="panel" id="log"></div>
+<script type="module">
+import { launchLinkStartLogin } from '../../shared/link-start-login.js';
+import { initSaoVfx } from '../../sao-vfx.js';
+import { FLOOR, loadSave, persistSave } from './world-data.js';
+import { WorldEngine } from './world-engine.js';
+import { WorldAudio } from './world-audio.js';
+import { makeFigure } from './world-assets.js';
+import * as THREE from 'three';
+try{initSaoVfx();}catch{}
+const $=id=>document.getElementById(id);
+const B=FLOOR.boss;
+const arena={...FLOOR,radius:34,landmarks:[{type:'tower',x:0,z:-30,r:6,h:26}],groundTint:0x8a8f98};
+const engine=new WorldEngine($('world-canvas'),arena);
+engine.player.position.set(0,0,18);
+const audio=new WorldAudio(FLOOR);
+const save=Object.assign({col:FLOOR.startCol,hp:FLOOR.playerHp,flags:{}},loadSave());
+const bossMesh=makeFigure(B.color,B.height); bossMesh.position.set(0,0,-12); engine.scene.add(bossMesh);
+const ally=makeFigure(0x7a2b3a); ally.position.set(4,0,16); engine.scene.add(ally);
+let hpBars=B.hpBars, barHp=100, phase=1, state='idle', stateT=2.2, switchWindow=0, allyT=0, dead=false;
+$('boss-name').textContent=B.name+'（'+B.hpBars+' 條 HP）'+(B.note?' — '+B.note:'');
+function drawBars(){ $('bars').innerHTML=Array.from({length:B.hpBars},(_,i)=>{
+  const w=i<hpBars-1?100:(i===hpBars-1?barHp:0);
+  return `<div class="bar"><div class="fill" style="width:${w}%"></div></div>`;}).join('');
+  $('phase').textContent=dead?'擊破！LA：'+B.la:('Phase '+phase+' / '+B.hpBars+' 條');
+  $('stat').textContent=`HP ${Math.ceil(save.hp)} / ${FLOOR.playerHp}　Col ${save.col}`; }
+function log(m){ const d=document.createElement('div'); d.textContent=m; $('log').appendChild(d);
+  while($('log').children.length>6)$('log').firstChild.remove(); }
+drawBars(); log(B.intro);
+let atkCd=0;
+function attack(){ if(dead||atkCd>0)return; const s=FLOOR.swordSkill; atkCd=s.post/1000+.3;
+  const p=engine.player.position, d=Math.hypot(p.x-bossMesh.position.x,p.z-bossMesh.position.z);
+  if(d>7){ log('太遠了，劍技打空'); return; }
+  s.hits.forEach(h=>setTimeout(()=>{ if(dead)return;
+    const dmg=h.mult*(switchWindow>0?14:9); barHp-=dmg; audio.hit();
+    log(`${s.name} 命中 ${dmg.toFixed(1)}%${switchWindow>0?'（Switch 窗口加成）':''}`);
+    if(barHp<=0){ hpBars--; barHp=100; phase=Math.min(B.hpBars,B.hpBars-hpBars+1);
+      if(hpBars<=0){ dead=true; bossMesh.rotation.z=Math.PI/2; save.col+=B.col; save.flags[B.clearFlag]=true;
+        persistSave(save); log('Boss 擊破！多邊形碎裂消散。LA 獎勵：'+B.la+'，+'+B.col+' Col'); audio.chime(true); }
+      else log('打掉一條 HP！進入 Phase '+phase); }
+    drawBars(); },s.pre+h.at)); }
+function doSwitch(){ if(allyT>0)return; allyT=8; switchWindow=2.4;
+  ally.position.set(engine.player.position.x+2,0,engine.player.position.z-3);
+  log('Switch！隊友補位牽制，輸出窗口開啟'); audio.chime(true); }
+addEventListener('keydown',e=>{ if(e.code==='KeyJ'||e.code==='Space')attack(); if(e.code==='KeyQ')doSwitch(); });
+$('btn-attack').addEventListener('click',attack); $('btn-switch').addEventListener('click',doSwitch);
+launchLinkStartLogin({floorNumber:FLOOR.floor,floorTitle:FLOOR.title,floorSubtitle:'BOSS // '+B.name}).then(()=>audio.start()).catch(()=>audio.start());
+let last=performance.now();
+function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.05,(now-last)/1000); last=now;
+  if(document.hidden)return;
+  engine.step(dt); atkCd-=dt; allyT-=dt; switchWindow-=dt;
+  if(!dead){ stateT-=dt;
+    const p=engine.player.position, bp=bossMesh.position;
+    const d=Math.hypot(p.x-bp.x,p.z-bp.z);
+    if(state==='idle'){ if(d>5){ bp.x+=(p.x-bp.x)/d*B.speed*dt; bp.z+=(p.z-bp.z)/d*B.speed*dt; }
+      bossMesh.rotation.y=Math.atan2(p.x-bp.x,p.z-bp.z);
+      if(stateT<=0){ state='telegraph'; stateT=B.telegraph; $('telegraph').style.display='block';
+        $('telegraph').textContent='⚠ '+B.moveName+' 前搖！'; } }
+    else if(state==='telegraph'){ bossMesh.position.y=Math.sin(now/60)*.15;
+      if(stateT<=0){ state='strike'; stateT=.7; $('telegraph').style.display='none'; bossMesh.position.y=0;
+        if(d<8){ const dmg=Math.round(FLOOR.playerHp*B.dmgPct*(switchWindow>0?.35:1));
+          save.hp=Math.max(1,save.hp-dmg); log(B.moveName+' 命中！HP -'+dmg+(switchWindow>0?'（Switch 減傷）':'')); audio.hit(); }
+        else log(B.moveName+' 落空'); drawBars(); persistSave(save); } }
+    else if(state==='strike'&&stateT<=0){ state='idle'; stateT=Math.max(1.4,3.2-phase*.35); }
+  }
+  engine.render(); }
+requestAnimationFrame(loop);
+</script></body></html>

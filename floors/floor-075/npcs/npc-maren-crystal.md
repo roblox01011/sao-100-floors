@@ -59,3 +59,5 @@ persona:
 - 類型：1. 商人／工匠 NPC（結晶與裝備檢驗、修補耐久，對接 progression 價格帶）
 - 知識邊界：僅知本層公開資訊與自身職責；不知正典未描寫之事，不代寫原作角色台詞。
 - 引擎對接：persona YAML 載入知識邊界與 world_flags；daily_routine 驅動城鎮移動。
+
+> 同名註明：22、74 層亦有 Maren/瑪蓮，本層瑪蓮為哥林尼亞結晶檢整師（character_id 見 frontmatter），與他層同名者為不同人物。

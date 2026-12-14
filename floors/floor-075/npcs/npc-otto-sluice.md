@@ -59,3 +59,5 @@ persona:
 - 類型：3. 任務與日常居民 NPC（水閘維護，daily_routine 巡檢水道）
 - 知識邊界：僅知本層公開資訊與自身職責；不知正典未描寫之事，不代寫原作角色台詞。
 - 引擎對接：persona YAML 載入知識邊界與 world_flags；daily_routine 驅動城鎮移動。
+
+> 同名註明：47 層亦有 Otto/奧托，本層奧托為哥林尼亞水道守閘人（character_id 見 frontmatter），與他層同名者為不同人物。

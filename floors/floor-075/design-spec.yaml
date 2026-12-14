@@ -1,0 +1,64 @@
+# 第 75 層「哥林尼亞與骸骨獵殺者」引擎可載入規格
+# 正典錨點：Collinia、骸骨獵殺者 5 條 HP、32 人攻略、14 死、反結晶封鎖房。
+# 本檔座標、幀數據、經濟數值均為【本計畫原創】校準值，不得宣稱為原作設定。
+floor: 75
+spec_id: "design-spec-floor-075"
+version: "3.1-engine-load"
+human_curator: "@roblox01011"
+ai_assisted: true
+ai_role: "AI 依聖經與 progression-curve 做 Tier 2 深化與數值校準，經層主審校"
+canon_status: "canon_anchor_with_original_specs"
+frame_rate_basis: 60
+units: {length: "m", time: "s", frame: "1/60s", currency: "Col"}
+source_tiers:
+  canon: "Collinia 羅馬風白石灰岩/競技場/水道；骸骨獵殺者 5 條 HP；32 人攻略 14 死；反結晶+封鎖；2024-11-07 通關"
+  non_canon: "Hollow Fragment 分歧、Ordinal Scale/Unital Ring 相似 Boss、IF Grazzo，僅異聞對照"
+  original: "本檔其餘全部內容"
+progression:
+  strata_act: 7
+  diameter_km: 2.6
+  steel_visibility_percent: 65
+  recommended_level: [90, 96]
+  raid_size: 32
+  raid_size_note: "canon value; below Act VII generic 42-48"
+  formulas:
+    exp_to_next: "round(120 * Lv^1.85)"
+    hp_max: "round(250 + (Lv-1)*140 + (Lv-1)^1.52 * 5.8)"
+    attributes: ["STR", "AGI"]
+    points_per_level: 3
+  level_table:
+    - {level: 90, hp_max: 18037, exp_to_next: 494914}
+    - {level: 93, hp_max: 18733, exp_to_next: 525866}
+    - {level: 95, hp_max: 19199, exp_to_next: 546978}
+    - {level: 96, hp_max: 19433, exp_to_next: 557677}
+  metal_tier: "結晶龍鋼 / 星鋼"
+  inn_night_col: [3800, 6200]
+map:
+  coordinate_system: {origin: "哥林尼亞轉移門廣場", x: "東正", z: "南正", y_up: true, scale: "1 unit = 1 m"}
+  nodes:
+    - {id: teleport_gate, name_zh: "轉移門", pos: [0, 0, 0], zone_tag: safe_zone, radius_m: 20, spawn: safe}
+    - {id: collinia, name_zh: "哥林尼亞", pos: [0, 0, 80], zone_tag: safe_zone, radius_m: 420, spawn: safe}
+    - {id: colosseum, name_zh: "競技場", pos: [0, 5, -160], zone_tag: safe_zone, radius_m: 120}
+    - {id: waterways, name_zh: "水道區", pos: [300, -2, 100], zone_tag: safe_zone, radius_m: 260}
+    - {id: wilds, name_zh: "石灰台地野外", pos: [800, 10, -400], zone_tag: field, radius_m: 700}
+    - {id: labyrinth, name_zh: "黑曜石迷宮塔", pos: [1200, 20, -700], zone_tag: labyrinth, radius_m: 300}
+    - {id: boss_arena, name_zh: "骸骨獵殺者穹頂廳", pos: [1200, 80, -700], zone_tag: anti_crystal_zone, diameter_m: 44, ceiling_m: 20, room_sealed: true}
+  fog_of_war: "初抵僅亮哥林尼亞廣場；野外/迷宮親踏或購買測繪圖解鎖"
+economy:
+  per_floor_income_baseline: "inn_median * 50 ≈ 242500 Col"
+  base_col: "30 * 1.035^(floor-1) ≈ 383"
+  faucet_sink_ratio: [1.05, 1.15]
+boss:
+  boss_id: "boss-floor-075"
+  hp_bars: 5
+  hp_bars_note: "canon value; below Act VII generic band 7-8 by design"
+  damage_pct_hp: {auto_attack: {tank: "0.05-0.12", non_tank: "0.15-0.30"}, scythe_sweep: {tank_unmitigated: "0.70-1.00", non_tank: ">=1.0", shared_block_each: "0.30-0.50"}, raidwide: "0.25-0.40"}
+  telegraph_s: {heavy: "1.0-1.5", arena: "2.5-4.0", recovery: "0.5-1.0"}
+tech:
+  renderer: "Three.js WebGPURenderer + TSL (WebGL2 fallback)"
+  physics: "Rapier3D WASM"
+  assets: "Tripo3D -> Mixamo -> gltf-transform .glb"
+  streaming: "single-shell floor streaming, dispose on unload"
+cross_floor:
+  flags_produced: ["flag_f075_roster_carried_up", "flag_f075_sluice_repaired"]
+  next_floor: "76（未完名冊埋線，不定義）"

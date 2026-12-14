@@ -74,7 +74,7 @@ state_machine:
     - { from: branch_choice, to: resolved, on: commit_branch, cost: "分支代價見上文，選定不可逆" }
     - { from: resolved, to: archived, on: report_back }
   world_flags:
-    - "flag_f075_sluice_restored"
+    - "flag_f075_sluice_repaired"
     - "flag_f075_steel_shaft_found"
   persistence: "world_flags 寫入 save-schema，跨層可讀（未完名冊長線向 76 層埋線，不替上層定稿）"
 ```

@@ -158,3 +158,5 @@ human_curator: "@roblox01011"
 - 物價分層：基礎消耗品守正典固定價（黑麵包 1 Cor）；旅館依 progression 幕帶（本層 3,800–6,200）；適正裝備約 +3.5%/層；幕邊界跳漲 ≤15%。
 - NPC 知識邊界三級：`knows_well`（職責與本層公開資訊）／`heard_of`（上下層傳聞，附 confidence 上限）／`unaware`（正典未描寫之事一律不知）；daily_routine 用 package_stack（quest_override 最高優先）。作息時刻正典查無，標原創。
 - 六維迭代：補 %HP 參數塊、經濟口徑、知識邊界後，互動結構 13→14、五感 17→18、零水文 8→9，合計 88→**91/100**（向 95+ 迭代中，不虛報）。
+
+> 🎮 可玩 Demo：[哥林尼亞 3D 探索世界](../../docs/demos/floor-075/) · [骸骨獵殺者 Boss 廳](../../docs/demos/floor-075/boss.html)（原創規格，Boss 5 條 HP 為正典值）

@@ -94,3 +94,11 @@ sub_zones:
     soundscape: "封鎖後的死寂，僅剩骨節聲與呼吸；結晶失效無提示音"
     arena_diameter_m: 44
     ceiling_height_m: 20
+
+# 引擎載入 zones（與 sub_zones 對應，含 safe spawn）【本計畫原創】
+zones:
+  - {zone_id: "collinia-plaza", zone_tags: ["safe_zone"], spawn: safe, spawn_point: [0, 0, 0]}
+  - {zone_id: "collinia-waterways", zone_tags: ["safe_zone", "field"], spawn: safe, spawn_point: [300, 0, 100]}
+  - {zone_id: "floor075-wilds", zone_tags: ["field"], spawn: none}
+  - {zone_id: "floor075-labyrinth", zone_tags: ["labyrinth"], spawn: none}
+  - {zone_id: "skull-reaper-arena", zone_tags: ["labyrinth", "anti_crystal_zone"], spawn: none, room_sealed: true}
