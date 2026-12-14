@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 35 層 Boss・巴魯加 — 決戰廳 | Floor 35 Boss</title>
+<meta name="description" content="守層Boss迷森古猿王・巴魯加（本計畫原創）5條血、階段、前搖、Switch、LA獎勵。">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+body{margin:0;overflow:hidden;background:#101820;font-family:system-ui,sans-serif;color:#f4f1ea}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+.panel{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(12,20,31,.88);border:1px solid #c9a86a;border-radius:12px;padding:10px 14px;max-width:760px}
+.bar{height:14px;background:#33151a;border-radius:7px;overflow:hidden;margin:3px 0}
+.fill{height:100%;background:linear-gradient(90deg,#e33,#f80);transition:width .25s}
+#hud{position:fixed;top:12px;left:12px;background:rgba(12,20,31,.85);padding:8px 12px;border-radius:10px}
+a{color:#7fe3ff}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud"></div>
+<div class="panel">
+  <div><b>迷森古猿王・巴魯加</b> Lv.52 · 5 條血 · <span style="opacity:.8">原作未公開守層Boss，本計畫原創；與16層巴魯無關</span></div>
+  <div id="bars"></div>
+  <div id="log">F 攻擊（短劍劍技）· Q Switch 隊友補位 · 看前搖閃避橫掃（≥0.8s）· 平台每60秒換位</div>
+  <div style="font-size:13px"><a href="./">← 回密歇</a> · <a href="?lang=en">EN</a></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { launchLinkStartLogin } from '../../shared/link-start-login.js';
+import { initSaoVfx } from '../../sao-vfx.js';
+import { createEngine } from './world-engine.js';
+import { makeFigure, makeDrunkApe } from './world-assets.js';
+import { Floor35Audio } from './world-audio.js';
+try { initSaoVfx(); } catch(e) {}
+try { launchLinkStartLogin({ floor: 35 }); } catch(e) {}
+const eng = createEngine(document.getElementById('game'));
+const { scene, camera } = eng;
+scene.background = new THREE.Color(0x2a3a2e); scene.fog = new THREE.Fog(0x2a3a2e, 40, 160);
+// canopy arena 48m diameter, 8 sector platforms
+for (let i = 0; i < 8; i++) {
+  const a = i / 8 * Math.PI * 2;
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 1.2, 20, 1, false, a, Math.PI/4 - 0.06),
+    new THREE.MeshStandardMaterial({ color: i % 2 ? 0x5a6a44 : 0x6a7a50, roughness: 0.9 }));
+  p.position.y = -0.6; p.receiveShadow = true; scene.add(p);
+}
+const boss = makeDrunkApe(); boss.scale.setScalar(2.4); boss.position.set(0, 0, -14); scene.add(boss);
+const player = makeFigure(0x2a2a3a); player.position.set(0, 0, 10); scene.add(player);
+const partner = makeFigure(0x5a8ad9); partner.position.set(4, 0, 12); scene.add(partner);
+camera.position.set(0, 16, 34); camera.lookAt(0, 3, -6);
+const audio = new Floor35Audio();
+const save = JSON.parse(localStorage.getItem('sao_floor035_save') || '{"flags":{},"col":8500,"level":50}');
+let bars = 5, barHp = 100, playerHp = 9260, phase = 1, telegraph = 0, warp = 60, keys = {};
+const barsEl = document.getElementById('bars'), log = document.getElementById('log'), hud = document.getElementById('hud');
+function drawBars() {
+  barsEl.innerHTML = '';
+  for (let i = 0; i < 5; i++) {
+    const d = document.createElement('div'); d.className = 'bar';
+    const f = document.createElement('div'); f.className = 'fill';
+    f.style.width = (i < bars - 1 ? 100 : i === bars - 1 ? barHp : 0) + '%';
+    d.appendChild(f); barsEl.appendChild(d);
+  }
+}
+drawBars();
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase(); keys[k] = true; audio.ensure();
+  if (k === 'f' && bars > 0) {
+    barHp -= 22; audio.hit();
+    log.textContent = '短劍劍技命中！Switch 窗口開啟——按 Q 讓凜補位。';
+    if (barHp <= 0) { bars--; barHp = 100; phase = bars <= 2 ? 3 : bars <= 4 ? 2 : 1;
+      log.textContent = bars > 0 ? `打掉一條血！進入階段 ${phase}，攻速提升（soft enrage）。` : '巴魯加化作多邊形消散！LA：巴魯加的古森琥珀壺。flag_f035_boss_cleared 已寫入。';
+      if (bars <= 0) { boss.visible = false; save.flags.flag_f035_boss_cleared = true; save.col += 5000;
+        localStorage.setItem('sao_floor035_save', JSON.stringify(save)); audio.questDone(); } }
+    drawBars();
+  }
+  if (k === 'q') { partner.position.set(player.position.x + 2, 0, player.position.z - 3);
+    log.textContent = 'Switch！凜補位輸出，你退後回復。'; }
+});
+addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+const clock = new THREE.Clock(); let atkTimer = 4;
+(function loop() {
+  requestAnimationFrame(loop); if (document.hidden) return;
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const sp = 8 * dt;
+  if (keys['w']) player.position.z -= sp; if (keys['s']) player.position.z += sp;
+  if (keys['a']) player.position.x -= sp; if (keys['d']) player.position.x += sp;
+  const r = Math.hypot(player.position.x, player.position.z);
+  if (r > 23) { player.position.x *= 23/r; player.position.z *= 23/r; }
+  warp -= dt; if (warp <= 0) { warp = phase >= 2 ? 45 : 60; log.textContent = '平台換位！站位重組——報時員喊出倒數。'; audio.warpTelegraph(); }
+  if (bars > 0) {
+    atkTimer -= dt;
+    if (atkTimer <= 1 && telegraph === 0) { telegraph = 1; log.textContent = '巴魯加舉起木棒——橫掃前搖！離開正面扇形！'; boss.rotation.z = -0.4; }
+    if (atkTimer <= 0) {
+      atkTimer = phase >= 3 ? 3.2 : 4.5; telegraph = 0; boss.rotation.z = 0.4;
+      const hit = Math.abs(player.position.x) < 7 && player.position.z < 2;
+      if (hit) { playerHp -= Math.round(9260 * 0.35); log.textContent = `橫掃命中！-35% HP（剩 ${playerHp}）`; }
+      else log.textContent = '閃開了！Switch 窗口——F 反擊。';
+      if (playerHp <= 0) { playerHp = 9260; log.textContent = '你倒下了……在安全圈醒來（demo 重置）。'; }
+    }
+    boss.position.y = Math.sin(performance.now() / 600) * 0.3;
+  }
+  hud.textContent = `Lv.50 HP ${playerHp}/9260 · 階段 ${phase} · 換位 ${Math.ceil(warp)}s · FPS ${eng.getFps()}`;
+  eng.render();
+})();
+</script>
+</body>
+</html>

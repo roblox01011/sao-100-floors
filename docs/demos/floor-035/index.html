@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 35 層・密歇與迷路森林 — 可玩 Demo | Floor 35 Playable</title>
+<meta name="description" content="SAO 100 Floors 第35層可探索世界：密歇、風見雞亭、迷路森林一分鐘換位、4位NPC、《地圖只有一張》任務鏈、醉狂猿人戰鬥、直通巴魯加Boss廳。">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+body{margin:0;overflow:hidden;background:#0b121c;font-family:system-ui,sans-serif;color:#f4f1ea}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(12,20,31,.86);border:1px solid #c9a86a;border-radius:12px;padding:10px 14px;max-width:760px}
+#hud{position:fixed;top:12px;left:12px;background:rgba(12,20,31,.8);padding:8px 12px;border-radius:10px;font-size:14px}
+#quest{color:#ffd27f;font-weight:600}
+a{color:#7fe3ff} button{background:#1c2c40;color:#f4f1ea;border:1px solid #c9a86a;border-radius:8px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">載入中…</div>
+<div class="panel">
+  <div id="quest"></div>
+  <div id="dialogue"></div>
+  <div style="margin-top:6px;font-size:13px">
+    <a href="./boss.html">⚔ 巴魯加 Boss 廳</a> ·
+    <a href="?lang=en">EN</a> · <a href="./">中文</a> ·
+    畫質 <button data-q="cinema">電影</button><button data-q="balanced">平衡</button><button data-q="fast">極速</button>
+    <span style="opacity:.75">原創標註：巴魯加/NPC/任務為本計畫原創；靈魂之花在47層</span>
+  </div>
+</div>
+<script type="module">
+import { launchLinkStartLogin } from '../../shared/link-start-login.js';
+import { initSaoVfx } from '../../sao-vfx.js';
+import { startGame } from './game.js';
+try { initSaoVfx(); } catch(e) {}
+try { launchLinkStartLogin({ floor: 35 }); } catch(e) {}
+const ui = { hud: document.getElementById('hud'), quest: document.getElementById('quest'), dialogue: document.getElementById('dialogue') };
+const { eng } = startGame(document.getElementById('game'), ui);
+document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => eng.setQuality(b.dataset.q));
+</script>
+</body>
+</html>
