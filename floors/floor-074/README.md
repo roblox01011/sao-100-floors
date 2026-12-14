@@ -194,3 +194,8 @@ NPC 五類對接（專案分類）：1 商人／鐵匠＝布魯諾、瑪蓮補�
 
 - `flag_f074_retreat_board_registered`（任務《藍花原的退路》完成時設定：隊伍門口組／傷員組／撤退暗號已登記）→ `flag_f074_retreat_board_updated`（NPC 日常維護狀態：告示板已依登記更新顯示）。兩者為先後兩階段，非重複定義；引擎讀取順序 registered 先於 updated。
 - `flag_f074_blank_names_preserved`（任務《三個名字》分支 A／B 設定：空白姓名欄被保留、紀念角出現）→ `flag_f074_ledger_blank_preserved`（NPC 名冊日常狀態：賽拉持續保留空白欄）。同為兩階段，非重複；不得以任一旗標推論未公開死者姓名。
+
+## 可玩 Demo（本計畫原創）
+
+- 🎮 [第 74 層 3D 可探索世界](../../docs/demos/floor-074/)：卡姆戴特、藍花草甸、老林與黑曜石迷宮入口；4 名原創 NPC、退路告示板任務鏈、蜥蜴人領主／惡魔僕從即時戰鬥。
+- 👹 [閃耀魔眼 Boss 廳](../../docs/demos/floor-074/boss.html)：8 條血、抗水晶、Switch、LA 原創提案。共用 link-start-login＋aincrad-lighting 光影＋sao-vfx，零重複二進位（引用 floor-001 CC0 資產）。

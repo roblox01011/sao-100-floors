@@ -195,3 +195,8 @@ Art scale: corridors ≥3.6 m, boss room ≥40 m / ceiling ≥18 m, door frames 
 ## 11. Community Ideas Welcome
 
 Welcome, everyone — please contribute ideas for this floor. We will integrate contributed ideas into the floor documents and credit who made them. (歡迎其他人補充想法，我們會負責整合進去並註明是誰做的。)
+
+## Playable Demo (original to this project)
+
+- 🎮 [Floor 74 explorable 3D world](../../docs/demos/floor-074/?lang=en): Kamdet, blue-flower meadow, old forest and obsidian labyrinth entrance; 4 original NPCs, retreat-board quest chain, Lizardman Lord / Demonic Servant real-time combat.
+- 👹 [The Gleam Eyes boss hall](../../docs/demos/floor-074/boss.html?lang=en): 8 HP bars, anti-crystal area, Switch, original LA proposal. Shared link-start-login + aincrad-lighting + sao-vfx, zero duplicate binaries (floor-001 CC0 assets referenced).
