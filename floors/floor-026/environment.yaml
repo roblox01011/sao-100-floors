@@ -18,10 +18,26 @@ climate:
 lighting:
   sunlight_kelvin_noon: 5600
   steel_castle_visibility: "25%"
-sensory_details:
+sensory_details:  # 【本計畫原創】
   olfactory_scents:
     - source: "roster canteen"
       intensity: 0.6
+    - source: "wet blackrock after rain"
+      intensity: 0.4
+  tactile_surfaces:
+    - surface: "oathbell plaza flagstone"
+      friction_mu: 0.65
+      note: "rain-slick, worn smooth at the roster wall"
+    - surface: "blackrock hills scree"
+      friction_mu: 0.45
+      note: "loose shards, unstable footing"
+  soundscape_layers:
+    - layer: "oathbell toll"
+      note: "single bell, departure and return counts; carries across town"
+    - layer: "roster canteen murmur"
+      note: "meal-time crowd, information exchange"
+    - layer: "hill wind through gate ruins"
+      note: "low whistle at the rumored gate ruins"
 zones:
   - id: oathbell_town
     name_zh: "誓鐘鎮"

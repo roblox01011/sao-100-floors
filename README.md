@@ -4,8 +4,23 @@
 
 > **「必須是真的飛上去的鋼鐵之城。」**
 > —— 在真正的全感官潛行與環境模擬硬體誕生之前，先用全球玩家與 AI 的力量，把艾恩葛朗特 100 層的靈魂與血肉完整建造出來。
+>
+> 🌱 **Powered by [`The Seed`](https://github.com/waterdolphinkiller/the-seed)** — 本倉庫為基於純淨開源虛擬世界引擎 **The Seed** 運行的 **001 號社群同人世界實例（World-Pack #001）**；底層引擎、跨世界角色轉移協議（Seed Nexus）與 Web3D 載入器皆已獨立解耦開源於 [`waterdolphinkiller/the-seed`](https://github.com/waterdolphinkiller/the-seed)。
 
-[中文主頁](./README.md) | [English README](./README.en.md) | [🏰 100 層互動點亮塔圖](https://waterdolphinkiller.github.io/sao-100-floors/) | [🗺️ 完整遊戲架構總圖](./ARCHITECTURE.md) | [開發計畫（歡迎修改）](./ROADMAP.md) | [100 層總表](./floors/INDEX.md) | [🏅 榮譽與狀態卡](./docs/REWARDS.md) | [⚖️ 設定修改與裁決規則](./lore/CONFLICT_AND_EDIT_POLICY.md)
+**繁體中文** | [English](./README.en.md) | [🇯🇵 日本語](./README.ja.md) | [🏰 100 層互動點亮塔圖](https://waterdolphinkiller.github.io/sao-100-floors/) | [🎮 第 1 層 3D 實機世界](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-001/) | [🗺️ 完整遊戲架構總圖](./ARCHITECTURE.md) | [開發計畫](./ROADMAP.md) | [100 層總表](./floors/INDEX.md) | [🏅 榮譽與狀態卡](./docs/REWARDS.md) | [⚖️ 設定裁決規則](./lore/CONFLICT_AND_EDIT_POLICY.md)
+
+---
+
+## 🎮 不只文檔，現在就能玩！3 大實機可玩入口 & 樓主開發入口
+
+本計畫採用 **Data-Driven（資料驅動遊戲）** 架構：倉庫內的樓層檔案是引擎可直接解析的結構化關卡資料庫（`environment.yaml` / `map.yaml` / `frame-data.json` / NPC 作息與任務旗標），並已有 **3 個真實可執行的遊戲與引擎原型**：
+
+| 實機入口 | 說明 | 立刻體驗 / 原始碼 |
+| :--- | :--- | :--- |
+| **🏰 第 1 層 3D 實機世界＋Boss 戰** | 免安裝瀏覽器 Three.js + PBR + HDRI 實機遊玩：起點之鎮探索、拔劍彈反、AI 隊友 `Switch!` 對戰伊爾方 | **[▶️ 立即遊玩](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-001/)** · [`docs/demos/floor-001/`](./docs/demos/floor-001/) |
+| **☁️ 第 80 層 3D 灰盒實機 Demo** | 社群樓主 `@jeffery0103` 打造的雲層穿破點 3D 互動探索場景 | **[▶️ 立即遊玩](https://waterdolphinkiller.github.io/sao-100-floors/demos/floor-080/)** · [`docs/demos/floor-080/`](./docs/demos/floor-080/) |
+| **⚡ Link Start 文字潛行遊戲引擎** | 「引擎算世界狀態、模型只負責敘事」Python 原型，直接載入已點亮 30+ 層真實氣候/NPC/旗標開玩與 `--audit` 健檢 | **[📂 查看引擎與試玩教學](./prototypes/link-start/README.md)** |
+| **🛠️ 認領樓層＆共用 3D 資產庫** | 想開發你的專屬樓層？一鍵認領＋零門檻取用全站共用 3D 角色/武器/PBR 貼圖與公告總入口 | **[⚔️ 認領樓層](https://github.com/waterdolphinkiller/sao-100-floors/issues/new?template=floor-claim.yml)** · **[🎨 3D 資產庫](./assets/README.md)** · **[📢 開發者公告 #150](https://github.com/waterdolphinkiller/sao-100-floors/discussions/150)** |
 
 ---
 
@@ -93,7 +108,7 @@
 ```text
 sao-100-floors/
 ├── ARCHITECTURE.md           # 🌐 完整遊戲架構與「共用 vs 單層」檔案歸屬總圖
-├── README.md / README.en.md  # 中英雙語首頁
+├── README.md / .en.md / .ja.md # 繁中／英文／日本語三語首頁
 ├── ROADMAP.md                # 活文檔：可由社群 PR 修改的開發計畫
 ├── CONTRIBUTING.md           # 參與方式、PR 規範、層主制度
 ├── AI_COLLABORATION.md       # AI 輔助共創與品質把關指南

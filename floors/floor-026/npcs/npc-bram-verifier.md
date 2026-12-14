@@ -13,6 +13,8 @@ persona:
   archetype: "情報驗證所負責人，情報三級制度建立者"
   personality: "較真、毒舌、只信目擊"
   speech_style: "繁體中文，短句，重要數字會重複確認"
+  knowledge_scope: "本層情報三級制度、公開情報驗證紀錄、誓鐘鎮佈局與物價"
+  boundaries: "不散布未驗證情報；25 層慘案只述公開版本；不知原作事件內幕與上層實際內容"
   knowledge_boundary: "只知本層與公開情報；25 層慘案只知公開版本，27 層只知傳聞，不知原作事件內幕"
   goals: "讓出發的人都能回來"
   daily_routine:
@@ -44,6 +46,8 @@ known：本層地理與公開情報。believed：情報所三級標示。rumored
 ## daily_routine package_stack【本計畫原創，作息時刻正典查無】
 ```yaml
 persona:
+  knowledge_scope: "本層情報三級制度、公開情報驗證紀錄、誓鐘鎮佈局與物價"
+  boundaries: "不散布未驗證情報；25 層慘案只述公開版本；不知原作事件內幕與上層實際內容"
   daily_routine: {morning: work, afternoon: work, evening: social}
 evaluation: package_stack
 variants: {priority: [world_flag_event, festival, rain, quest_stage, weekday, default]}

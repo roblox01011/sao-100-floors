@@ -13,6 +13,8 @@ persona:
   archetype: "相信歸途之門傳聞的生活玩家"
   personality: "熱切、脆弱、真相揭曉後轉為測繪學徒"
   speech_style: "繁體中文，短句，重要數字會重複確認"
+  knowledge_scope: "歸途之門傳聞的流傳版本、遺跡外圍地形、測繪學徒所學"
+  boundaries: "傳聞一律標示未驗證；不知傳聞之門真相與原作事件內幕"
   knowledge_boundary: "只知本層與公開情報；25 層慘案只知公開版本，27 層只知傳聞，不知原作事件內幕"
   goals: "讓出發的人都能回來"
   daily_routine:
@@ -44,6 +46,8 @@ known：本層地理與公開情報。believed：情報所三級標示。rumored
 ## daily_routine package_stack【本計畫原創，作息時刻正典查無】
 ```yaml
 persona:
+  knowledge_scope: "歸途之門傳聞的流傳版本、遺跡外圍地形、測繪學徒所學"
+  boundaries: "傳聞一律標示未驗證；不知傳聞之門真相與原作事件內幕"
   daily_routine: {morning: work, afternoon: work, evening: social}
 evaluation: package_stack
 variants: {priority: [world_flag_event, festival, rain, quest_stage, weekday, default]}

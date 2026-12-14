@@ -2,7 +2,7 @@
 # 座標系：原點 = 樓層圓盤中心，x 向東、y 向北、z 向上（單位：公尺）
 # 所有高度皆明確使用 floor_z（可行走地面高度）與 top_z（結構頂部高度）
 floor: 80
-map_version: "0.3"
+map_version: "0.4"
 name_zh: "第 80 層：雲層穿破點"
 name_en: "Floor 80: Cloudbreak Point"
 strata_act: 8
@@ -36,6 +36,7 @@ heightmap:
 
 zones:
   - id: "helios-outpost"
+    recommended_level: "96-108"
     sub_zone_id: "floor-080-helios-dome"
     name_zh: "赫利奧斯破雲站"
     name_en: "Helios Cloudbreak Outpost"
@@ -52,8 +53,30 @@ zones:
         pos: { x: 40.0, y: -840.0, floor_z: 0.0 }
       - name: "壓力校準鍛造坊（卡蓮工坊）"
         pos: { x: -35.0, y: -530.0, floor_z: 0.0 }
+      - name: "雲帆旅店「雲棲宿」"
+        pos: { x: -85.0, y: -790.0, floor_z: 0.0 }
+      - name: "商隊貨運碼頭"
+        pos: { x: 155.0, y: -670.0, floor_z: 0.0 }
+      - name: "測風觀測塔（修的據點）"
+        pos: { x: 65.0, y: -550.0, floor_z: 0.0 }
+    town_layout:
+      gate_plaza: { center: { x: 0.0, y: -1017.5 }, size_m: { x: 60.0, y: 45.0 } } # y = -1040..-995，不超外緣
+      avenue_width_m: 16.0
+      blocks:
+        - { id: "inn-cloudperch", name: "雲棲宿旅店", center: { x: -85.0, y: -790.0 }, size_m: { x: 54.0, y: 38.0 }, height_m: 16.0 }
+        - { id: "caravan-dock", name: "商隊貨運碼頭", center: { x: 155.0, y: -670.0 }, size_m: { x: 80.0, y: 52.0 }, height_m: 10.0 }
+        - { id: "wind-tower", name: "測風觀測塔", center: { x: 65.0, y: -550.0 }, radius_m: 9.0, height_m: 26.0 }
+        - { id: "shop-nw-1", name: "抗風皮甲店", center: { x: -95.0, y: -640.0 }, size_m: { x: 28.0, y: 24.0 }, height_m: 11.0 }
+        - { id: "shop-nw-2", name: "防滑釘靴鋪", center: { x: -155.0, y: -660.0 }, size_m: { x: 26.0, y: 22.0 }, height_m: 10.0 }
+        - { id: "shop-ne-1", name: "緩衝藥劑行", center: { x: 85.0, y: -610.0 }, size_m: { x: 30.0, y: 22.0 }, height_m: 12.0 }
+        - { id: "shop-sw-1", name: "高空雜貨倉", center: { x: -65.0, y: -905.0 }, size_m: { x: 28.0, y: 22.0 }, height_m: 9.5 }
+        - { id: "shop-sw-2", name: "炭油配給所", center: { x: -135.0, y: -860.0 }, size_m: { x: 30.0, y: 24.0 }, height_m: 10.5 }
+        - { id: "shop-se-1", name: "錨環繩索行", center: { x: 115.0, y: -840.0 }, size_m: { x: 32.0, y: 24.0 }, height_m: 11.0 }
+        - { id: "shop-se-2", name: "修補零件坊", center: { x: 110.0, y: -765.0 }, size_m: { x: 28.0, y: 20.0 }, height_m: 10.0 }
+        - { id: "shop-mid-w", name: "前線寄倉站", center: { x: -165.0, y: -708.0 }, size_m: { x: 34.0, y: 26.0 }, height_m: 12.5 }
 
   - id: "central-load-pillars"
+    recommended_level: "98-102"
     sub_zone_id: "floor-080-central-pillars"
     name_zh: "中央三根巨型承重鋼柱群"
     name_en: "Central Load-Bearing Steel Pillars"
@@ -66,6 +89,7 @@ zones:
     note: "貫穿第 80–81 層的結構主軸，主城北緣以約 0.36 km 防風鋼索棧道相連"
 
   - id: "starvault-catwalk"
+    recommended_level: "96-108"
     sub_zone_id: "floor-080-starvault-catwalk"
     name_zh: "星穹觀測懸橋"
     name_en: "Starvault Catwalk"
@@ -81,6 +105,7 @@ zones:
         pos: { x: 0.0, y: -1218.0, floor_z: 0.0 }
 
   - id: "hull-rivet-blindspot"
+    recommended_level: "98-100"
     sub_zone_id: "floor-080-hull-rivet-blindspot"
     name_zh: "外殼鉚釘盲區"
     name_en: "Hull Rivet Blindspot"
@@ -96,6 +121,7 @@ zones:
     note: "由星穹觀測懸橋基座沿 15 m 維修爬梯垂降抵達的背風中空鋼室（地板 -15 m、頂板 -9 m、南面留 6 m 開口），北牆貼附外殼側壁，常風約 3 m/s"
 
   - id: "outer-truss-walkway"
+    recommended_level: "99-103"
     sub_zone_id: "floor-080-outer-truss-walkway"
     name_zh: "外殼桁架棧道"
     name_en: "Outer Truss Walkway"
@@ -120,6 +146,7 @@ zones:
         pos: { x: 988.9, y: 305.4, floor_z: 6.0 }
 
   - id: "froststeel-cistern"
+    recommended_level: "99-101"
     sub_zone_id: "floor-080-froststeel-cistern"
     name_zh: "霜鋼蓄水堰"
     name_en: "Froststeel Cistern"
@@ -132,6 +159,7 @@ zones:
     note: "西側高架階梯式薄冰鋼槽，冰面摩擦係數 0.12，盛產蒼穹風晶"
 
   - id: "f079-service-shaft"
+    recommended_level: "98-101"
     sub_zone_id: "floor-080-f079-service-shaft"
     name_zh: "第 79 層維修通風井"
     name_en: "F079 Service Shaft"
@@ -144,6 +172,7 @@ zones:
     note: "封閉檢修井口，留有指向 F079 第四把試作刃『雲裂』之鍛造校準符號"
 
   - id: "gearwork-wind-tunnel-core"
+    recommended_level: "103-106"
     sub_zone_id: "floor-080-gearwork-core"
     name_zh: "齒輪風道中樞（迷宮區與 Boss 房）"
     name_en: "Gearwork Wind-Tunnel Core"
@@ -177,6 +206,89 @@ zones:
       floor_z: 68.0
       top_z: 260.0
       radius_m: 8.0
+    labyrinth_levels:
+      - { level: "L1", name: "進風整備廳", floor_z: 0.0, corridor_width_m: 10.0, note: "南入口寬 14 m、環形外廊與 4 根內承重柱" }
+      - { level: "L2", name: "雙葉輪配重迴廊", floor_z: 12.0, corridor_width_m: 8.0, note: "十字鋼格柵橋跨越中央 18 m 黃銅葉輪井，兩側各設 28×20 m 整備室" }
+      - { level: "L3", name: "四向風閘機關層", floor_z: 24.0, corridor_width_m: 8.0, note: "東南西北四座黃銅配重風閘室與四角手動配重拉桿" }
+      - { level: "L4", name: "齒輪風道圓筒中樞", floor_z: 36.0, corridor_width_m: 8.0, note: "Boss Phase 2–3 戰場（Ø42 m，淨高 22 m 至 top_z=58 m）" }
+
+  - id: "se-rigging-yard"
+    recommended_level: "97-99"
+    sub_zone_id: "floor-080-se-rigging-yard"
+    name_zh: "風力配重吊索場（F1）"
+    name_en: "SE Counterweight Rigging Yard"
+    type: "field"
+    safe_zone: false
+    center: { x: 520.0, y: -480.0 }
+    floor_z: 0.0
+    top_z: 28.0
+    size_m: { x: 380.0, y: 320.0 }
+    note: "4 座 28 m 鋼製配重吊臂架、貨物滑軌與防風貨櫃垛；雲帆商隊炭油轉運區"
+
+  - id: "ne-starsteel-quarry"
+    recommended_level: "101-104"
+    sub_zone_id: "floor-080-ne-starsteel-quarry"
+    name_zh: "斜樑星鐵露天採場（F2）"
+    name_en: "NE Starsteel Girder Quarry"
+    type: "field"
+    safe_zone: false
+    center: { x: 540.0, y: 440.0 }
+    floor_z: 0.0
+    top_z: 8.0
+    size_m: { x: 360.0, y: 340.0 }
+    note: "三階露天切割鋼樑梯台（0 / +4 / +8 m），雲海高壓星鐵主力採集區"
+
+  - id: "nw-louver-forest"
+    recommended_level: "101-102"
+    sub_zone_id: "floor-080-nw-louver-forest"
+    name_zh: "防風冷卻百葉林（F3）"
+    name_en: "NW Wind-Louver Cooling Forest"
+    type: "field"
+    safe_zone: false
+    center: { x: -560.0, y: 470.0 }
+    floor_z: 0.0
+    top_z: 22.0
+    size_m: { x: 380.0, y: 320.0 }
+    note: "陣列式 14–22 m 直立鋼製散熱百葉塔群，形成背風巷道與低頻風鳴"
+
+  - id: "sw-retired-truss"
+    recommended_level: "98-100"
+    sub_zone_id: "floor-080-sw-retired-truss"
+    name_zh: "舊檢修桁架廢區（F4）"
+    name_en: "SW Retired Truss Ruins"
+    type: "field"
+    safe_zone: false
+    center: { x: -540.0, y: -460.0 }
+    floor_z: 0.0
+    top_z: 18.0
+    size_m: { x: 340.0, y: 280.0 }
+    note: "半傾斜退役鋼拱橋殘段與斷裂鉚釘柱陣，通往西南緣 F079 維修通風井"
+
+  - id: "north-central-spine-plaza"
+    recommended_level: "100-101"
+    sub_zone_id: "floor-080-spine-plaza"
+    name_zh: "主軸迎風廣場（F5）"
+    name_en: "North-Central Turbine Spine Plaza"
+    type: "field"
+    safe_zone: false
+    center: { x: 0.0, y: 300.0 }
+    floor_z: 0.0
+    top_z: 9.0
+    size_m: { x: 260.0, y: 180.0 }
+    note: "齒輪風道南入口前的 48 人攻略組戰前集合鋼台"
+
+  - id: "mid-east-caravan-deck"
+    recommended_level: "96-98"
+    sub_zone_id: "floor-080-caravan-deck"
+    name_zh: "商隊緩衝裝卸坪（F6）"
+    name_en: "Mid-East Caravan Staging Deck"
+    type: "field"
+    safe_zone: false
+    center: { x: 580.0, y: 0.0 }
+    floor_z: 0.0
+    top_z: 9.0
+    size_m: { x: 360.0, y: 300.0 }
+    note: "平坦鋼板分流坪與兩座弧形防風棚架，連接東側外殼棧道中段"
 
 routes:
   - id: "route-town-to-pillars"
@@ -232,3 +344,49 @@ warm_zones:
     rate_per_sec: -3.0
     requires_flag: "flag_f080_brazier_network_lit"
     note: "外殼桁架棧道 3 座暖爐點亮後，各爐周圍半徑 10 m 內"
+
+field_bosses:
+  - id: "rb-01-harpas"
+    name_zh: "裂風頭隼・哈爾帕斯"
+    name_en: "Harpas, the Gale-Crown Alpha"
+    recommended_level: 102
+    hp_bars: 3
+    recommended_party_size: "6-8"
+    respawn_hours: 168
+    pos: { x: -855.0, y: 190.0, z: 0.0 }
+    patrol_area: "西外環 L-08 切風折流鋼楔至 F3 西外圍擋板帶"
+    spawn_conditions:
+      time_window: "08:00-17:00"
+      weather_states: ["shear_gale_front"]
+    unique_drops:
+      - "items/serrated-wingfeather-steel.md"
+
+  - id: "rb-02-chira"
+    name_zh: "凝霜母蟄・奇拉"
+    name_en: "Chira, the Rime-Brood Matriarch"
+    recommended_level: 103
+    hp_bars: 3
+    recommended_party_size: "8-10"
+    respawn_hours: 168
+    pos: { x: -530.0, y: 230.0, z: 0.0 }
+    patrol_area: "霜鋼蓄水堰北緣至 L-05 凝霜溢流斷槽結冰帶"
+    spawn_conditions:
+      time_window: "20:00-04:00"
+      weather_states: ["diamond_dust_frost", "stratosphere_clear"]
+    unique_drops:
+      - "items/rime-mother-gland-and-chitin.md"
+
+  - id: "rb-03-unit-zero"
+    name_zh: "失控試作重機・零號配重衛"
+    name_en: "Prototype Ballast-Unit Zero"
+    recommended_level: 105
+    hp_bars: 4
+    recommended_party_size: "10-12"
+    respawn_hours: 168
+    pos: { x: -450.0, y: -680.0, z: 0.0 }
+    patrol_area: "F4 廢區南側至 L-06 鉚釘工頭配重鐵櫃"
+    spawn_conditions:
+      time_window: "16:00-20:00（或水氣灌井期間）"
+      weather_states: ["cloud_deck_surge"]
+    unique_drops:
+      - "items/unit-zero-ballast-hammer.md"
