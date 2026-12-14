@@ -13,24 +13,25 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { TownAudioEngine } from './town-audio.js';
+import { TownAudioEngine } from './town-audio.js?v=2';
 import { loadSmartGlb } from './glb-rig-loader.js?v=14';
 import {
   createTownPBRMaterials,
   buildBlackIronPalace,
   buildMedievalTownHouse,
+  buildSouthGatehouse,
   buildOrganicOakTree,
   buildStreetLamp,
   buildLabyrinthCitadel,
   buildStonePlanterAndBench,
   buildMossyBoulder,
   makePetalFlowerTexture
-} from './town-assets.js?v=9';
+} from './town-assets.js?v=12';
 
 const WEAPONS = {
   sword: { id: 'sword', name: '新手單手直劍', bladeLen: 1.18, bladeCol: 0xdbe4ef, width: 0.068 },
@@ -325,8 +326,11 @@ export class Floor001TownWorld {
     this._buildVolumetricRaysAndParticles();
     this._buildTeleportBeam();
     this._buildPlayerAndNpcs();
+    this._initEpisode1ArrivalAtmosphere();
+    this._buildKayabaWarningAvatar();
     this._bindInputs();
-    this._tryLoadPlayerGlb();
+    // Defer heavy .glb meshopt decode + CPU auto-skinning slightly so Frame 1 & LINK START respond instantly (<16ms)!
+    setTimeout(() => this._tryLoadPlayerGlb(), 180);
 
     this.setTimeOfDay('afternoon');
     this.clock = new THREE.Clock();
@@ -342,8 +346,18 @@ export class Floor001TownWorld {
   }
 
   _initRenderer() {
+    this._contextLost = false;
+    this.canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      this._contextLost = true;
+    }, false);
+    this.canvas.addEventListener('webglcontextrestored', () => {
+      this._contextLost = false;
+    }, false);
+
     this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setClearColor(0x0b172a, 1);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     // 2026 Three.js Cinema Standard: AgX Filmic Tone Mapping!
@@ -352,8 +366,25 @@ export class Floor001TownWorld {
 
     this.scene = new THREE.Scene();
     this.scene.fog = new THREE.FogExp2(0x88b9de, 0.0024);
-    this.scene.environment = createSunlitEnvMap(this.renderer);
-    this.scene.environmentIntensity = 0.85;
+    try {
+      this.scene.environment = createSunlitEnvMap(this.renderer);
+      this.scene.environmentIntensity = 0.85;
+    } catch {
+      this.scene.environment = null;
+    }
+    // Upgrade asynchronously to REAL Poly Haven CC0 1K Sunlit European Sky HDRI for photographic IBL reflections!
+    try {
+      const rgbe = new RGBELoader();
+      rgbe.load('./textures/pbr/aincrad_sky_1k.hdr?v=1', (hdrTex) => {
+        const pmrem = new THREE.PMREMGenerator(this.renderer);
+        pmrem.compileEquirectangularShader();
+        const envRT = pmrem.fromEquirectangular(hdrTex);
+        this.scene.environment = envRT.texture;
+        this.scene.environmentIntensity = 1.05;
+        hdrTex.dispose();
+        pmrem.dispose();
+      });
+    } catch {}
 
     this.camera = new THREE.PerspectiveCamera(48, 1, 0.2, 720);
     const w = this.canvas.clientWidth || window.innerWidth;
@@ -362,32 +393,26 @@ export class Floor001TownWorld {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
 
-    // 2026 Post-Processing Pipeline: RenderPass -> GTAOPass (Ground Truth AO) -> UnrealBloomPass -> OutputPass
-    this.composer = new EffectComposer(this.renderer);
-    this.composer.addPass(new RenderPass(this.scene, this.camera));
-
+    // Lean, GPU-safe Post-Processing Pipeline (RenderPass -> Selective HDR Bloom -> OutputPass).
+    // Removed GTAOPass because its WebGL2 HalfFloat+DepthTexture FBO caused white-screen lockups on some Windows GPUs.
+    this.composer = null;
     try {
-      const gtaoPass = new GTAOPass(this.scene, this.camera, w, h);
-      gtaoPass.output = GTAOPass.OUTPUT.Default;
-      gtaoPass.updateGtaoMaterial({
-        radius: 1.35,
-        distanceExponent: 1.4,
-        thickness: 1.8,
-        scale: 1.15,
-        samples: 12
-      });
-      gtaoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, rings: 2, samples: 8 });
-      this.composer.addPass(gtaoPass);
-      this.gtaoPass = gtaoPass;
+      const gl = this.renderer.getContext();
+      const canFloatFbo = this.renderer.capabilities.isWebGL2 &&
+        (gl.getExtension('EXT_color_buffer_half_float') || gl.getExtension('EXT_color_buffer_float'));
+      if (canFloatFbo) {
+        const composer = new EffectComposer(this.renderer);
+        composer.addPass(new RenderPass(this.scene, this.camera));
+        this.bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.26, 0.55, 0.88);
+        composer.addPass(this.bloomPass);
+        composer.addPass(new OutputPass());
+        this.composer = composer;
+      }
     } catch {
-      this.gtaoPass = null;
+      this.composer = null;
     }
 
-    this.bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.30, 0.58, 0.86);
-    this.composer.addPass(this.bloomPass);
-    this.composer.addPass(new OutputPass());
-
-    this.hemiLight = new THREE.HemisphereLight(0x8bc6f8, 0x2f4624, 0.92);
+    this.hemiLight = new THREE.HemisphereLight(0x8bc6f8, 0x2f4624, 0.96);
     this.scene.add(this.hemiLight);
 
     this.sunLight = new THREE.DirectionalLight(0xfff0cc, 2.35);
@@ -409,7 +434,7 @@ export class Floor001TownWorld {
       this.renderer.setSize(nw, nh, false);
       this.camera.aspect = nw / nh;
       this.camera.updateProjectionMatrix();
-      this.composer.setSize(nw, nh);
+      if (this.composer) this.composer.setSize(nw, nh);
     });
   }
 
@@ -850,33 +875,13 @@ export class Floor001TownWorld {
     this.scene.add(stall);
     this.colliders.push({ x: 13.2, z: 4.8, r: 2.0 });
 
-    // South Medieval Fortified Gatehouse leading out to Emerald Plains
-    const gate = new THREE.Group();
+    // South Monumental Vaulted European Medieval Gatehouse leading out to Emerald Plains
+    const gate = buildSouthGatehouse(this.mats);
     gate.position.set(0, 0, 26);
-    [-8.6, 8.6].forEach(gx => {
-      const bastion = new THREE.Mesh(new THREE.BoxGeometry(6.8, 14.2, 6.4), this.mats.limestoneMat);
-      bastion.position.set(gx, 7.1, 0);
-      bastion.castShadow = true;
-      bastion.receiveShadow = true;
-      gate.add(bastion);
-      const spire = new THREE.Mesh(new THREE.ConeGeometry(4.9, 7.8, 4), this.mats.terracottaMat);
-      spire.position.set(gx, 18.0, 0);
-      spire.rotation.y = Math.PI / 4;
-      spire.castShadow = true;
-      gate.add(spire);
-      this.colliders.push({ x: gx, z: 26, r: 3.6 });
-    });
-    const bridge = new THREE.Mesh(new THREE.BoxGeometry(11.6, 3.8, 5.4), this.mats.limestoneMat);
-    bridge.position.set(0, 11.0, 0);
-    bridge.castShadow = true;
-    gate.add(bridge);
-    [-26, 26].forEach(wx => {
-      const wallSeg = new THREE.Mesh(new THREE.BoxGeometry(28, 9.0, 3.4), this.mats.limestoneMat);
-      wallSeg.position.set(wx, 4.5, 0);
-      wallSeg.castShadow = true;
-      gate.add(wallSeg);
-    });
     this.scene.add(gate);
+    [-8.6, 8.6].forEach(gx => {
+      this.colliders.push({ x: gx, z: 26, r: 4.3 });
+    });
 
     // Vertex-Cloth Wind Banners fluttering across the Black Iron Palace & South Gate
     const clothMat = new THREE.ShaderMaterial({
@@ -926,36 +931,69 @@ export class Floor001TownWorld {
 
   /* =========================================================
    * 5. CUSTOM GLSL CAUSTICS + FRESNEL PLAZA FOUNTAIN
+   *    (Hollow Carved Travertine Basin — ZERO Z-fighting!)
    * ========================================================= */
   _buildCausticsFountain() {
     const fGroup = new THREE.Group();
     fGroup.position.set(0, 0, 12.2);
-    const stone = this.mats.limestoneMat;
+    // Use smooth carved travertine/marble (NOT coarse stretched castle bricks!) for the fountain sculpture
+    const stone = this.mats.marbleDaisMat;
     const brass = this.mats.brassMat;
 
-    const outerRim = new THREE.Mesh(new THREE.TorusGeometry(3.8, 0.36, 12, 48), stone);
+    // Sculpted Outer Basin Wall (OPEN-ENDED hollow cylinder + sunken wet stone floor so water NEVER Z-fights!)
+    const basinOuter = new THREE.Mesh(new THREE.CylinderGeometry(3.88, 4.08, 0.72, 48, 1, true), stone);
+    basinOuter.position.y = 0.36;
+    basinOuter.castShadow = true;
+    basinOuter.receiveShadow = true;
+    fGroup.add(basinOuter);
+
+    const basinInner = new THREE.Mesh(
+      new THREE.CylinderGeometry(3.52, 3.52, 0.68, 48, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0x3b4e54, roughness: 0.42, metalness: 0.08, side: THREE.BackSide })
+    );
+    basinInner.position.y = 0.34;
+    fGroup.add(basinInner);
+
+    // Sunken wet basin floor safely at y = 0.14 (far below water at y = 0.60 -> ZERO radial Z-fighting!)
+    const basinFloor = new THREE.Mesh(
+      new THREE.CircleGeometry(3.58, 40),
+      new THREE.MeshStandardMaterial({ color: 0x163842, roughness: 0.55, metalness: 0.1 })
+    );
+    basinFloor.rotation.x = -Math.PI / 2;
+    basinFloor.position.y = 0.14;
+    fGroup.add(basinFloor);
+
+    const outerRim = new THREE.Mesh(new THREE.TorusGeometry(3.72, 0.24, 14, 48), stone);
     outerRim.rotation.x = Math.PI / 2;
-    outerRim.position.y = 0.62;
+    outerRim.position.y = 0.72;
     outerRim.castShadow = true;
     fGroup.add(outerRim);
 
-    const basinWall = new THREE.Mesh(new THREE.CylinderGeometry(3.85, 4.05, 0.65, 40), stone);
-    basinWall.position.y = 0.32;
-    basinWall.receiveShadow = true;
-    fGroup.add(basinWall);
+    // Stepped Fluted Pedestal + Carved Double-Tier Bowls + Sculpted Bronze Urn Finial (NO raw octahedron!)
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.18, 0.55, 24), stone);
+    plinth.position.y = 0.38;
+    fGroup.add(plinth);
 
-    const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.82, 2.7, 16), stone);
-    pedestal.position.y = 1.45;
+    const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.68, 2.3, 20), stone);
+    pedestal.position.y = 1.65;
     pedestal.castShadow = true;
     fGroup.add(pedestal);
 
-    const bowlUpper = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 0.52, 0.48, 24), stone);
-    bowlUpper.position.y = 2.65;
+    const bowlUpper = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 0.42, 0.46, 32), stone);
+    bowlUpper.position.y = 2.75;
+    bowlUpper.castShadow = true;
     fGroup.add(bowlUpper);
+    const bowlLip = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.09, 10, 36), stone);
+    bowlLip.rotation.x = Math.PI / 2;
+    bowlLip.position.y = 2.98;
+    fGroup.add(bowlLip);
 
-    const finial = new THREE.Mesh(new THREE.OctahedronGeometry(0.38, 0), brass);
-    finial.position.y = 3.45;
-    fGroup.add(finial);
+    const urnNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.34, 0.58, 16), brass);
+    urnNeck.position.y = 3.24;
+    fGroup.add(urnNeck);
+    const urnSpout = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), brass);
+    urnSpout.position.y = 3.54;
+    fGroup.add(urnSpout);
 
     const waterMat = new THREE.ShaderMaterial({
       transparent: true,
@@ -972,7 +1010,7 @@ export class Floor001TownWorld {
           vUv = uv;
           vec3 p = position;
           float d = length(p.xy);
-          p.z += sin(d * 5.2 - uTime * 3.8) * 0.03 + cos(p.x * 3.6 + uTime * 2.4) * 0.016;
+          p.z += sin(d * 5.2 - uTime * 3.8) * 0.024 + cos(p.x * 3.6 + uTime * 2.4) * 0.012;
           vec4 wp = modelMatrix * vec4(p, 1.0);
           vWorldPos = wp.xyz;
           gl_Position = projectionMatrix * viewMatrix * wp;
@@ -996,18 +1034,18 @@ export class Floor001TownWorld {
           vec3 N = normalize(vec3(cos(r * 5.2 - uTime * 3.8) * p.x * 0.14, 1.0, cos(r * 5.2 - uTime * 3.8) * p.y * 0.14));
           vec3 V = normalize(cameraPosition - vWorldPos);
           float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-          vec3 waterCol = mix(vec3(0.03, 0.18, 0.26), vec3(0.10, 0.44, 0.52), clamp(1.0 - r * 0.22, 0.0, 1.0));
-          waterCol += vec3(0.55, 0.85, 0.92) * caustics(p, uTime) * 0.65;
-          vec3 col = mix(waterCol, uHorizon * 0.95, fresnel * 0.62);
+          vec3 waterCol = mix(vec3(0.04, 0.24, 0.34), vec3(0.14, 0.52, 0.62), clamp(1.0 - r * 0.22, 0.0, 1.0));
+          waterCol += vec3(0.62, 0.90, 0.98) * caustics(p, uTime) * 0.65;
+          vec3 col = mix(waterCol, uHorizon * 0.98, fresnel * 0.58);
           vec3 H = normalize(normalize(uSunDir) + V);
-          col += vec3(1.5, 1.4, 1.2) * pow(max(dot(N, H), 0.0), 96.0) * 1.2;
+          col += vec3(1.5, 1.4, 1.2) * pow(max(dot(N, H), 0.0), 96.0) * 1.1;
           gl_FragColor = vec4(col, 0.92);
         }
       `
     });
-    const waterMesh = new THREE.Mesh(new THREE.CircleGeometry(3.62, 48), waterMat);
+    const waterMesh = new THREE.Mesh(new THREE.CircleGeometry(3.56, 48), waterMat);
     waterMesh.rotation.x = -Math.PI / 2;
-    waterMesh.position.y = 0.66;
+    waterMesh.position.y = 0.60;
     fGroup.add(waterMesh);
 
     // GPU Fountain Spray Droplets
@@ -1033,7 +1071,7 @@ export class Floor001TownWorld {
           vec3 p = vec3(cos(ang) * r, max(0.66, y), sin(ang) * r);
           vAlpha = sin(life * 3.14159) * 0.85;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          gl_PointSize = clamp(24.0 / -mv.z, 2.0, 8.5);
+          gl_PointSize = clamp(24.0 / max(-mv.z, 0.5), 2.0, 8.5);
           gl_Position = projectionMatrix * mv;
         }
       `,
@@ -1441,6 +1479,13 @@ export class Floor001TownWorld {
     this.playerRig = buildSwordsmanRig(0x171a22, 0xd8b878, this.weaponKey, 0x151822);
     this.playerRig.root.position.set(0, 0.16, 0);
     this.playerRig.root.rotation.y = Math.PI;
+    // Soft contact shadow directly under Kirito's boots so he feels grounded on marble & stone
+    if (this.mats.contactShadowMat) {
+      const pShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), this.mats.contactShadowMat);
+      pShadow.rotation.x = -Math.PI / 2;
+      pShadow.position.y = 0.03;
+      this.playerRig.root.add(pShadow);
+    }
     this.scene.add(this.playerRig.root);
 
     const cursorGeo = new THREE.OctahedronGeometry(0.18, 0);
@@ -1449,35 +1494,15 @@ export class Floor001TownWorld {
 
     const npcSpecs = [
       {
-        id: 'argo',
-        name: '情報販子・阿爾戈（Argo）',
-        role: 'INFO BROKER',
-        x: -5.6, z: 9.2, yaw: 0.72,
-        coat: 0x6b4b30, trim: 0xd4b47c, weapon: 'rapier', hair: 0x9c5a2d,
-        cursorMat: goldCursor,
-        prompt: 'E · 與情報販子・阿爾戈交談',
-        dialog: '「歡迎來到第 1 層『起點之鎮』！免費送你一條救命情報——迷宮塔底層的守層 Boss 伊爾方，在最後一條血條（25%）會突然丟掉骨斧圓盾、拔出封測版沒見過的雙手野太刀！記得留著 Q 鍵呼叫隊友 Switch 換手！」'
-      },
-      {
-        id: 'blacksmith',
-        name: '鍛造師・新手武器匠',
-        role: 'BLACKSMITH',
+        id: 'asuna',
+        name: '細劍攻略夥伴・亞絲娜（Asuna）',
+        role: 'FRONTLINE PARTNER & ARMORY',
         x: 10.6, z: 5.2, yaw: -1.45,
-        coat: 0x7d232e, trim: 0xe6decb, weapon: 'curved', hair: 0xc26e79,
+        coat: 0x7d232e, trim: 0xe6decb, weapon: 'rapier', hair: 0xc26e79,
         cursorMat: greenCursor,
-        prompt: 'E · 檢視鍛造屋武器架（免費切換冷兵器）',
-        dialog: '「艾恩葛朗特沒有魔法也沒有弓箭，唯一能信賴的就是手裡的冷兵器！你可以隨時切換單手直劍、精鋼細劍或單手曲刀，我會幫你封存帶進迷宮 Boss 戰直接開打！」',
+        prompt: 'E · 與亞絲娜對話並於鍛造攤切換武器',
+        dialog: '「準備好攻略第 1 層迷宮了嗎？情報販子阿爾戈剛傳來警告：守層 Boss『狗頭人領主・伊爾方』在最後一條血條（25%）會拋棄骨斧圓盾、拔出封測版從未見過的雙手野太刀！你可以在這裡挑選順手的冷兵器，戰鬥中按 Q 鍵呼叫我 Switch! 換手承接仇恨。」',
         isBlacksmith: true
-      },
-      {
-        id: 'scout',
-        name: '攻略組先鋒斥候',
-        role: 'FRONTLINE SCOUT',
-        x: 4.4, z: 22.8, yaw: -2.65,
-        coat: 0x243b55, trim: 0xc9a96e, weapon: 'sword', hair: 0x3b2a22,
-        cursorMat: greenCursor,
-        prompt: 'E · 詢問城外翡翠草原與迷宮動向',
-        dialog: '「穿過身後的南城門就是第 1 層翡翠草原！順著石板路穿過野花草海，就能看見第 1 層迷宮之塔的青銅巨門——抬頭看雲層之上，那座巨大的鋼鐵底盤就是第 2 層。試試右上角的『紅蓮警告』，重溫第一集茅場晶彥降臨黑鐵宮的瞬間！」'
       }
     ];
 
@@ -1486,6 +1511,12 @@ export class Floor001TownWorld {
       const rig = buildSwordsmanRig(n.coat, n.trim, n.weapon, n.hair);
       rig.root.position.set(n.x, 0.04, n.z);
       rig.root.rotation.y = n.yaw;
+      if (this.mats.contactShadowMat) {
+        const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), this.mats.contactShadowMat);
+        sh.rotation.x = -Math.PI / 2;
+        sh.position.y = 0.03;
+        rig.root.add(sh);
+      }
       this.scene.add(rig.root);
       this.npcRigs[n.id] = rig;
 
@@ -1496,9 +1527,74 @@ export class Floor001TownWorld {
 
       this.interactables.push({
         id: n.id, name: n.name, role: n.role, dialog: n.dialog, isBlacksmith: !!n.isBlacksmith,
-        x: n.x, y: 1.8, z: n.z, radius: 3.4, prompt: n.prompt, type: 'npc'
+        x: n.x, y: 1.8, z: n.z, radius: 3.6, prompt: n.prompt, type: 'npc'
       });
     });
+  }
+
+  /* =========================================================
+   * 9. TOWERING KAYABA AKIHIKO GAME MASTER AVATAR FOR WARNING MODE!
+   *    (Removed primitive peg-doll crowd; real 360° PBR .glb fellow adventurers spawn cleanly!)
+   * ========================================================= */
+  _buildKayabaWarningAvatar() {
+    // ICONIC SAO EPISODE 1 GAME MASTER KAYABA AKIHIKO — 26m Towering Crimson-Robed Hologram over Black Iron Palace!
+    const g = new THREE.Group();
+    g.position.set(0, 44, -46);
+    g.visible = false;
+
+    const cloakMat = new THREE.MeshStandardMaterial({
+      color: 0x7a0818,
+      emissive: new THREE.Color(0x9b0d20),
+      emissiveIntensity: 0.72,
+      roughness: 0.42,
+      metalness: 0.25,
+      transparent: true,
+      opacity: 0.92,
+      side: THREE.DoubleSide
+    });
+    const goldTrimMat = new THREE.MeshBasicMaterial({ color: 0xffd278, transparent: true, opacity: 0.9 });
+    const voidFaceMat = new THREE.MeshBasicMaterial({ color: 0x050204 });
+
+    // Sweeping colossal crimson robe silhouette (flowing downward toward the palace dome)
+    const robe = new THREE.Mesh(new THREE.ConeGeometry(8.6, 25, 20, 1, true), cloakMat);
+    robe.position.y = 0;
+    g.add(robe);
+
+    // Broad regal shoulders & raised outstretched Game Master sleeves
+    const shoulders = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 5.2, 4.5, 16), cloakMat);
+    shoulders.position.y = 11.4;
+    g.add(shoulders);
+    [-1, 1].forEach(side => {
+      const sleeve = new THREE.Mesh(new THREE.ConeGeometry(2.3, 11.5, 12, 1, true), cloakMat);
+      sleeve.position.set(side * 6.8, 10.6, 1.6);
+      sleeve.rotation.z = side * 1.15;
+      sleeve.rotation.x = 0.25;
+      g.add(sleeve);
+    });
+
+    // Deep pointed hooded cowl concealing face in shadow
+    const hood = new THREE.Mesh(new THREE.ConeGeometry(3.3, 6.2, 16), cloakMat);
+    hood.position.set(0, 15.8, 0.3);
+    g.add(hood);
+    const faceVoid = new THREE.Mesh(new THREE.SphereGeometry(1.75, 14, 12), voidFaceMat);
+    faceVoid.position.set(0, 14.4, 1.15);
+    g.add(faceVoid);
+
+    // Glowing Cardinal System Hex Halo Ring behind Kayaba
+    const haloRing = new THREE.Mesh(new THREE.TorusGeometry(11.5, 0.22, 8, 6), goldTrimMat);
+    haloRing.position.set(0, 13.5, -2.5);
+    g.add(haloRing);
+    const innerRing = new THREE.Mesh(new THREE.TorusGeometry(8.2, 0.12, 8, 36), new THREE.MeshBasicMaterial({ color: 0xff3b54, transparent: true, opacity: 0.8 }));
+    innerRing.position.set(0, 13.5, -2.2);
+    g.add(innerRing);
+
+    const crimsonAura = new THREE.PointLight(0xff2240, 120, 95, 1.3);
+    crimsonAura.position.set(0, 12, 8);
+    g.add(crimsonAura);
+
+    this.scene.add(g);
+    this.kayabaGroup = g;
+    this.kayabaHalo = haloRing;
   }
 
   async _tryLoadPlayerGlb() {
@@ -1546,13 +1642,13 @@ export class Floor001TownWorld {
       }
     }
 
-    // 2. Replace Plaza Ally/Blacksmith NPC & mount real weapons on the Blacksmith Stall!
+    // 2. Mount unique Asuna 360° PBR model at East Armory Stall (NEVER duplicate Kirito or Asuna as multiple NPCs!)
     if (!this._townNpcsUpgraded) {
       this._townNpcsUpgraded = true;
       const aRes = await loadSmartGlb('ally_rapier_fencer.glb', { targetHeight: 1.64, role: 'ally' });
-      if (aRes && this.npcRigs && this.npcRigs.blacksmith) {
-        this.npcRigs.blacksmith.body.visible = false;
-        this.npcRigs.blacksmith.root.add(aRes.group);
+      if (aRes && this.npcRigs && this.npcRigs.asuna) {
+        this.npcRigs.asuna.body.visible = false;
+        this.npcRigs.asuna.root.add(aRes.group);
         this.allyNpcGlbRig = aRes;
       }
       // Display real sculpted Straight Sword & Rapier gleaming on the Blacksmith Stall counter!
@@ -1568,42 +1664,13 @@ export class Floor001TownWorld {
         rpDisplay.group.rotation.set(Math.PI * 0.48, 0.6, -0.15);
         this.scene.add(rpDisplay.group);
       }
-      // Build Canon Episode 1 ambient launch-day arrival pillars & circling white doves!
-      this._initEpisode1ArrivalAtmosphere();
     }
   }
 
   _initEpisode1ArrivalAtmosphere() {
-    // 1. 6 Fellow-Player Cyan Teleport Materialization Pillars around the Plaza (SAO Ep.1 Launch Day!)
+    // Removed artificial permanent blue sky cylinder tubes!
+    // Keep pure sunlit Episode 1 atmosphere: 18 white doves soaring gracefully above Black Iron Palace & Tudor roofs.
     this._arrivalBeams = [];
-    const beamSpots = [
-      [-8.6, 5.2, 0.15], [9.4, 3.8, 0.55], [-11.5, -5.5, 0.95],
-      [11.2, -6.0, 1.35], [-6.4, -10.8, 1.75], [7.6, 10.6, 2.15]
-    ];
-    const pGeo = new THREE.CylinderGeometry(0.95, 1.15, 22, 20, 1, true);
-    const rGeo = new THREE.RingGeometry(0.85, 1.35, 32);
-    for (const [bx, bz, delay] of beamSpots) {
-      const bMat = new THREE.MeshBasicMaterial({
-        color: 0x72e8ff, transparent: true, opacity: 0.0,
-        side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
-      });
-      const beam = new THREE.Mesh(pGeo, bMat);
-      beam.position.set(bx, 11.0, bz);
-      this.scene.add(beam);
-
-      const rMat = new THREE.MeshBasicMaterial({
-        color: 0x9bf2ff, transparent: true, opacity: 0.0,
-        side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
-      });
-      const ring = new THREE.Mesh(rGeo, rMat);
-      ring.rotation.x = -Math.PI / 2;
-      ring.position.set(bx, 0.09, bz);
-      this.scene.add(ring);
-
-      this._arrivalBeams.push({ beam, ring, delay, life: -delay });
-    }
-
-    // 2. 18 Sunlit White Doves soaring gracefully above Teleport Plaza & Black Iron Palace Spires
     this._doves = [];
     const wingGeo = new THREE.BufferGeometry();
     wingGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
@@ -1630,7 +1697,8 @@ export class Floor001TownWorld {
    * PUBLIC CONTROLS
    * ========================================================= */
   startLinkStart() {
-    this.audio.init();
+    if (this.mode === 'linking') return;
+    try { this.audio.init(); } catch {}
     this.mode = 'linking';
     this.teleportBeamAlpha = 1.65;
     this.player.x = 0;
@@ -1648,15 +1716,16 @@ export class Floor001TownWorld {
 
     this.hud.playHyperTunnel(() => {
       this.mode = 'explore';
-      this.arrivalCamTimer = 2.4;
+      this.arrivalCamTimer = 3.2;
       this.teleportBeamAlpha = 1.9;
       if (this._arrivalBeams) {
         this._arrivalBeams.forEach(b => { b.life = -b.delay; });
       }
-      // Start camera low behind Kirito looking up through the cyan materialization beam!
-      this.camera.position.set(this.player.x + 1.4, this.player.y + 1.05, this.player.z + 3.8);
-      this.camera.lookAt(this.player.x, this.player.y + 2.6, this.player.z - 12);
+      // Canon Episode 1 Opening "Scale Shock" Shot: start low behind Kirito looking UP at Black Iron Palace & Floor 002 sky!
+      this.camera.position.set(this.player.x + 1.5, this.player.y + 1.0, this.player.z + 4.4);
+      this.camera.lookAt(this.player.x, this.player.y + 13.5, this.player.z - 28);
       this.audio.playTeleportArrive();
+      this.audio.playCathedralBell?.(false);
       this.audio.startAmbience();
       this.hud.onEnterWorld();
       this.hud.showZoneBanner('SAFE AREA · 起點之鎮 轉移門廣場', '2022.11.06 13:00 JST // 10,000 PLAYERS ARRIVING');
@@ -1726,8 +1795,18 @@ export class Floor001TownWorld {
     this.sunLight.intensity = p.dirIntensity;
     this.sunLight.position.copy(p.sunDir).multiplyScalar(110);
 
-    if (key === 'warning' && this.mode === 'explore') {
-      this.hud.showZoneBanner('SYSTEM ANNOUNCEMENT · 紅蓮警告', '「這雖然是遊戲，但可不是鬧著玩的。」— 茅場晶彥');
+    if (this.kayabaGroup) {
+      this.kayabaGroup.visible = (key === 'warning');
+    }
+
+    if (key === 'warning') {
+      try {
+        this.audio.init();
+        this.audio.playCathedralBell?.(true);
+      } catch {}
+      if (this.mode === 'explore') {
+        this.hud.showZoneBanner('SYSTEM ANNOUNCEMENT · 紅蓮警告', '「這雖然是遊戲，但可不是鬧著玩的。」— 茅場晶彥');
+      }
     }
   }
 
@@ -1894,12 +1973,13 @@ export class Floor001TownWorld {
 
     if (this.arrivalCamTimer > 0 && mag < 0.01 && !this.isDragging) {
       this.arrivalCamTimer = Math.max(0, this.arrivalCamTimer - dt);
-      const ease = 1.0 - Math.pow(this.arrivalCamTimer / 2.4, 2);
-      const sweepX = p.x + Math.sin(this.camYaw) * (3.8 + ease * (this.camDist - 3.8)) + (1 - ease) * 1.1;
-      const sweepY = p.y + 1.08 + ease * (0.95 + Math.sin(this.camPitch) * this.camDist);
-      const sweepZ = p.z + Math.cos(this.camYaw) * (3.8 + ease * (this.camDist - 3.8));
-      this.camera.position.lerp(new THREE.Vector3(sweepX, sweepY, sweepZ), Math.min(1, dt * 4.5));
-      this.camera.lookAt(p.x, p.y + 1.75 + (1 - ease) * 1.8, p.z - (1 - ease) * 8);
+      const ease = 1.0 - Math.pow(this.arrivalCamTimer / 3.2, 2.2);
+      const sweepX = p.x + Math.sin(this.camYaw) * (4.4 + ease * (this.camDist - 4.4)) + (1 - ease) * 1.4;
+      const sweepY = p.y + 1.02 + ease * (0.98 + Math.sin(this.camPitch) * this.camDist);
+      const sweepZ = p.z + Math.cos(this.camYaw) * (4.4 + ease * (this.camDist - 4.4));
+      this.camera.position.lerp(new THREE.Vector3(sweepX, sweepY, sweepZ), Math.min(1, dt * 3.8));
+      // Smoothly sweeps gaze DOWN from Overhead Floor 002 & Black Iron Palace Spire to Kirito's shoulder!
+      this.camera.lookAt(p.x, p.y + 1.85 + (1 - ease) * 12.2, p.z - (1 - ease) * 26);
     } else {
       this.arrivalCamTimer = 0;
       const camX = p.x + Math.sin(this.camYaw) * Math.cos(this.camPitch) * this.camDist;
@@ -1915,15 +1995,19 @@ export class Floor001TownWorld {
 
   _loop() {
     requestAnimationFrame(() => this._loop());
+    // Pause heavy 3D Town rendering while the full-screen LINK START sequence runs (prevents dual-WebGL GPU contention!)
+    if (this._contextLost || this.mode === 'linking') return;
     const dt = Math.min(this.clock.getDelta(), 0.05);
     const t = this.clock.getElapsedTime();
 
     this.windTimeUniform.value = t;
     this.skyUniforms.uTime.value = t;
     this.sealMesh.rotation.z = t * 0.22;
-    const targetBeam = this.mode === 'explore' ? 0.24 : 0.72;
-    this.teleportBeamAlpha += (targetBeam - this.teleportBeamAlpha) * Math.min(1, dt * 1.4);
+    // Canon SAO: Teleport beam flashes cleanly on arrival and dissolves completely to 0 during exploration (NO fake permanent sky beam!)
+    const targetBeam = this.mode === 'explore' ? 0.0 : 0.18;
+    this.teleportBeamAlpha += (targetBeam - this.teleportBeamAlpha) * Math.min(1, dt * 1.15);
     this.beamUniforms.uAlpha.value = this.teleportBeamAlpha;
+    if (this.teleportBeam) this.teleportBeam.visible = this.teleportBeamAlpha > 0.015;
     this.floor2Group.rotation.y = t * 0.0025;
 
     for (const c of this.npcCursors) {
@@ -1931,9 +2015,15 @@ export class Floor001TownWorld {
       c.mesh.position.y = c.baseY + Math.sin(t * 3.0 + c.phase) * 0.08;
     }
 
-    // Idle breathing & relaxed natural posture for Asuna/Blacksmith NPC
+    // Idle breathing & relaxed natural posture for all real 360° PBR NPCs
     if (this.allyNpcGlbRig && this.allyNpcGlbRig.updatePose) {
       this.allyNpcGlbRig.updatePose({ speed: 0, time: t, combatReady: false });
+    }
+    if (this.argoGlbRig && this.argoGlbRig.updatePose) {
+      this.argoGlbRig.updatePose({ speed: 0, time: t + 1.4, combatReady: false });
+    }
+    if (this.scoutGlbRig && this.scoutGlbRig.updatePose) {
+      this.scoutGlbRig.updatePose({ speed: 0, time: t + 2.7, combatReady: false });
     }
 
     // Animate Episode 1 Launch-Day Fellow Player Blue Teleport Pillars
@@ -1966,16 +2056,43 @@ export class Floor001TownWorld {
       }
     }
 
+    // Animate 20 Launch-Day Plaza Adventurers (subtle breathing, chatting turns & green SAO Color Cursors)
+    if (this._plazaCrowd) {
+      for (const p of this._plazaCrowd) {
+        p.body.scale.y = 1.0 + Math.sin(t * 2.1 + p.phase) * 0.016;
+        p.grp.rotation.y = p.baseYaw + Math.sin(t * 0.65 + p.phase) * 0.14;
+        p.cur.rotation.y = t * 1.9 + p.phase;
+        p.cur.position.y = 1.98 + Math.sin(t * 2.8 + p.phase) * 0.06;
+      }
+    }
+
+    // Animate Episode 1 Towering Crimson Game Master Kayaba Akihiko (when WARNING sky is active!)
+    if (this.kayabaGroup && this.kayabaGroup.visible) {
+      this.kayabaGroup.position.y = 44 + Math.sin(t * 1.1) * 1.15;
+      if (this.kayabaHalo) this.kayabaHalo.rotation.z = t * 0.28;
+    }
+
     if (this.mode === 'orbit') {
-      // Hero Episode 1 Establishing Shot: sweeps across Teleport Plaza looking up at the Black Iron Palace,
-      // Tudor medieval houses, Caustics Fountain, Azure Teleport Beam & Cloud-Veiled Floor 002 Sky!
-      const sway = Math.sin(t * 0.20) * 10.5;
-      this.camera.position.set(sway, 5.4 + Math.sin(t * 0.16) * 0.8, 17.5);
-      this.camera.lookAt(0, 9.5, -24);
+      // Hero Episode 1 First-Impression Cinema Establishing Shot:
+      // Low sweeping plaza vantage framing Teleport Seal, Living Players, 3D Sculpted Black Iron Palace Spire,
+      // Soaring White Doves & Cloud-Veiled Overhead Floor 002 Steel Continent!
+      const sway = Math.sin(t * 0.18) * 9.8;
+      const dolly = Math.cos(t * 0.14) * 1.8;
+      this.camera.position.set(sway, 3.8 + Math.sin(t * 0.15) * 0.55, 20.2 + dolly);
+      this.camera.lookAt(0, 14.8, -28);
     } else if (this.mode === 'explore') {
       this._updateExplore(dt);
     }
 
-    this.composer.render();
+    if (this.composer) {
+      try {
+        this.composer.render();
+      } catch {
+        this.composer = null;
+        this.renderer.render(this.scene, this.camera);
+      }
+    } else {
+      this.renderer.render(this.scene, this.camera);
+    }
   }
 }
