@@ -46,6 +46,40 @@ sensory_details:
   sounds: ["浮橋吱呀", "錨鏈入水", "漁市吆喝", "蘆葦風聲", "換橋絞盤"]
   smells: ["湖水", "蘆葦", "烤魚", "濕木頭"]
   textures: ["濕滑橋板", "粗麻繩", "石基人工島地面"]
+  olfactory_scents:
+    - source: "湖面與蘆葦水道"
+      intensity: 0.5
+      note: "湖水、蘆葦與濕泥的清涼水氣，是浮橋群島的底味，晨霧時最濃【本計畫原創】"
+    - source: "帕納雷澤漁市與船隻碼頭"
+      intensity: 0.7
+      note: "烤魚、魚獲與船身焦油、濕麻繩的氣味，市集時段越靠近碼頭越鮮明【本計畫原創】"
+    - source: "浮橋木材與錨鏈"
+      intensity: 0.4
+      note: "泡水木板、鐵鏈鏽味與橋頭燈籠油煙，換橋絞盤場附近帶金屬與油脂味【本計畫原創】"
+    - source: "人工島石材與白牆街區"
+      intensity: 0.35
+      note: "曬熱石基、石灰白牆與屋頂木材的乾燥氣息，與湖面水氣形成對比【本計畫原創】"
+  tactile_surfaces:
+    - material: "濕滑浮橋橋板"
+      friction: 0.35
+      temperature_feel: "橋板常年浸水偏涼，隨波起伏，赤腳或薄靴能感到木紋與水膜【本計畫原創】"
+      footstep_feedback: "腳步帶空響與吱呀聲，橋身晃動使重心持續微調，錨鏈隨之輕響【本計畫原創】"
+    - material: "石基人工島地面"
+      friction: 0.75
+      temperature_feel: "正午石面微溫，湖風吹過的陰影處帶水氣偏涼【本計畫原創】"
+      footstep_feedback: "腳步紮實清脆，與浮橋的晃動感形成登島的安定對比【本計畫原創】"
+    - material: "蘆葦泥灘與淺灘"
+      friction: 0.45
+      temperature_feel: "泥水冰涼黏膩，蘆葦根莖刮過腳踝【本計畫原創】"
+      footstep_feedback: "靴底下陷、拔起時帶水聲，移動明顯變慢【本計畫原創】"
+    - material: "北島迷宮濕石"
+      friction: 0.55
+      temperature_feel: "石面終年潮濕冰涼，水珠沿牆面滑落【本計畫原創】"
+      footstep_feedback: "腳步聲在濕石通道中帶長殘響，滑步時有水膜摩擦聲【本計畫原創】"
+  soundscape_layers:
+    ambient_bed: "湖水拍打浮橋與人工島石基的水聲、蘆葦風聲，遠處船隻櫓聲與錨鏈輕響【本計畫原創】"
+    midground_events: ["浮橋吱呀與鐵鏈聲", "漁市吆喝與烤魚攤招呼", "換橋絞盤與工作燈下的吆喝", "橋頭燈籠區的人聲", "霧島群中被霧悶住的遠處鐘聲"]
+    spatial_acoustics: "開闊湖面聲音傳得遠、水面反射明亮；霧島群內聲音被霧悶住、衰減加倍；北島迷宮濕石通道殘響長【本計畫原創】"
   original_note: "以上感官規格均為【本計畫原創】"
 
 # --- 合規補充：zone tags／戰爭迷霧／引擎可載欄位【本計畫原創規格】 ---
