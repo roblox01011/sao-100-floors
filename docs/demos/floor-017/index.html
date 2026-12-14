@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 17 層：熔潮林與回音驛站（3D 可探索世界）| SAO 100 Floors</title>
+<meta name="description" content="SAO 100 Floors 第17層可玩 demo：燼風驛、熔潮林、回音管群、4 NPC、任務鏈、怪物戰鬥與 Boss 廳入口。原創設計，IF 名稱錨點。">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>body{margin:0;overflow:hidden;background:#0b121c;color:#f3efe6;font-family:'Noto Serif TC',serif}#world-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.panel{position:fixed;z-index:10;background:rgba(12,20,31,.86);border:1px solid rgba(214,168,90,.45);border-radius:10px;padding:10px 14px}
+#title{top:14px;left:14px}#quest{left:14px;bottom:14px;max-width:340px;line-height:1.6}#hud{top:14px;right:14px;font-family:monospace}
+#toast{left:50%;bottom:110px;transform:translateX(-50%);opacity:0;transition:opacity .3s;max-width:80vw;text-align:center}
+#fps{right:14px;bottom:14px;font-family:monospace}button{background:#22304a;color:#f3efe6;border:1px solid #d6a85a;border-radius:8px;padding:8px 14px;cursor:pointer}
+#actions{right:14px;bottom:56px;display:flex;gap:8px}a{color:#4cc9f0}</style></head><body>
+<canvas id="world-canvas"></canvas>
+<div class="panel" id="title"><b>第 17 層：熔潮林與回音驛站</b><br>WASD 移動・拖曳視角・Shift 疾跑・V 俯瞰・E 對話・空白劍技<br><a href="./boss.html">前往蒸汽廳 Boss 戰 →</a></div>
+<div class="panel" id="hud"></div><div class="panel" id="quest"></div><div class="panel" id="toast"></div><div class="panel" id="fps"></div>
+<div class="panel" id="actions"><button id="btn-talk">對話 E</button><button id="btn-attack">劍技</button></div>
+<script type="module">
+import { launchLinkStartLogin } from '../../shared/link-start-login.js';
+import { initSaoVfx } from '../../sao-vfx.js';
+try{initSaoVfx()}catch(e){}
+try{launchLinkStartLogin({floor:17,floorName:'熔潮林與回音驛站'})}catch(e){}
+import './game.js';
+</script></body></html>

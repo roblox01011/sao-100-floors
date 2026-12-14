@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 17 層 Boss：極龍韋克斯 | SAO 100 Floors</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>body{margin:0;overflow:hidden;background:#140f0c;color:#f3efe6;font-family:'Noto Serif TC',serif}canvas{position:fixed;inset:0}
+.panel{position:fixed;z-index:10;background:rgba(20,14,10,.88);border:1px solid rgba(214,168,90,.5);border-radius:10px;padding:10px 14px}
+#bossbar{top:16px;left:50%;transform:translateX(-50%);width:min(720px,90vw);text-align:center}.bar{height:12px;background:#3a2c20;border-radius:6px;margin:3px 0;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#f43f5e,#d6a85a);transition:width .3s}
+#log{left:14px;bottom:14px;max-width:420px;line-height:1.6}#actions{right:14px;bottom:14px;display:flex;gap:8px}button{background:#3a2418;color:#f3efe6;border:1px solid #d6a85a;border-radius:8px;padding:9px 15px;cursor:pointer}a{color:#4cc9f0}</style></head><body>
+<canvas id="c"></canvas>
+<div class="panel" id="bossbar"><b>極龍韋克斯 Wex the Extreme Wyrm</b>（IF 非正典名，機制原創）<div id="bars"></div><div id="phase"></div></div>
+<div class="panel" id="log">蒸汽廳：聽回音管變調判讀前搖。空白＝回音三連，Q＝Switch 隊友拉仇恨，E＝轉壓力閘。<br><a href="./index.html">← 回燼風驛</a></div>
+<div class="panel" id="actions"><button id="atk">劍技</button><button id="sw">Switch Q</button><button id="valve">壓力閘 E</button></div>
+<script type="module">
+import * as THREE from 'three';
+import { createEngine } from './world-engine.js';
+import { BOSS,SKILL } from './world-data.js';
+import { initSaoVfx } from '../../sao-vfx.js';try{initSaoVfx()}catch(e){}
+const {scene,camera,render}=createEngine(document.getElementById('c'));camera.position.set(0,10,34);camera.lookAt(0,4,0);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(28,48),new THREE.MeshStandardMaterial({color:0x23262b,roughness:.35}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const p=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,18,8),new THREE.MeshStandardMaterial({color:0x3c4148,roughness:.5,metalness:.9}));p.position.set(Math.cos(a)*24,9,Math.sin(a)*24);p.castShadow=true;scene.add(p)}
+const boss=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(3.2,9,6,12),new THREE.MeshStandardMaterial({color:0x2b2f36,roughness:.4}));body.rotation.z=Math.PI/2;body.position.y=4;body.castShadow=true;boss.add(body);
+const head=new THREE.Mesh(new THREE.ConeGeometry(2,5,8),new THREE.MeshStandardMaterial({color:0x3a3f47,roughness:.4}));head.rotation.z=-Math.PI/2;head.position.set(8,5,0);boss.add(head);
+[-1,1].forEach(s=>{const tusk=new THREE.Mesh(new THREE.ConeGeometry(.35,3.4,6),new THREE.MeshStandardMaterial({color:0xebe7df,roughness:.3}));tusk.position.set(9.5,3.6,s*1.4);tusk.rotation.z=2.4;boss.add(tusk)});
+scene.add(boss);
+let hp=100,playerHp=5470,pressure=50,aggro=0;const $=id=>document.getElementById(id);
+function draw(){ $('bars').innerHTML=Array.from({length:5},(_,i)=>{const v=Math.max(0,Math.min(20,hp-i*20))/20*100;return `<div class="bar"><div class="fill" style="width:${v}%"></div></div>`}).join('');
+ $('phase').textContent=(hp>60?BOSS.phases[0]:hp>25?BOSS.phases[1]:BOSS.phases[2])+`　HP ${Math.max(0,hp).toFixed(0)}%　玩家HP ${playerHp}　壓力 ${pressure}`;}
+function log(t){$('log').innerHTML=t+'<br><a href="./index.html">← 回燼風驛</a>'}
+function attack(){if(hp<=0)return;SKILL.hits.forEach(h=>setTimeout(()=>{hp-=h.damage_type==='thrust'?2.2:1.4;boss.position.x=Math.sin(Date.now()/90)*.4;draw();
+ if(hp<=0){log(`擊破極龍韋克斯！LA 獎勵：${BOSS.la}。flag_f017_echo_ledger_to_f018 送往18層結繩驛。`);boss.visible=false}},SKILL.pre_motion_ms+h.at_ms));
+ setTimeout(()=>{if(hp>0){const dmg=aggro>0?300:900;playerHp-=dmg;aggro=Math.max(0,aggro-1);log(`韋克斯獠牙橫掃（前搖1.2s）造成 ${dmg} 傷害。${aggro?'Switch 隊友承傷中。':'按 Q Switch！'}`);draw()}},1800)}
+$('atk').onclick=attack;$('sw').onclick=()=>{aggro=2;log('Switch！隊友切入承接仇恨，輸出窗口開啟。')};
+$('valve').onclick=()=>{pressure=Math.max(10,pressure-25);log(`壓力閘轉動，蒸汽壓力降至 ${pressure}，散熱褶垂落——斬褶窗口！`);draw()};
+addEventListener('keydown',e=>{if(e.key===' ')attack();if(e.key.toLowerCase()==='q')$('sw').click();if(e.key.toLowerCase()==='e')$('valve').click()});
+draw();(function loop(t){requestAnimationFrame(loop);boss.rotation.y=Math.sin(t/2400)*.25;boss.position.y=Math.sin(t/700)*.25;render()})(0);
+</script></body></html>
